@@ -1,0 +1,24 @@
+PREAIM_CONTEXT vehicle=O_MBT_04_command_F weapon=cannon_125mm_advanced vehicle_rva=0x1c47140 state=0x1f9cefbe488
+PREAIM_VIEW local=0.710434,0.694372,0.11459
+PREAIM_TURRET address=0x1f9cefbe400 vtable_rva=0x1c5ac38 type=0x1faa2ac4100 actor_match=1
+PREAIM_TYPE offset=56 value=-0.174533
+PREAIM_TYPE offset=60 value=0.418879
+PREAIM_TYPE offset=68 value=-1.5708
+PREAIM_TYPE offset=72 value=1.5708
+PREAIM_TYPE offset=80 value=1.2
+PREAIM_TYPE offset=84 value=1.2
+PREAIM_TYPE offset=88 value=-6.28319
+PREAIM_TYPE offset=92 value=6.28319
+PREAIM_TYPE offset=372 value=-2.85026e-06
+PREAIM_TYPE offset=376 value=0
+PREAIM_ANGLE offset=628 value=0.117975
+PREAIM_ANGLE offset=632 value=-0.800727
+PREAIM_ANGLE offset=636 value=0.135645
+PREAIM_ANGLE offset=640 value=-0.80159
+PREAIM_ANGLE offset=644 value=0.170852
+PREAIM_ANGLE offset=648 value=0
+PREAIM_ANGLE offset=652 value=0
+PREAIM_ANGLE offset=684 value=2.38419e-07
+PREAIM_ANGLE offset=688 value=-0.00751819
+PREAIM_END identity=1 writes=0
+PREAIM_ACTUATOR before=0.117975,-0.800727 after=0.117975,-0.800727 command=0.155645,-0.80159 writes=80 restore=requested_angles projectile_writes=0

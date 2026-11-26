@@ -1,0 +1,10 @@
+{
+  "addr": "0x1410d35f0",
+  "code": "bool __fastcall sub_1410D35F0(__int64 a1)\n{\n  return *(_DWORD *)(a1 + 1176) == 6 || *(_DWORD *)(a1 + 1176) == 7; /*0x1410d3602*/\n}",
+  "line_count": 4,
+  "total_lines": 4,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  }
+}

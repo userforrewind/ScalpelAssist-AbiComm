@@ -1,0 +1,16 @@
+{
+  "addr": "0x140f54b70",
+  "code": "_DWORD *__fastcall sub_140F54B70(__int64 a1, _DWORD *a2, __int64 a3)\n{\n  __int64 v3; // rax\n  __int64 v5; // rsi\n  unsigned int v7; // r14d\n  __int64 v8; // rdx\n  int v9; // xmm0_4\n  int v10; // xmm6_4\n  int v11; // xmm7_4\n  void ***v12; // rax\n  void *v13; // rcx\n  int *v14; // rax\n  __int64 v15; // rax\n  void ***v16; // rax\n  void *v17; // rcx\n  int *v18; // rax\n  void ***v19; // rdi\n  void *v20; // rcx\n\n  v3 = *(_QWORD *)(a3 + 744); /*0x140f54b85*/\n  v5 = *(int *)(a1 + 240); /*0x140f54b8f*/\n  v7 = *(char *)(v3 + 777); /*0x140f54b99*/\n  if ( (v7 & 0x80000000) == 0 ) /*0x140f54ba4*/\n  {\n    v8 = *(int *)(a1 + 236); /*0x140f54bd1*/\n    v9 = 0; /*0x140f54bd8*/\n    v10 = 0; /*0x140f54bea*/\n    v11 = 0; /*0x140f54bf7*/\n    if ( (int)v8 < 0 ) /*0x140f54c01*/\n    {\n      if ( (int)v5 < 0 ) /*0x140f54c71*/\n      {\nLABEL_18:\n        *a2 = v10; /*0x140f54caa*/\n        a2[2] = v11; /*0x140f54cb8*/\n        a2[1] = v9; /*0x140f54cc2*/\n        return a2; /*0x140f54cc2*/\n      }\n      if ( v3 == 0 || (v19 = *(void ****)(v3 + 1320)) == nullptr ) /*0x140f54c82*/\n        v19 = &off_1420C4048; /*0x140f54c84*/\n      v20 = v19[1][v5]; /*0x140f54c92*/\n      v18 = (int *)(*(__int64 (__fastcall **)(void *, _QWORD))(*(_QWORD *)v20 + 88LL))(a1: v20, a2: v7); /*0x140f54c99*/\n      v10 = *v18; /*0x140f54c9c*/\n      v11 = v18[2]; /*0x140f54ca0*/\n    }\n    else\n    {\n      if ( v3 == 0 || (v12 = *(void ****)(v3 + 1320)) == nullptr ) /*0x140f54c19*/\n        v12 = &off_1420C4048; /*0x140f54c1b*/\n      v13 = v12[1][v8]; /*0x140f54c22*/\n      v14 = (int *)(*(__int64 (__fastcall **)(void *, _QWORD))(*(_QWORD *)v13 + 88LL))(a1: v13, a2: v7); /*0x140f54c2c*/\n      v10 = *v14; /*0x140f54c2f*/\n      v9 = v14[1]; /*0x140f54c33*/\n      v11 = v14[2]; /*0x140f54c38*/\n      if ( (int)v5 < 0 ) /*0x140f54c3f*/\n        goto LABEL_18; /*0x140f54c3f*/\n      v15 = *(_QWORD *)(a3 + 744); /*0x140f54c41*/\n      if ( v15 == 0 || (v16 = *(void ****)(v15 + 1320)) == nullptr ) /*0x140f54c57*/\n        v16 = &off_1420C4048; /*0x140f54c59*/\n      v17 = v16[1][v5]; /*0x140f54c63*/\n      v18 = (int *)(*(__int64 (__fastcall **)(void *, _QWORD))(*(_QWORD *)v17 + 88LL))(a1: v17, a2: v7); /*0x140f54c6a*/\n    }\n    v9 = v18[1]; /*0x140f54ca5*/\n    goto LABEL_18; /*0x140f54ca5*/\n  }\n  *a2 = 0; /*0x140f54bb6*/\n  *(_QWORD *)(a2 + 1) = 0; /*0x140f54bc7*/\n  return a2; /*0x140f54cc7*/\n}",
+  "line_count": 69,
+  "total_lines": 69,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1420c4048",
+      "name": "off_1420C4048"
+    }
+  ]
+}

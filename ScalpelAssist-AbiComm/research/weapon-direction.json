@@ -1,0 +1,20 @@
+{
+  "addr": "0x140ebf990",
+  "code": "_DWORD *__fastcall sub_140EBF990(__int64 a1, _DWORD *a2, __int64 a3, __int64 a4, unsigned int a5)\n{\n  __int64 v9; // rdx\n  __int64 v10; // rcx\n  __m128 v11; // xmm4\n  char v13; // [rsp+28h] [rbp-40h]\n  unsigned int v14; // [rsp+30h] [rbp-38h] BYREF\n  unsigned int v15; // [rsp+34h] [rbp-34h]\n  unsigned int v16; // [rsp+38h] [rbp-30h]\n  _BYTE v17[16]; // [rsp+40h] [rbp-28h] BYREF\n  char v18; // [rsp+50h] [rbp-18h] BYREF\n\n  if ( (unsigned __int8)sub_140F9E170(a1: *(_QWORD *)(a4 + 24), a2: a5) != 0 /*0x140ebfa4b*/\n    && (v9 = *(_QWORD *)(*(_QWORD *)(a4 + 24) + 288LL) + 40LL * (int)a5,\n        (v10 = *(_QWORD *)(*(_QWORD *)(v9 + 24) + 72LL)) != 0)\n    && *(int *)(v10 + 136) >= 0\n    && (v14 = 0,\n        v16 = 1065353216,\n        v15 = 0,\n        (unsigned __int8)sub_140F02A70(a1, a2: v9, a3: (unsigned int)&v18, a4: (unsigned int)&v14, a5: (__int64)v17) != 0) )\n  {\n    v11 = _mm_add_ps( /*0x140ebfa90*/\n            _mm_add_ps(\n              _mm_mul_ps(_mm_shuffle_ps((__m128)v15, (__m128)v15, 0), *(__m128 *)(a3 + 20)),\n              _mm_mul_ps(_mm_shuffle_ps((__m128)v14, (__m128)v14, 0), *(__m128 *)(a3 + 8))),\n            _mm_mul_ps(\n              _mm_movelh_ps((__m128)*(unsigned __int64 *)(a3 + 32), (__m128)*(unsigned int *)(a3 + 40)),\n              _mm_shuffle_ps((__m128)v16, (__m128)v16, 0)));\n    *a2 = v11.m128_i32[0]; /*0x140ebfa96*/\n    a2[2] = _mm_shuffle_ps(v11, v11, 170).m128_u32[0]; /*0x140ebfaa3*/\n    a2[1] = _mm_shuffle_ps(v11, v11, 85).m128_u32[0]; /*0x140ebfaa8*/\n  }\n  else\n  {\n    v13 = 0; /*0x140ebfab5*/\n    (*(void (__fastcall **)(__int64, _DWORD *, __int64, __int64, unsigned int, char))(*(_QWORD *)a1 + 6800LL))( /*0x140ebfac7*/\n      a1,\n      a2,\n      a3,\n      a4,\n      a5,\n      a6: v13);\n  }\n  return a2; /*0x140ebfacd*/\n}",
+  "line_count": 45,
+  "total_lines": 45,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140f9e170",
+      "name": "sub_140F9E170"
+    },
+    {
+      "addr": "0x140f02a70",
+      "name": "sub_140F02A70"
+    }
+  ]
+}

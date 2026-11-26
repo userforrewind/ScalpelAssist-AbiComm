@@ -1,0 +1,231 @@
+{
+  "addr": "0x140e3caa0",
+  "code": "__int64 __fastcall sub_140E3CAA0(__int64 *a1)\n{\n  __int64 v1; // rbp\n  __int64 result; // rax\n  __int64 v4; // rsi\n  __int64 v5; // rax\n  __int64 v6; // rbx\n  __int64 v7; // rcx\n  __int64 v8; // rcx\n  __int64 v9; // rax\n  __int64 v10; // rax\n  __int64 v11; // rbx\n  __int64 v12; // rdx\n  __int64 v13; // rax\n  __int64 v14; // rcx\n  __int64 v15; // rax\n  __int64 v16; // rbx\n  __int64 v17; // rdx\n  __int64 v18; // rax\n  __int64 v19; // rcx\n  __int64 v20; // rax\n  __int64 v21; // rax\n  __int64 v22; // rbx\n  __int64 v23; // rdx\n  __int64 v24; // rax\n  __int64 v25; // rcx\n  __int64 v26; // rax\n  __int64 v27; // rbx\n  __int64 v28; // rdx\n  __int64 v29; // rax\n  __int64 v30; // rbx\n  __int64 v31; // rax\n  __int64 v32; // rax\n  __int64 v33; // rax\n  __int64 v34; // rdi\n  __int64 v35; // rax\n  __int64 v36; // rax\n  __int64 v37; // rax\n  __int64 v38; // rax\n  __int64 v39; // r15\n  __int64 v40; // rbx\n  __int64 v41; // rax\n  float v42; // xmm0_4\n  __int64 v43; // rcx\n  __int64 v44; // rax\n  float v45; // xmm0_4\n  __int64 v46; // rcx\n  __int64 v47; // rax\n  float v48; // xmm0_4\n  __int64 v49; // rcx\n  __int64 v50; // rax\n  __int64 v51; // rax\n  __int64 v52; // rax\n  __int64 v53; // rax\n  __int64 v54; // rax\n  __int64 v55; // rax\n  __int64 v56; // rdi\n  _DWORD *v57; // rdx\n  __int64 v58; // rax\n  __int64 *v59; // rcx\n  __int64 v60; // rax\n  __int64 v61; // rax\n  const char *v62; // rdx\n  __int64 v63; // [rsp+20h] [rbp-28h] BYREF\n  __int64 v64; // [rsp+28h] [rbp-20h]\n  int v65; // [rsp+50h] [rbp+8h] BYREF\n\n  v1 = *a1; /*0x140e3caa8*/\n  if ( *a1 == 0 ) /*0x140e3cab1*/\n    return 0; /*0x140e3cab3*/\n  v4 = 0; /*0x140e3caca*/\n  sub_140E7B7D0(a1: v1); /*0x140e3cad6*/\n  switch ( *(_DWORD *)(v1 + 1176) ) /*0x140e3cafc*/\n  {\n    case 0: /*0x140e3cafc*/\n      v15 = sub_140E3A520(); /*0x140e3cb7a*/\n      v16 = v15; /*0x140e3cb7f*/\n      if ( *(int *)(v15 + 24) <= 0 ) /*0x140e3cb85*/\n        sub_140E347C0(a1: v15); /*0x140e3cb8a*/\n      v17 = *(int *)(v16 + 24); /*0x140e3cb8f*/\n      v18 = *(_QWORD *)(v16 + 16); /*0x140e3cb93*/\n      *(_DWORD *)(v16 + 24) = v17 - 1; /*0x140e3cb9a*/\n      v19 = *(_QWORD *)(v18 + 8 * v17 - 8); /*0x140e3cb9d*/\n      if ( v19 == 0 ) /*0x140e3cba5*/\n        goto LABEL_64; /*0x140e3cba5*/\n      v9 = sub_140E32750(a1: v19, a2: (__int64)a1); /*0x140e3cbae*/\n      goto LABEL_49; /*0x140e3cbb3*/\n    case 1: /*0x140e3cafc*/\n      v20 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140e3cbc7*/\n              a1: off_1420880C8[0],\n              a2: 1976);\n      if ( v20 == 0 ) /*0x140e3cbcd*/\n        goto LABEL_64; /*0x140e3cbcd*/\n      v9 = sub_140D71BF0(a1: v20, a2: a1); /*0x140e3cbd9*/\n      goto LABEL_49; /*0x140e3cbde*/\n    case 2: /*0x140e3cafc*/\n      v5 = sub_140E3A680(); /*0x140e3cafe*/\n      v6 = v5; /*0x140e3cb03*/\n      if ( *(int *)(v5 + 24) <= 0 ) /*0x140e3cb09*/\n        sub_140E34420(a1: v5); /*0x140e3cb0e*/\n      v7 = *(int *)(v6 + 24); /*0x140e3cb13*/\n      *(_DWORD *)(v6 + 24) = v7 - 1; /*0x140e3cb1a*/\n      v8 = *(_QWORD *)(*(_QWORD *)(v6 + 16) + 8 * v7 - 8); /*0x140e3cb21*/\n      if ( v8 == 0 ) /*0x140e3cb29*/\n        goto LABEL_64; /*0x140e3cb29*/\n      v9 = sub_140E329D0(a1: v8, a2: (__int64)a1); /*0x140e3cb32*/\n      goto LABEL_49; /*0x140e3cb37*/\n    case 3: /*0x140e3cafc*/\n      v10 = sub_140E3A470(); /*0x140e3cb3c*/\n      v11 = v10; /*0x140e3cb41*/\n      if ( *(int *)(v10 + 24) <= 0 ) /*0x140e3cb47*/\n        sub_140E34420(a1: v10); /*0x140e3cb4c*/\n      v12 = *(int *)(v11 + 24); /*0x140e3cb51*/\n      v13 = *(_QWORD *)(v11 + 16); /*0x140e3cb55*/\n      *(_DWORD *)(v11 + 24) = v12 - 1; /*0x140e3cb5c*/\n      v14 = *(_QWORD *)(v13 + 8 * v12 - 8); /*0x140e3cb5f*/\n      if ( v14 == 0 ) /*0x140e3cb67*/\n        goto LABEL_64; /*0x140e3cb67*/\n      v9 = sub_140E325A0(a1: v14, a2: a1); /*0x140e3cb70*/\n      goto LABEL_49; /*0x140e3cb75*/\n    case 4: /*0x140e3cafc*/\n      v35 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140e3cdb5*/\n              a1: off_1420880C8[0],\n              a2: 1976);\n      if ( v35 == 0 ) /*0x140e3cdbb*/\n        goto LABEL_64; /*0x140e3cdbb*/\n      v9 = sub_140E31D70(a1: v35, a2: a1); /*0x140e3cdc7*/\n      goto LABEL_49; /*0x140e3cdcc*/\n    case 6: /*0x140e3cafc*/\n      v21 = sub_140E3A3C0(); /*0x140e3cbe3*/\n      v22 = v21; /*0x140e3cbe8*/\n      if ( *(int *)(v21 + 24) <= 0 ) /*0x140e3cbee*/\n        sub_140E34080(a1: v21); /*0x140e3cbf3*/\n      v23 = *(int *)(v22 + 24); /*0x140e3cbf8*/\n      v24 = *(_QWORD *)(v22 + 16); /*0x140e3cbfc*/\n      *(_DWORD *)(v22 + 24) = v23 - 1; /*0x140e3cc03*/\n      v25 = *(_QWORD *)(v24 + 8 * v23 - 8); /*0x140e3cc06*/\n      if ( v25 == 0 ) /*0x140e3cc0e*/\n        goto LABEL_64; /*0x140e3cc0e*/\n      v9 = sub_140E324F0(a1: v25, a2: (__int64)a1); /*0x140e3cc17*/\n      goto LABEL_49; /*0x140e3cc1c*/\n    case 7: /*0x140e3cafc*/\n      v26 = sub_140E3A5D0(); /*0x140e3cc21*/\n      v27 = v26; /*0x140e3cc26*/\n      if ( *(int *)(v26 + 24) <= 0 ) /*0x140e3cc2c*/\n        sub_140E34B60(a1: v26); /*0x140e3cc31*/\n      v28 = *(int *)(v27 + 24); /*0x140e3cc36*/\n      v29 = *(_QWORD *)(v27 + 16); /*0x140e3cc3a*/\n      *(_DWORD *)(v27 + 24) = v28 - 1; /*0x140e3cc41*/\n      v30 = *(_QWORD *)(v29 + 8 * v28 - 8); /*0x140e3cc44*/\n      if ( v30 == 0 ) /*0x140e3cc4c*/\n        goto LABEL_64; /*0x140e3cc4c*/\n      sub_140E324F0(a1: v30, a2: (__int64)a1); /*0x140e3cc58*/\n      *(_QWORD *)v30 = &ShotSpread::`vftable'; /*0x140e3cc64*/\n      *(_QWORD *)(v30 + 24) = &ShotSpread::`vftable'; /*0x140e3cc6e*/\n      *(_QWORD *)(v30 + 48) = &ShotSpread::`vftable'; /*0x140e3cc79*/\n      *(_QWORD *)(v30 + 1984) = 0; /*0x140e3cc7d*/\n      *(_DWORD *)(v30 + 2000) = 0; /*0x140e3cc84*/\n      *(_DWORD *)(v30 + 1992) = 0; /*0x140e3cc8a*/\n      v31 = *(_QWORD *)(v30 + 1496); /*0x140e3cc90*/\n      if ( v31 != 0 ) /*0x140e3cc9a*/\n        *(_DWORD *)(v30 + 2008) = *(_DWORD *)(v31 + 628); /*0x140e3cca4*/\n      else\n        *(_DWORD *)(v30 + 2008) = 0; /*0x140e3ccb4*/\n      goto LABEL_58; /*0x140e3ccac*/\n    case 8: /*0x140e3cafc*/\n      v36 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140e3cde0*/\n              a1: off_1420880C8[0],\n              a2: 2120);\n      if ( v36 == 0 ) /*0x140e3cde6*/\n        goto LABEL_64; /*0x140e3cde6*/\n      v9 = sub_140E31120(a1: v36, a2: a1); /*0x140e3cdf2*/\n      goto LABEL_49; /*0x140e3cdf7*/\n    case 9: /*0x140e3cafc*/\n      v38 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140e3ce36*/\n              a1: off_1420880C8[0],\n              a2: 2048);\n      v39 = v38; /*0x140e3ce39*/\n      if ( v38 == 0 ) /*0x140e3ce3f*/\n        goto LABEL_64; /*0x140e3ce3f*/\n      sub_140E32750(a1: v38, a2: (__int64)a1); /*0x140e3ce4b*/\n      sub_140E7FFB0(a1: v39 + 1888); /*0x140e3ce57*/\n      *(_BYTE *)(v39 + 2024) = 0; /*0x140e3ce5c*/\n      *(_OWORD *)(v39 + 2028) = 0; /*0x140e3ce74*/\n      *(_QWORD *)v39 = &SmokeShell::`vftable'; /*0x140e3ce7c*/\n      *(_QWORD *)(v39 + 24) = &SmokeShell::`vftable'; /*0x140e3ce8b*/\n      *(_QWORD *)(v39 + 48) = &SmokeShell::`vftable'; /*0x140e3ce96*/\n      v40 = *a1; /*0x140e3ce9a*/\n      *(_DWORD *)(v39 + 1600) = *(_DWORD *)(*a1 + 1016); /*0x140e3cea3*/\n      *(_BYTE *)(v39 + 2024) = 0; /*0x140e3ceaa*/\n      (*(void (__fastcall **)(_QWORD, __int64 *, const char *))(**(_QWORD **)(v40 + 136) + 584LL))( /*0x140e3cebb*/\n        a1: *(_QWORD *)(v40 + 136),\n        a2: &v63,\n        a3: \"smokeColor\");\n      v41 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v64 + 528LL))(a1: v64, a2: 0); /*0x140e3cecb*/\n      v42 = (*(float (__fastcall **)(__int64))(*(_QWORD *)v41 + 40LL))(a1: v41); /*0x140e3cedb*/\n      v43 = v64; /*0x140e3cedd*/\n      *(float *)(v39 + 2028) = v42; /*0x140e3cee7*/\n      v44 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v43 + 528LL))(a1: v43, a2: 1); /*0x140e3cef3*/\n      v45 = (*(float (__fastcall **)(__int64))(*(_QWORD *)v44 + 40LL))(a1: v44); /*0x140e3cf03*/\n      v46 = v64; /*0x140e3cf05*/\n      *(float *)(v39 + 2032) = v45; /*0x140e3cf0f*/\n      v47 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v46 + 528LL))(a1: v46, a2: 2); /*0x140e3cf1b*/\n      v48 = (*(float (__fastcall **)(__int64))(*(_QWORD *)v47 + 40LL))(a1: v47); /*0x140e3cf2b*/\n      v49 = v64; /*0x140e3cf2d*/\n      *(float *)(v39 + 2036) = v48; /*0x140e3cf37*/\n      v50 = (*(__int64 (__fastcall **)(__int64, __int64))(*(_QWORD *)v49 + 528LL))(a1: v49, a2: 3); /*0x140e3cf43*/\n      *(float *)(v39 + 2040) = (*(float (__fastcall **)(__int64))(*(_QWORD *)v50 + 40LL))(a1: v50); /*0x140e3cf66*/\n      sub_140E8D550(a1: v39 + 1888, a2: v40 + 3744, a3: v39, a4: 12); /*0x140e3cf72*/\n      if ( v63 != 0 ) /*0x140e3cf7f*/\n        (*(void (__fastcall **)(__int64))(*(_QWORD *)(v63 + 32) + 24LL))(a1: v63 + 32); /*0x140e3cf8c*/\n      v4 = v39; /*0x140e3cf8f*/\n      goto LABEL_59; /*0x140e3cf92*/\n    case 0xA: /*0x140e3cafc*/\n      v37 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140e3ce0b*/\n              a1: off_1420880C8[0],\n              a2: 2080);\n      if ( v37 == 0 ) /*0x140e3ce11*/\n        goto LABEL_64; /*0x140e3ce11*/\n      v9 = sub_140D71C50(a1: v37, a2: a1); /*0x140e3ce1d*/\n      goto LABEL_49; /*0x140e3ce22*/\n    case 0xB: /*0x140e3cafc*/\n      sub_140398310(a1: \"Time bomb no longer supported\"); /*0x140e3cf9e*/\n      goto LABEL_43; /*0x140e3cf9e*/\n    case 0xC: /*0x140e3cafc*/\n      v52 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140e3cfda*/\n              a1: off_1420880C8[0],\n              a2: 1720);\n      if ( v52 == 0 ) /*0x140e3cfe0*/\n        goto LABEL_64; /*0x140e3cfe0*/\n      v9 = sub_14077AD50(a1: v52, a2: a1); /*0x140e3cfec*/\n      goto LABEL_49; /*0x140e3cff1*/\n    case 0xD: /*0x140e3cafc*/\n    case 0xE: /*0x140e3cafc*/\nLABEL_43:\n      v51 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140e3cfa3*/\n              a1: off_1420880C8[0],\n              a2: 1696);\n      if ( v51 == 0 ) /*0x140e3cfb8*/\n        goto LABEL_64; /*0x140e3cfb8*/\n      v9 = sub_14077AEB0(a1: v51, a2: a1); /*0x140e3cfc4*/\n      goto LABEL_49; /*0x140e3cfc9*/\n    case 0xF: /*0x140e3cafc*/\n      v53 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140e3d002*/\n              a1: off_1420880C8[0],\n              a2: 1864);\n      if ( v53 == 0 ) /*0x140e3d008*/\n        goto LABEL_64; /*0x140e3d008*/\n      v9 = sub_14077AC60(a1: v53, a2: a1); /*0x140e3d014*/\nLABEL_49:",
+  "line_count": 250,
+  "total_lines": 358,
+  "truncated": true,
+  "cursor": {
+    "next": 250
+  },
+  "refs": [
+    {
+      "addr": "0x140e7b7d0",
+      "name": "sub_140E7B7D0"
+    },
+    {
+      "addr": "0x140e3a520",
+      "name": "sub_140E3A520"
+    },
+    {
+      "addr": "0x140e347c0",
+      "name": "sub_140E347C0"
+    },
+    {
+      "addr": "0x140e32750",
+      "name": "sub_140E32750"
+    },
+    {
+      "addr": "0x1420880c8",
+      "name": "off_1420880C8"
+    },
+    {
+      "addr": "0x140d71bf0",
+      "name": "sub_140D71BF0"
+    },
+    {
+      "addr": "0x140e3a680",
+      "name": "sub_140E3A680"
+    },
+    {
+      "addr": "0x140e34420",
+      "name": "sub_140E34420"
+    },
+    {
+      "addr": "0x140e329d0",
+      "name": "sub_140E329D0"
+    },
+    {
+      "addr": "0x140e3a470",
+      "name": "sub_140E3A470"
+    },
+    {
+      "addr": "0x140e325a0",
+      "name": "sub_140E325A0"
+    },
+    {
+      "addr": "0x140e31d70",
+      "name": "sub_140E31D70"
+    },
+    {
+      "addr": "0x140e3a3c0",
+      "name": "sub_140E3A3C0"
+    },
+    {
+      "addr": "0x140e34080",
+      "name": "sub_140E34080"
+    },
+    {
+      "addr": "0x140e324f0",
+      "name": "sub_140E324F0"
+    },
+    {
+      "addr": "0x140e3a5d0",
+      "name": "sub_140E3A5D0"
+    },
+    {
+      "addr": "0x140e34b60",
+      "name": "sub_140E34B60"
+    },
+    {
+      "addr": "0x141c26dd0",
+      "name": "??_7ShotSpread@@6B@"
+    },
+    {
+      "addr": "0x141c27af8",
+      "name": "??_7ShotSpread@@6B@_0"
+    },
+    {
+      "addr": "0x141c27b20",
+      "name": "??_7ShotSpread@@6B@_1"
+    },
+    {
+      "addr": "0x140e31120",
+      "name": "sub_140E31120"
+    },
+    {
+      "addr": "0x140e7ffb0",
+      "name": "sub_140E7FFB0"
+    },
+    {
+      "addr": "0x141c2b3e0",
+      "name": "??_7SmokeShell@@6B@"
+    },
+    {
+      "addr": "0x141c2c108",
+      "name": "??_7SmokeShell@@6B@_0"
+    },
+    {
+      "addr": "0x141c2c130",
+      "name": "??_7SmokeShell@@6B@_1"
+    },
+    {
+      "addr": "0x141beac20",
+      "name": "aSmokecolor",
+      "string": "smokeColor"
+    },
+    {
+      "addr": "0x140e8d550",
+      "name": "sub_140E8D550"
+    },
+    {
+      "addr": "0x140d71c50",
+      "name": "sub_140D71C50"
+    },
+    {
+      "addr": "0x140398310",
+      "name": "sub_140398310"
+    },
+    {
+      "addr": "0x141c2d2c0",
+      "name": "aTimeBombNoLong",
+      "string": "Time bomb no longer supported"
+    },
+    {
+      "addr": "0x14077ad50",
+      "name": "sub_14077AD50"
+    },
+    {
+      "addr": "0x14077aeb0",
+      "name": "sub_14077AEB0"
+    },
+    {
+      "addr": "0x14077ac60",
+      "name": "sub_14077AC60"
+    },
+    {
+      "addr": "0x141c2c1f0",
+      "name": "??_7CounterMessure@@6B@"
+    },
+    {
+      "addr": "0x141c2cf18",
+      "name": "??_7CounterMessure@@6B@_0"
+    },
+    {
+      "addr": "0x141c2cf40",
+      "name": "??_7CounterMessure@@6B@_1"
+    },
+    {
+      "addr": "0x142251358",
+      "name": "dword_142251358"
+    },
+    {
+      "addr": "0x140ea3650",
+      "name": "sub_140EA3650"
+    },
+    {
+      "addr": "0x141c2a5d0",
+      "name": "??_7MarkerLightShell@@6B@"
+    },
+    {
+      "addr": "0x141c2b2f8",
+      "name": "??_7MarkerLightShell@@6B@_0"
+    },
+    {
+      "addr": "0x141c2b320",
+      "name": "??_7MarkerLightShell@@6B@_1"
+    },
+    {
+      "addr": "0x142210480",
+      "name": "qword_142210480"
+    },
+    {
+      "addr": "0x140143150",
+      "name": "sub_140143150"
+    },
+    {
+      "addr": "0x140e32260",
+      "name": "sub_140E32260"
+    },
+    {
+      "addr": "0x141c27be0",
+      "name": "??_7ShotLaser@@6B@"
+    },
+    {
+      "addr": "0x141c288e8",
+      "name": "??_7ShotLaser@@6B@_0"
+    },
+    {
+      "addr": "0x141c28910",
+      "name": "??_7ShotLaser@@6B@_1"
+    },
+    {
+      "addr": "0x1420bd3b0",
+      "name": "unk_1420BD3B0"
+    },
+    {
+      "addr": "0x1407bef10",
+      "name": "sub_1407BEF10"
+    },
+    {
+      "addr": "0x140e7ba80",
+      "name": "sub_140E7BA80"
+    },
+    {
+      "addr": "0x14223b790",
+      "name": "qword_14223B790"
+    },
+    {
+      "addr": "0x141227da0",
+      "name": "sub_141227DA0"
+    },
+    {
+      "addr": "0x142164310",
+      "name": "CurrentDirectory"
+    },
+    {
+      "addr": "0x141c2d2e0",
+      "name": "aUnsupportedAmm",
+      "string": "Unsupported ammo type (type name %s)"
+    }
+  ]
+}

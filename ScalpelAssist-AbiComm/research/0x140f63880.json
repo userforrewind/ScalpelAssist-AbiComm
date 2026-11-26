@@ -1,0 +1,24 @@
+{
+  "addr": "0x140f63880",
+  "code": "void __fastcall sub_140F63880(__int64 a1, float *a2, float *a3)\n{\n  __int128 v5; // [rsp+30h] [rbp-88h] BYREF\n  _BYTE v6[24]; // [rsp+54h] [rbp-64h] BYREF\n\n  sub_1403441E0(a1: &v5); /*0x140f638b4*/\n  sub_140344090(a1: v6); /*0x140f638c8*/\n  *a3 = -sub_1419D4B1C(); /*0x140f6397f*/\n  *a2 = sub_1419D4B1C(); /*0x140f639c6*/\n}",
+  "line_count": 10,
+  "total_lines": 10,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1403441e0",
+      "name": "sub_1403441E0"
+    },
+    {
+      "addr": "0x140344090",
+      "name": "sub_140344090"
+    },
+    {
+      "addr": "0x1419d4b1c",
+      "name": "sub_1419D4B1C"
+    }
+  ]
+}

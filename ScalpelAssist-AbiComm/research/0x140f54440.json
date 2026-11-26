@@ -1,0 +1,21 @@
+{
+  "addr": "0x140f54440",
+  "code": "__int64 *__fastcall sub_140F54440(__int64 a1, __int64 *a2)\n{\n  __int64 v3; // rax\n  const char *v4; // rcx\n  char v5; // dl\n  volatile signed __int32 *v6; // rdx\n\n  *a2 = 0; /*0x140f54446*/\n  v3 = (*((__int64 (__fastcall **)(__int64 (__fastcall ***)(), __int64))*off_1420880C8[0] + 1))( /*0x140f5445f*/\n         a1: off_1420880C8[0],\n         a2: 30);\n  v4 = \"Turret\"; /*0x140f54462*/\n  *(_DWORD *)v3 = 0; /*0x140f5446f*/\n  *(_QWORD *)(v3 + 8) = 7; /*0x140f54475*/\n  do /*0x140f5448e*/\n  {\n    v5 = *v4; /*0x140f54480*/\n    v4[v3 - (_QWORD)\"Turret\" + 16] = *v4; /*0x140f54483*/\n    ++v4; /*0x140f54488*/\n  }\n  while ( v5 != 0 ); /*0x140f5448e*/\n  v6 = (volatile signed __int32 *)*a2; /*0x140f54490*/\n  _InterlockedIncrement((volatile signed __int32 *)v3); /*0x140f54493*/\n  *a2 = v3; /*0x140f54496*/\n  if ( v6 != nullptr && _InterlockedExchangeAdd(v6, 0xFFFFFFFF) == 1 ) /*0x140f544aa*/\n    (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x140f544b6*/\n  return a2; /*0x140f544bc*/\n}",
+  "line_count": 28,
+  "total_lines": 28,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1420880c8",
+      "name": "off_1420880C8"
+    },
+    {
+      "addr": "0x141b2e750",
+      "name": "aTurret",
+      "string": "Turret"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "addr": "0x140e3c4e0",
+  "code": "bool __fastcall sub_140E3C4E0(__int64 a1)\n{\n  return *(_BYTE *)(*(_QWORD *)(a1 + 368) + 980LL) != 0 /*0x140e3c540*/\n      && (*(float *)(a1 + 1900) != 0.0\n       || *(float *)(a1 + 1904) != 0.0\n       || *(float *)(a1 + 1908) != 0.0\n       || *(float *)(a1 + 1932) != 0.0\n       || *(float *)(a1 + 1936) != 0.0\n       || *(float *)(a1 + 1940) != 0.0);\n}",
+  "line_count": 10,
+  "total_lines": 10,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  }
+}

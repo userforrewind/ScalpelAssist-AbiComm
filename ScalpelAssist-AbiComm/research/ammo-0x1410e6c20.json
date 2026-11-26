@@ -1,0 +1,698 @@
+{
+  "addr": "0x1410e6c20",
+  "code": "__int64 __fastcall sub_1410E6C20(__int64 a1, __int64 a2)\n{\n  int v2; // r12d\n  __int64 v3; // rsi\n  __int64 v5; // rax\n  float v6; // xmm0_4\n  __int64 v7; // rax\n  __int64 v8; // rax\n  float v9; // xmm0_4\n  __int64 v10; // rax\n  __int64 v11; // rax\n  float v12; // xmm0_4\n  __int64 v13; // rax\n  __int64 v14; // rax\n  float v15; // xmm0_4\n  __int64 v16; // rax\n  __int64 v17; // rax\n  float v18; // xmm0_4\n  __int64 v19; // rax\n  __int64 v20; // rax\n  float v21; // xmm0_4\n  __int64 v22; // rax\n  __int64 v23; // rax\n  float v24; // xmm0_4\n  __int64 v25; // rax\n  __int64 v26; // rax\n  float v27; // xmm0_4\n  __int64 v28; // rax\n  __int64 v29; // rax\n  float v30; // xmm0_4\n  __int64 v31; // rax\n  __int64 v32; // rax\n  float v33; // xmm0_4\n  __int64 v34; // rax\n  __int64 v35; // rax\n  float v36; // xmm0_4\n  __int64 v37; // rax\n  __int64 v38; // rax\n  float v39; // xmm0_4\n  __int64 v40; // rax\n  __int64 v41; // rax\n  float v42; // xmm0_4\n  __int64 v43; // rax\n  __int64 v44; // rax\n  float v45; // xmm0_4\n  __int64 v46; // rax\n  __int64 v47; // rax\n  float v48; // xmm0_4\n  __int64 v49; // rax\n  __int64 v50; // rax\n  float v51; // xmm0_4\n  __int64 v52; // rax\n  __int64 v53; // rax\n  float v54; // xmm0_4\n  __int64 v55; // rax\n  __int64 v56; // rax\n  float v57; // xmm0_4\n  __int64 v58; // rax\n  char v59; // bl\n  char v60; // bl\n  __int64 v61; // rax\n  float v62; // xmm0_4\n  __int64 v63; // rax\n  char v64; // bl\n  int v65; // xmm8_4\n  char v66; // bl\n  float v67; // xmm0_4\n  __int64 v68; // rax\n  __int64 v69; // rax\n  __int64 v70; // rax\n  __int64 v71; // rax\n  char v72; // bl\n  __int64 v73; // rax\n  __int64 v74; // rax\n  float v75; // xmm0_4\n  __int64 v76; // rax\n  __int64 v77; // rax\n  float v78; // xmm0_4\n  __int64 v79; // rax\n  __int64 v80; // rax\n  float v81; // xmm0_4\n  __int64 v82; // rax\n  __int64 v83; // rax\n  float v84; // xmm0_4\n  __int64 v85; // rax\n  __int64 v86; // rax\n  __int64 v87; // rax\n  float v88; // xmm0_4\n  __int64 v89; // rax\n  char v90; // bl\n  int v91; // ebx\n  bool v92; // cf\n  char v93; // bl\n  const char *v94; // rcx\n  __int64 v95; // rax\n  float v96; // xmm0_4\n  char *v97; // rax\n  float v98; // xmm0_4\n  char *v99; // rax\n  __int64 v100; // rcx\n  __int64 *v101; // rdx\n  __int64 v102; // rcx\n  __int64 *v103; // rdx\n  __int64 v104; // rcx\n  __int64 *v105; // rdx\n  __int64 v106; // rcx\n  unsigned int v107; // eax\n  __int64 v108; // rbx\n  unsigned int v109; // r13d\n  __int64 v110; // r14\n  __int64 i; // rsi\n  _QWORD *v112; // r15\n  _QWORD *v113; // rbx\n  volatile signed __int32 **v114; // rcx\n  volatile signed __int32 *v115; // rdx\n  volatile signed __int32 **v116; // rcx\n  volatile signed __int32 *v117; // rdx\n  volatile signed __int32 **v118; // rcx\n  volatile signed __int32 *v119; // rdx\n  volatile signed __int32 **v120; // rcx\n  volatile signed __int32 *v121; // rdx\n  volatile signed __int32 **v122; // rcx\n  volatile signed __int32 *v123; // rdx\n  __int64 v124; // rcx\n  float v125; // xmm0_4\n  char *v126; // rax\n  float v127; // xmm0_4\n  char *v128; // rax\n  __int64 *v129; // rbx\n  __int64 v130; // r14\n  __int64 v131; // rbx\n  __int64 *v132; // rdx\n  __int64 v133; // rcx\n  __int64 v134; // rbx\n  volatile signed __int32 *v135; // r15\n  __int64 v136; // rbx\n  unsigned int v137; // eax\n  unsigned int v138; // eax\n  int v139; // r14d\n  __int64 v140; // r15\n  __int64 v141; // rax\n  int v142; // ebx\n  volatile signed __int32 *v143; // rcx\n  int v144; // ecx\n  char *v145; // rax\n  int v146; // ecx\n  char *v147; // rax\n  const char *v148; // r15\n  volatile signed __int32 *v149; // rcx\n  volatile signed __int32 *v150; // rcx\n  volatile signed __int32 *v151; // r14\n  _DWORD *v152; // rbx\n  __int64 v153; // rdx\n  const char *v154; // rdx\n  volatile signed __int32 *v155; // rdx\n  unsigned __int8 *v156; // r8\n  __int64 v157; // rax\n  unsigned __int8 *v158; // r9\n  __int64 j; // rdx\n  __int64 v160; // rax\n  volatile signed __int32 *v161; // rax\n  const char *v162; // r8\n  __int64 v163; // rax\n  __int64 *v164; // r15\n  __int64 v165; // r14\n  __int64 v166; // r15\n  __int64 v167; // rbx\n  char *v168; // rbx\n  __int64 v169; // r14\n  int v170; // eax\n  unsigned int v171; // r15d\n  bool v172; // al\n  char **v173; // r14\n  char *v174; // r15\n  __int64 v175; // rax\n  volatile signed __int32 *v176; // rax\n  __int64 v177; // rax\n  __int64 v178; // rax\n  volatile signed __int32 **v179; // rbx\n  volatile signed __int32 **v180; // r15\n  volatile signed __int32 *v181; // rcx\n  __int64 v182; // rcx\n  float v183; // xmm0_4\n  __int64 v184; // rax\n  __int64 *v185; // r15\n  __int64 v186; // rbx\n  __int64 v187; // r15\n  __int64 *v188; // r15\n  __int64 v189; // r14\n  __int64 v190; // r15\n  __int64 *v191; // r15\n  __int64 v192; // rbx\n  __int64 v193; // r15\n  __int64 *v194; // r15\n  __int64 v195; // r14\n  __int64 v196; // r15\n  char v197; // bl\n  int v198; // xmm6_4\n  double v199; // xmm0_8\n  int v200; // xmm6_4\n  double v201; // xmm0_8\n  int v202; // xmm6_4\n  double v203; // xmm0_8\n  int v204; // xmm6_4\n  double v205; // xmm0_8\n  int v206; // xmm6_4\n  double v207; // xmm0_8\n  double v208; // xmm0_8\n  int v209; // xmm6_4\n  double v210; // xmm0_8\n  int v211; // xmm6_4\n  double v212; // xmm0_8\n  _DWORD *v213; // r12\n  __int64 *v214; // r15\n  __int64 v215; // rbx\n  __int64 v216; // r15\n  _DWORD *v217; // r14\n  char v218; // r12\n  __int64 *v219; // r15\n  __int64 v220; // r14\n  __int64 v221; // r15\n  __int64 *v222; // r15\n  __int64 v223; // rbx\n  __int64 v224; // r15\n  unsigned int v225; // edx\n  int v226; // ecx\n  unsigned int v227; // ecx\n  char v228; // r8\n  unsigned int v229; // eax\n  int v230; // ecx\n  unsigned int v231; // eax\n  unsigned int v232; // ecx\n  __int64 *v233; // r15\n  __int64 v234; // r14\n  __int64 v235; // r15\n  char v236; // r15\n  int v237; // eax\n  unsigned int v238; // eax\n  int v239; // ecx\n  int v240; // eax\n  int v241; // edx\n  unsigned int v242; // eax\n  unsigned int v243; // eax\n  int v244; // ecx\n  int v245; // edx\n  unsigned int v246; // ecx\n  int v247; // eax\n  int v248; // edx\n  unsigned int v249; // eax\n  char *v250; // rax\n  bool v251; // zf\n  int v252; // eax\n  char v253; // al\n  volatile signed __int32 *v254; // rdx\n  __int64 result; // rax\n  __int64 v256; // r8\n  char *v257; // rcx\n  char *v258; // [rsp+28h] [rbp-E0h] BYREF\n  __int64 v259; // [rsp+30h] [rbp-D8h]\n  __int64 v260; // [rsp+38h] [rbp-D0h] BYREF\n  __int64 v261; // [rsp+40h] [rbp-C8h]\n  volatile signed __int32 *v262; // [rsp+48h] [rbp-C0h] BYREF\n  volatile signed __int32 *v263; // [rsp+50h] [rbp-B8h] BYREF\n  volatile signed __int32 *v264; // [rsp+58h] [rbp-B0h] BYREF\n  volatile signed __int32 *v265; // [rsp+60h] [rbp-A8h] BYREF\n  volatile signed __int32 *v266; // [rsp+68h] [rbp-A0h] BYREF\n  volatile signed __int32 *v267[2]; // [rsp+70h] [rbp-98h] BYREF\n  __int64 v268; // [rsp+80h] [rbp-88h] BYREF\n  __int64 v269; // [rsp+88h] [rbp-80h] BYREF\n  __int64 v270; // [rsp+90h] [rbp-78h] BYREF\n  __int64 v271; // [rsp+98h] [rbp-70h] BYREF\n  __int64 v272; // [rsp+A0h] [rbp-68h] BYREF\n  volatile signed __int32 *v273; // [rsp+A8h] [rbp-60h] BYREF\n  volatile signed __int32 *v274; // [rsp+B0h] [rbp-58h] BYREF\n  __int64 v275; // [rsp+B8h] [rbp-50h] BYREF\n  __int64 v276; // [rsp+C0h] [rbp-48h]\n  int v277; // [rsp+C8h] [rbp-40h] BYREF\n  __int64 v278; // [rsp+D0h] [rbp-38h]\n  __int64 v279; // [rsp+D8h] [rbp-30h]\n  __int64 v280; // [rsp+E0h] [rbp-28h]\n  __int64 v281; // [rsp+168h] [rbp+60h] BYREF\n  __int64 v282; // [rsp+170h] [rbp+68h]\n  volatile signed __int32 *v283; // [rsp+180h] [rbp+78h] BYREF\n\n  v282 = a2; /*0x1410e6c27*/\n  v2 = 0; /*0x1410e6c4c*/\n  v3 = a2; /*0x1410e6c54*/\n  LODWORD(v283) = 0; /*0x1410e6c57*/\n  sub_140E6BA60(); /*0x1410e6c5e*/\n  v5 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6c75*/\n         a1: v3,\n         a2: &v260,\n         a3: \"cost\");\n  v6 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v5 + 8) + 272LL))(a1: *(_QWORD *)(v5 + 8)); /*0x1410e6c82*/\n  v7 = v260; /*0x1410e6c88*/\n  *(float *)(a1 + 952) = v6; /*0x1410e6c8d*/\n  if ( v7 != 0 ) /*0x1410e6c98*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v7 + 32) + 24LL))(a1: v7 + 32); /*0x1410e6ca5*/\n  v8 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6cba*/\n         a1: v3,\n         a2: &v260,\n         a3: \"hit\");\n  v9 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v8 + 8) + 272LL))(a1: *(_QWORD *)(v8 + 8)); /*0x1410e6cc7*/\n  v10 = v260; /*0x1410e6ccd*/\n  *(float *)(a1 + 860) = v9; /*0x1410e6cd2*/\n  if ( v10 != 0 ) /*0x1410e6cdd*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v10 + 32) + 24LL))(a1: v10 + 32); /*0x1410e6cea*/\n  v11 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6cff*/\n          a1: v3,\n          a2: &v260,\n          a3: \"indirectHit\");\n  v12 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v11 + 8) + 272LL))(a1: *(_QWORD *)(v11 + 8)); /*0x1410e6d0c*/\n  v13 = v260; /*0x1410e6d12*/\n  *(float *)(a1 + 864) = v12; /*0x1410e6d17*/\n  if ( v13 != 0 ) /*0x1410e6d22*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v13 + 32) + 24LL))(a1: v13 + 32); /*0x1410e6d2f*/\n  v14 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6d44*/\n          a1: v3,\n          a2: &v260,\n          a3: \"indirectHitRange\");\n  v15 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v14 + 8) + 272LL))(a1: *(_QWORD *)(v14 + 8)); /*0x1410e6d51*/\n  v16 = v260; /*0x1410e6d57*/\n  *(float *)(a1 + 868) = v15; /*0x1410e6d5c*/\n  if ( v16 != 0 ) /*0x1410e6d67*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v16 + 32) + 24LL))(a1: v16 + 32); /*0x1410e6d74*/\n  v17 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6d89*/\n          a1: v3,\n          a2: &v260,\n          a3: \"underwaterHitRangeCoef\");\n  v18 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v17 + 8) + 272LL))(a1: *(_QWORD *)(v17 + 8)); /*0x1410e6d96*/\n  v19 = v260; /*0x1410e6d9c*/\n  *(float *)(a1 + 876) = v18; /*0x1410e6da1*/\n  if ( v19 != 0 ) /*0x1410e6dac*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v19 + 32) + 24LL))(a1: v19 + 32); /*0x1410e6db9*/\n  v20 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6dce*/\n          a1: v3,\n          a2: &v260,\n          a3: \"explosionForceCoef\");\n  v21 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v20 + 8) + 272LL))(a1: *(_QWORD *)(v20 + 8)); /*0x1410e6ddb*/\n  v22 = v260; /*0x1410e6de1*/\n  *(float *)(a1 + 880) = v21; /*0x1410e6de6*/\n  if ( v22 != 0 ) /*0x1410e6df1*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v22 + 32) + 24LL))(a1: v22 + 32); /*0x1410e6dfe*/\n  v23 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6e13*/\n          a1: v3,\n          a2: &v260,\n          a3: \"maxControlRange\");\n  v24 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v23 + 8) + 272LL))(a1: *(_QWORD *)(v23 + 8)); /*0x1410e6e20*/\n  v25 = v260; /*0x1410e6e26*/\n  *(float *)(a1 + 888) = v24; /*0x1410e6e2b*/\n  if ( v25 != 0 ) /*0x1410e6e36*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v25 + 32) + 24LL))(a1: v25 + 32); /*0x1410e6e43*/\n  v26 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6e58*/\n          a1: v3,\n          a2: &v260,\n          a3: \"maneuvrability\");\n  v27 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v26 + 8) + 272LL))(a1: *(_QWORD *)(v26 + 8)); /*0x1410e6e65*/\n  v28 = v260; /*0x1410e6e6b*/\n  *(float *)(a1 + 892) = v27; /*0x1410e6e70*/\n  if ( v28 != 0 ) /*0x1410e6e7b*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v28 + 32) + 24LL))(a1: v28 + 32); /*0x1410e6e88*/\n  v29 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6e9d*/\n          a1: v3,\n          a2: &v260,\n          a3: \"trackOversteer\");\n  v30 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v29 + 8) + 272LL))(a1: *(_QWORD *)(v29 + 8)); /*0x1410e6eaa*/\n  v31 = v260; /*0x1410e6eb0*/\n  *(float *)(a1 + 896) = v30; /*0x1410e6eb5*/\n  if ( v31 != 0 ) /*0x1410e6ec0*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v31 + 32) + 24LL))(a1: v31 + 32); /*0x1410e6ecd*/\n  v32 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6ee2*/\n          a1: v3,\n          a2: &v260,\n          a3: \"trackLead\");\n  v33 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v32 + 8) + 272LL))(a1: *(_QWORD *)(v32 + 8)); /*0x1410e6eef*/\n  v34 = v260; /*0x1410e6ef5*/\n  *(float *)(a1 + 900) = v33; /*0x1410e6efa*/\n  if ( v34 != 0 ) /*0x1410e6f05*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v34 + 32) + 24LL))(a1: v34 + 32); /*0x1410e6f12*/\n  v35 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6f27*/\n          a1: v3,\n          a2: &v260,\n          a3: \"thrust\");\n  v36 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v35 + 8) + 272LL))(a1: *(_QWORD *)(v35 + 8)); /*0x1410e6f34*/\n  v37 = v260; /*0x1410e6f3a*/\n  *(float *)(a1 + 936) = v36; /*0x1410e6f3f*/\n  if ( v37 != 0 ) /*0x1410e6f4a*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v37 + 32) + 24LL))(a1: v37 + 32); /*0x1410e6f57*/\n  v38 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6f6c*/\n          a1: v3,\n          a2: &v260,\n          a3: \"thrustTime\");\n  v39 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v38 + 8) + 272LL))(a1: *(_QWORD *)(v38 + 8)); /*0x1410e6f79*/\n  v40 = v260; /*0x1410e6f7f*/\n  *(float *)(a1 + 932) = v39; /*0x1410e6f84*/\n  if ( v40 != 0 ) /*0x1410e6f8f*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v40 + 32) + 24LL))(a1: v40 + 32); /*0x1410e6f9c*/\n  v41 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6fb1*/\n          a1: v3,\n          a2: &v260,\n          a3: \"initTime\");\n  v42 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v41 + 8) + 272LL))(a1: *(_QWORD *)(v41 + 8)); /*0x1410e6fbe*/\n  v43 = v260; /*0x1410e6fc4*/\n  *(float *)(a1 + 928) = v42; /*0x1410e6fc9*/\n  if ( v43 != 0 ) /*0x1410e6fd4*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v43 + 32) + 24LL))(a1: v43 + 32); /*0x1410e6fe1*/\n  v44 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e6ff6*/\n          a1: v3,\n          a2: &v260,\n          a3: \"explosionTime\");\n  v45 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v44 + 8) + 272LL))(a1: *(_QWORD *)(v44 + 8)); /*0x1410e7003*/\n  v46 = v260; /*0x1410e7009*/\n  *(float *)(a1 + 944) = v45; /*0x1410e700e*/\n  if ( v46 != 0 ) /*0x1410e7019*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v46 + 32) + 24LL))(a1: v46 + 32); /*0x1410e7026*/\n  v47 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e703b*/\n          a1: v3,\n          a2: &v260,\n          a3: \"fuseDistance\");\n  v48 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v47 + 8) + 272LL))(a1: *(_QWORD *)(v47 + 8)); /*0x1410e7048*/\n  v49 = v260; /*0x1410e704e*/\n  *(float *)(a1 + 948) = v48; /*0x1410e7053*/\n  if ( v49 != 0 ) /*0x1410e705e*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v49 + 32) + 24LL))(a1: v49 + 32); /*0x1410e706b*/\n  v50 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e7080*/\n          a1: v3,\n          a2: &v260,\n          a3: \"maxSpeed\");\n  v51 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v50 + 8) + 272LL))(a1: *(_QWORD *)(v50 + 8)); /*0x1410e708d*/\n  v52 = v260; /*0x1410e7093*/\n  *(float *)(a1 + 956) = v51; /*0x1410e7098*/\n  if ( v52 != 0 ) /*0x1410e70a3*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v52 + 32) + 24LL))(a1: v52 + 32); /*0x1410e70b0*/\n  v53 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e70c5*/\n          a1: v3,\n          a2: &v260,\n          a3: \"sideAirFriction\");\n  v54 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v53 + 8) + 272LL))(a1: *(_QWORD *)(v53 + 8)); /*0x1410e70d2*/\n  v55 = v260; /*0x1410e70d8*/\n  *(float *)(a1 + 940) = v54; /*0x1410e70dd*/\n  if ( v55 != 0 ) /*0x1410e70e8*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v55 + 32) + 24LL))(a1: v55 + 32); /*0x1410e70f5*/\n  v56 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e710a*/\n          a1: v3,\n          a2: &v260,\n          a3: \"simulationStep\");\n  v57 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v56 + 8) + 272LL))(a1: *(_QWORD *)(v56 + 8)); /*0x1410e7117*/\n  v58 = v260; /*0x1410e711d*/\n  *(float *)(a1 + 960) = v57; /*0x1410e7122*/\n  if ( v58 != 0 ) /*0x1410e712d*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v58 + 32) + 24LL))(a1: v58 + 32); /*0x1410e713a*/\n  *(float *)&v281 = *(float *)(a1 + 868) + *(float *)(a1 + 868); /*0x1410e7157*/\n  *(float *)(a1 + 872) = sub_140754F00(a1: v3, a2: \"explosionEffectsRadius\", a3: &v281); /*0x1410e7165*/\n  LODWORD(v281) = -1174203793; /*0x1410e7174*/\n  *(float *)(a1 + 1016) = sub_140754F00(a1: v3, a2: \"airFriction\", a3: &v281); /*0x1410e7187*/\n  LODWORD(v281) = -1093874483; /*0x1410e7196*/\n  *(float *)(a1 + 1020) = sub_140754F00(a1: v3, a2: \"waterFriction\", a3: &v281); /*0x1410e71a9*/\n  LODWORD(v281) = -1090519040; /*0x1410e71b8*/\n  *(float *)(a1 + 3768) = sub_140754F00(a1: v3, a2: \"flareAirFriction\", a3: &v281); /*0x1410e71c7*/\n  (*(void (__fastcall **)(__int64, char **, const char *, __int64 (__fastcall ***)()))(*(_QWORD *)v3 + 568LL))( /*0x1410e71e8*/\n    a1: v3,\n    a2: &v258,\n    a3: \"waterMunition\",\n    a4: off_14208BCB0);\n  if ( v259 != 0 ) /*0x1410e71f6*/\n  {\n    v59 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v259 + 288LL))(a1: v259); /*0x1410e7222*/\n    if ( v258 != nullptr ) /*0x1410e7228*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e7235*/\n  }\n  else\n  {\n    if ( v258 != nullptr ) /*0x1410e7200*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e720d*/\n    v59 = 0; /*0x1410e7210*/\n  }\n  *(_BYTE *)(a1 + 1032) = v59; /*0x1410e7238*/\n  (*(void (__fastcall **)(__int64, char **, const char *, __int64 (__fastcall ***)()))(*(_QWORD *)v3 + 568LL))( /*0x1410e7257*/\n    a1: v3,\n    a2: &v258,\n    a3: \"isCraterOriented\",\n    a4: off_14208BCB0);\n  if ( v259 != 0 ) /*0x1410e7265*/\n  {\n    v60 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v259 + 288LL))(a1: v259); /*0x1410e7291*/\n    if ( v258 != nullptr ) /*0x1410e7297*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e72a4*/\n  }\n  else\n  {\n    if ( v258 != nullptr ) /*0x1410e726f*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e727c*/\n    v60 = 0; /*0x1410e727f*/\n  }\n  *(_BYTE *)(a1 + 1221) = v60; /*0x1410e72ab*/\n  LODWORD(v281) = 1065353216; /*0x1410e72b8*/\n  *(float *)(a1 + 1024) = sub_140754F00(a1: v3, a2: \"coefGravity\", a3: &v281); /*0x1410e72c7*/\n  v61 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e72e1*/\n          a1: v3,\n          a2: &v260,\n          a3: \"typicalSpeed\");\n  v62 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v61 + 8) + 272LL))(a1: *(_QWORD *)(v61 + 8)); /*0x1410e72ee*/\n  v63 = v260; /*0x1410e72f4*/\n  *(float *)(a1 + 1028) = v62; /*0x1410e72f9*/\n  if ( v63 != 0 ) /*0x1410e7304*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v63 + 32) + 24LL))(a1: v63 + 32); /*0x1410e7311*/\n  LODWORD(v281) = 0; /*0x1410e7318*/\n  sub_140754F00(a1: v3, a2: \"missileLockCone\", a3: &v281); /*0x1410e7329*/\n  *(float *)(a1 + 904) = sub_1419D5100(); /*0x1410e7343*/\n  LODWORD(v281) = 1343554297; /*0x1410e7352*/\n  *(float *)(a1 + 908) = sub_140754F00(a1: v3, a2: \"missileLockMaxDistance\", a3: &v281); /*0x1410e7365*/\n  LODWORD(v281) = 0; /*0x1410e7374*/\n  *(float *)(a1 + 912) = sub_140754F00(a1: v3, a2: \"missileLockMinDistance\", a3: &v281); /*0x1410e7384*/\n  LODWORD(v281) = 1343554297; /*0x1410e7393*/\n  *(float *)(a1 + 916) = sub_140754F00(a1: v3, a2: \"missileLockMaxSpeed\", a3: &v281); /*0x1410e73a6*/\n  LODWORD(v281) = 1123024896; /*0x1410e73b5*/\n  sub_140754F00(a1: v3, a2: \"missileKeepLockedCone\", a3: &v281); /*0x1410e73bf*/\n  *(float *)(a1 + 920) = sub_1419D5100(); /*0x1410e73d1*/\n  LODWORD(v281) = 1135869952; /*0x1410e73e0*/\n  sub_140754F00(a1: v3, a2: \"missileManualControlCone\", a3: &v281); /*0x1410e73ea*/\n  *(float *)(a1 + 924) = sub_1419D5100(); /*0x1410e73fc*/\n  LODWORD(v281) = 1065353216; /*0x1410e740b*/\n  *(float *)(a1 + 3772) = sub_140754F00(a1: v3, a2: \"tracerScale\", a3: &v281); /*0x1410e741a*/\n  (*(void (__fastcall **)(__int64, char **, const char *, __int64 (__fastcall ***)()))(*(_QWORD *)v3 + 568LL))( /*0x1410e743b*/\n    a1: v3,\n    a2: &v258,\n    a3: \"nvgOnly\",\n    a4: off_14208BCB0);\n  if ( v259 != 0 ) /*0x1410e7449*/\n  {\n    v64 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v259 + 288LL))(a1: v259); /*0x1410e7475*/\n    if ( v258 != nullptr ) /*0x1410e747b*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e7488*/\n  }\n  else\n  {\n    if ( v258 != nullptr ) /*0x1410e7453*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e7460*/\n    v64 = 0; /*0x1410e7463*/\n  }\n  v65 = -1082130432; /*0x1410e748b*/\n  *(_BYTE *)(a1 + 3784) = v64; /*0x1410e749f*/\n  LODWORD(v281) = -1082130432; /*0x1410e74a8*/\n  *(float *)(a1 + 3776) = sub_140754F00(a1: v3, a2: \"tracerStartTime\", a3: &v281); /*0x1410e74b8*/\n  LODWORD(v281) = 1082130432; /*0x1410e74c7*/\n  *(float *)(a1 + 3780) = sub_140754F00(a1: v3, a2: \"tracerEndTime\", a3: &v281); /*0x1410e74d6*/\n  (*(void (__fastcall **)(__int64, char **, const char *, __int64 (__fastcall ***)()))(*(_QWORD *)v3 + 568LL))( /*0x1410e74f7*/\n    a1: v3,\n    a2: &v258,\n    a3: \"hitOnWater\",\n    a4: off_14208BCB0);\n  if ( v259 != 0 ) /*0x1410e7505*/\n  {\n    v66 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v259 + 288LL))(a1: v259); /*0x1410e7531*/\n    if ( v258 != nullptr ) /*0x1410e7537*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e7544*/\n  }\n  else\n  {\n    if ( v258 != nullptr ) /*0x1410e750f*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e751c*/\n    v66 = 0; /*0x1410e751f*/\n  }\n  *(_BYTE *)(a1 + 1033) = v66; /*0x1410e754b*/\n  LODWORD(v281) = 0; /*0x1410e7558*/\n  *(float *)(a1 + 1228) = sub_140754F00(a1: v3, a2: \"visibleFire\", a3: &v281); /*0x1410e7568*/\n  LODWORD(v281) = 0; /*0x1410e7577*/\n  *(float *)(a1 + 1224) = sub_140754F00(a1: v3, a2: \"audibleFire\", a3: &v281); /*0x1410e7587*/\n  LODWORD(v281) = 0; /*0x1410e7596*/\n  *(float *)(a1 + 1236) = sub_140754F00(a1: v3, a2: \"visibleFireTime\", a3: &v281); /*0x1410e75a6*/\n  LODWORD(v281) = 1065353216; /*0x1410e75b5*/\n  v67 = sub_140754F00(a1: v3, a2: \"shootDistraction\", a3: &v281); /*0x1410e75bf*/\n  *(float *)(a1 + 1232) = v67; /*0x1410e75c8*/\n  if ( v67 == -1.0 ) /*0x1410e75d0*/\n    *(float *)(a1 + 1232) = (float)((float)(*(float *)(a1 + 1224) * *(float *)(a1 + 1224)) /*0x1410e75f6*/\n                                  + (float)(*(float *)(a1 + 1228) * *(float *)(a1 + 1228)))\n                          * 0.0099999998;\n  v68 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e7610*/\n          a1: v3,\n          a2: &v260,\n          a3: \"irLock\");\n  *(_BYTE *)(a1 + 964) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v68 + 8) + 288LL))(a1: *(_QWORD *)(v68 + 8)); /*0x1410e7623*/\n  if ( v260 != 0 ) /*0x1410e7631*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v260 + 32) + 24LL))(a1: v260 + 32); /*0x1410e763e*/\n  v69 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e7653*/\n          a1: v3,\n          a2: &v260,\n          a3: \"laserLock\");\n  *(_BYTE *)(a1 + 965) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v69 + 8) + 288LL))(a1: *(_QWORD *)(v69 + 8)); /*0x1410e7666*/\n  if ( v260 != 0 ) /*0x1410e7674*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v260 + 32) + 24LL))(a1: v260 + 32); /*0x1410e7681*/\n  v70 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e7696*/\n          a1: v3,\n          a2: &v260,\n          a3: \"nvLock\");\n  *(_BYTE *)(a1 + 966) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v70 + 8) + 288LL))(a1: *(_QWORD *)(v70 + 8)); /*0x1410e76a9*/\n  if ( v260 != 0 ) /*0x1410e76b7*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v260 + 32) + 24LL))(a1: v260 + 32); /*0x1410e76c4*/\n  v71 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e76d9*/\n          a1: v3,\n          a2: &v260,\n          a3: \"artilleryLock\");\n  *(_BYTE *)(a1 + 967) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v71 + 8) + 288LL))(a1: *(_QWORD *)(v71 + 8)); /*0x1410e76ec*/\n  if ( v260 != 0 ) /*0x1410e76fa*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v260 + 32) + 24LL))(a1: v260 + 32); /*0x1410e7707*/\n  if ( *(_BYTE *)(a1 + 967) != 0 ) /*0x1410e7711*/\n  {\n    *(_QWORD *)(a1 + 1016) = 0; /*0x1410e7713*/\n    *(_DWORD *)(a1 + 940) = 0; /*0x1410e771a*/\n  }\n  (*(void (__fastcall **)(__int64, char **, const char *, __int64 (__fastcall ***)()))(*(_QWORD *)v3 + 568LL))( /*0x1410e773a*/\n    a1: v3,\n    a2: &v258,\n    a3: \"autoSeekTarget\",\n    a4: off_14208BCB0);\n  if ( v259 != 0 ) /*0x1410e7748*/\n  {\n    v72 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v259 + 288LL))(a1: v259); /*0x1410e7774*/\n    if ( v258 != nullptr ) /*0x1410e777a*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e7787*/\n  }\n  else\n  {\n    if ( v258 != nullptr ) /*0x1410e7752*/\n      (*(void (__fastcall **)(char *))(*((_QWORD *)v258 + 4) + 24LL))(a1: v258 + 32); /*0x1410e775f*/\n    v72 = 0; /*0x1410e7762*/\n  }\n  *(_BYTE *)(a1 + 980) = v72; /*0x1410e778a*/\n  v73 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e77a2*/\n          a1: v3,\n          a2: &v260,\n          a3: \"manualControl\");\n  *(_BYTE *)(a1 + 981) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v73 + 8) + 288LL))(a1: *(_QWORD *)(v73 + 8)); /*0x1410e77b5*/\n  if ( v260 != 0 ) /*0x1410e77c3*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v260 + 32) + 24LL))(a1: v260 + 32); /*0x1410e77d0*/\n  LODWORD(v281) = 1120403456; /*0x1410e77d7*/\n  *(float *)(a1 + 984) = sub_140754F00(a1: v3, a2: \"manualControlOffset\", a3: &v281); /*0x1410e77ed*/\n  v74 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e7807*/\n          a1: v3,\n          a2: &v260,\n          a3: \"explosive\");\n  v75 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v74 + 8) + 272LL))(a1: *(_QWORD *)(v74 + 8)); /*0x1410e7814*/\n  v76 = v260; /*0x1410e781a*/\n  *(float *)(a1 + 992) = v75; /*0x1410e781f*/\n  if ( v76 != 0 ) /*0x1410e782a*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v76 + 32) + 24LL))(a1: v76 + 32); /*0x1410e7837*/\n  v77 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e784c*/\n          a1: v3,\n          a2: &v260,\n          a3: \"caliber\");\n  v78 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v77 + 8) + 272LL))(a1: *(_QWORD *)(v77 + 8)); /*0x1410e7859*/\n  v79 = v260; /*0x1410e785f*/\n  *(float *)(a1 + 996) = v78; /*0x1410e7864*/\n  if ( v79 != 0 ) /*0x1410e786f*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v79 + 32) + 24LL))(a1: v79 + 32); /*0x1410e787c*/\n  v80 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e7891*/\n          a1: v3,\n          a2: &v260,\n          a3: \"deflecting\");\n  v81 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v80 + 8) + 272LL))(a1: *(_QWORD *)(v80 + 8)); /*0x1410e789e*/\n  v82 = v260; /*0x1410e78a4*/\n  *(float *)(a1 + 1000) = v81; /*0x1410e78a9*/\n  if ( v82 != 0 ) /*0x1410e78b4*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v82 + 32) + 24LL))(a1: v82 + 32); /*0x1410e78c1*/\n  v83 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e78d6*/\n          a1: v3,\n          a2: &v260,\n          a3: \"lockSeekRadius\");\n  v84 = (*(float (__fastcall **)(_QWORD))(**(_QWORD **)(v83 + 8) + 272LL))(a1: *(_QWORD *)(v83 + 8)); /*0x1410e78e3*/\n  v85 = v260; /*0x1410e78e9*/\n  *(float *)(a1 + 976) = v84; /*0x1410e78ee*/\n  if ( v85 != 0 ) /*0x1410e78f9*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v85 + 32) + 24LL))(a1: v85 + 32); /*0x1410e7906*/\n  LODWORD(v281) = 1061997773; /*0x1410e790d*/\n  *(float *)(a1 + 1004) = sub_140754F00(a1: v3, a2: \"deflectionSlowDown\", a3: &v281); /*0x1410e7923*/\n  v86 = (*(__int64 (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v3 + 584LL))( /*0x1410e793d*/\n          a1: v3,\n          a2: &v260,\n          a3: \"weaponLockSystem\");\n  *(_DWORD *)(a1 + 1036) = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(v86 + 8) + 280LL))(a1: *(_QWORD *)(v86 + 8)); /*0x1410e7950*/\n  if ( v260 != 0 ) /*0x1410e795e*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v260 + 32) + 24LL))(a1: v260 + 32); /*0x1410e796b*/",
+  "line_count": 682,
+  "total_lines": 1891,
+  "truncated": true,
+  "cursor": {
+    "next": 682
+  },
+  "refs": [
+    {
+      "addr": "0x140e6ba60",
+      "name": "sub_140E6BA60"
+    },
+    {
+      "addr": "0x141c62dbc",
+      "name": "aCost",
+      "string": "cost"
+    },
+    {
+      "addr": "0x141ad47c4",
+      "name": "aHit",
+      "string": "hit"
+    },
+    {
+      "addr": "0x141c3f738",
+      "name": "aIndirecthit",
+      "string": "indirectHit"
+    },
+    {
+      "addr": "0x141c8a3e0",
+      "name": "aIndirecthitran",
+      "string": "indirectHitRange"
+    },
+    {
+      "addr": "0x141c8a3f8",
+      "name": "aUnderwaterhitr",
+      "string": "underwaterHitRangeCoef"
+    },
+    {
+      "addr": "0x141c8a410",
+      "name": "aExplosionforce",
+      "string": "explosionForceCoef"
+    },
+    {
+      "addr": "0x141c8a428",
+      "name": "aMaxcontrolrang",
+      "string": "maxControlRange"
+    },
+    {
+      "addr": "0x141c8a438",
+      "name": "aManeuvrability",
+      "string": "maneuvrability"
+    },
+    {
+      "addr": "0x141c8a448",
+      "name": "aTrackoversteer",
+      "string": "trackOversteer"
+    },
+    {
+      "addr": "0x141c8a458",
+      "name": "aTracklead",
+      "string": "trackLead"
+    },
+    {
+      "addr": "0x141bd20f8",
+      "name": "aThrust_0",
+      "string": "thrust"
+    },
+    {
+      "addr": "0x141c8a468",
+      "name": "aThrusttime_0",
+      "string": "thrustTime"
+    },
+    {
+      "addr": "0x141c8a478",
+      "name": "aInittime_0",
+      "string": "initTime"
+    },
+    {
+      "addr": "0x141c3f778",
+      "name": "aExplosiontime",
+      "string": "explosionTime"
+    },
+    {
+      "addr": "0x141c8a488",
+      "name": "aFusedistance",
+      "string": "fuseDistance"
+    },
+    {
+      "addr": "0x141b44c78",
+      "name": "aMaxspeed",
+      "string": "maxSpeed"
+    },
+    {
+      "addr": "0x141c8a498",
+      "name": "aSideairfrictio",
+      "string": "sideAirFriction"
+    },
+    {
+      "addr": "0x141c8a4a8",
+      "name": "aSimulationstep",
+      "string": "simulationStep"
+    },
+    {
+      "addr": "0x140754f00",
+      "name": "sub_140754F00"
+    },
+    {
+      "addr": "0x141c8a4b8",
+      "name": "aExplosioneffec_2",
+      "string": "explosionEffectsRadius"
+    },
+    {
+      "addr": "0x141c2d1e0",
+      "name": "aAirfriction",
+      "string": "airFriction"
+    },
+    {
+      "addr": "0x141c2d1f0",
+      "name": "aWaterfriction",
+      "string": "waterFriction"
+    },
+    {
+      "addr": "0x141c8a4d0",
+      "name": "aFlareairfricti",
+      "string": "flareAirFriction"
+    },
+    {
+      "addr": "0x141c2d200",
+      "name": "aWatermunition",
+      "string": "waterMunition"
+    },
+    {
+      "addr": "0x14208bcb0",
+      "name": "off_14208BCB0"
+    },
+    {
+      "addr": "0x141c8a4e8",
+      "name": "aIscraterorient",
+      "string": "isCraterOriented"
+    },
+    {
+      "addr": "0x141c8a500",
+      "name": "aCoefgravity",
+      "string": "coefGravity"
+    },
+    {
+      "addr": "0x141c8a510",
+      "name": "aTypicalspeed",
+      "string": "typicalSpeed"
+    },
+    {
+      "addr": "0x141c8a520",
+      "name": "aMissilelockcon",
+      "string": "missileLockCone"
+    },
+    {
+      "addr": "0x1419d5100",
+      "name": "sub_1419D5100"
+    },
+    {
+      "addr": "0x141c8a530",
+      "name": "aMissilelockmax",
+      "string": "missileLockMaxDistance"
+    },
+    {
+      "addr": "0x141c8a548",
+      "name": "aMissilelockmin",
+      "string": "missileLockMinDistance"
+    },
+    {
+      "addr": "0x141c8a560",
+      "name": "aMissilelockmax_0",
+      "string": "missileLockMaxSpeed"
+    },
+    {
+      "addr": "0x141c8a578",
+      "name": "aMissilekeeploc",
+      "string": "missileKeepLockedCone"
+    },
+    {
+      "addr": "0x141c8a590",
+      "name": "aMissilemanualc",
+      "string": "missileManualControlCone"
+    },
+    {
+      "addr": "0x141c8a5b0",
+      "name": "aTracerscale",
+      "string": "tracerScale"
+    },
+    {
+      "addr": "0x141c8a5c0",
+      "name": "aNvgonly",
+      "string": "nvgOnly"
+    },
+    {
+      "addr": "0x141c8a5c8",
+      "name": "aTracerstarttim",
+      "string": "tracerStartTime"
+    },
+    {
+      "addr": "0x141c8a5d8",
+      "name": "aTracerendtime",
+      "string": "tracerEndTime"
+    },
+    {
+      "addr": "0x141c8a5e8",
+      "name": "aHitonwater",
+      "string": "hitOnWater"
+    },
+    {
+      "addr": "0x141c8a5f8",
+      "name": "aVisiblefire",
+      "string": "visibleFire"
+    },
+    {
+      "addr": "0x141c8a608",
+      "name": "aAudiblefire",
+      "string": "audibleFire"
+    },
+    {
+      "addr": "0x141c8a618",
+      "name": "aVisiblefiretim",
+      "string": "visibleFireTime"
+    },
+    {
+      "addr": "0x141c8a628",
+      "name": "aShootdistracti",
+      "string": "shootDistraction"
+    },
+    {
+      "addr": "0x141c8a63c",
+      "name": "aIrlock",
+      "string": "irLock"
+    },
+    {
+      "addr": "0x141c8a648",
+      "name": "aLaserlock",
+      "string": "laserLock"
+    },
+    {
+      "addr": "0x141c8a654",
+      "name": "aNvlock",
+      "string": "nvLock"
+    },
+    {
+      "addr": "0x141c8a660",
+      "name": "aArtillerylock",
+      "string": "artilleryLock"
+    },
+    {
+      "addr": "0x141c8a670",
+      "name": "aAutoseektarget_0",
+      "string": "autoSeekTarget"
+    },
+    {
+      "addr": "0x141c8a680",
+      "name": "aManualcontrol",
+      "string": "manualControl"
+    },
+    {
+      "addr": "0x141c8a690",
+      "name": "aManualcontrolo",
+      "string": "manualControlOffset"
+    },
+    {
+      "addr": "0x141b97b08",
+      "name": "aExplosive",
+      "string": "explosive"
+    },
+    {
+      "addr": "0x141c8a6a8",
+      "name": "aCaliber",
+      "string": "caliber"
+    },
+    {
+      "addr": "0x141c8a6b0",
+      "name": "aDeflecting",
+      "string": "deflecting"
+    },
+    {
+      "addr": "0x141c8a6c0",
+      "name": "aLockseekradius",
+      "string": "lockSeekRadius"
+    },
+    {
+      "addr": "0x141c8a6d0",
+      "name": "aDeflectionslow",
+      "string": "deflectionSlowDown"
+    },
+    {
+      "addr": "0x141c8a6e8",
+      "name": "aWeaponlocksyst",
+      "string": "weaponLockSystem"
+    },
+    {
+      "addr": "0x141c8a700",
+      "name": "aCmimmunity",
+      "string": "cmImmunity"
+    },
+    {
+      "addr": "0x141c8a710",
+      "name": "aActivesensoral",
+      "string": "activeSensorAlwaysOn"
+    },
+    {
+      "addr": "0x141c8a728",
+      "name": "aMaverickweapon_0",
+      "string": "maverickweaponIndexOffset"
+    },
+    {
+      "addr": "0x141ad6c40",
+      "name": "aMaverickweapon",
+      "string": "maverickweapon"
+    },
+    {
+      "addr": "0x141c8a748",
+      "name": "aLocktype",
+      "string": "lockType"
+    },
+    {
+      "addr": "0x141c8a758",
+      "name": "aDirectionalexp",
+      "string": "directionalExplosion"
+    },
+    {
+      "addr": "0x141c8a770",
+      "name": "aExplosionangle",
+      "string": "explosionAngle"
+    },
+    {
+      "addr": "0x141c8a780",
+      "name": "aMinimumsafezon",
+      "string": "minimumSafeZone"
+    },
+    {
+      "addr": "0x141c8a790",
+      "name": "aExplosioneffec_3",
+      "string": "explosionEffects"
+    },
+    {
+      "addr": "0x14012a940",
+      "name": "sub_14012A940"
+    },
+    {
+      "addr": "0x141c8a7a8",
+      "name": "aCratereffects",
+      "string": "craterEffects"
+    },
+    {
+      "addr": "0x141c8a7b8",
+      "name": "aCraterwatereff",
+      "string": "craterWaterEffects"
+    },
+    {
+      "addr": "0x141c8a7d0",
+      "name": "aWatereffectoff",
+      "string": "waterEffectOffset"
+    },
+    {
+      "addr": "0x141c8a7e8",
+      "name": "aHiteffects_0",
+      "string": "HitEffects"
+    },
+    {
+      "addr": "0x1410f5100",
+      "name": "sub_1410F5100"
+    },
+    {
+      "addr": "0x1410f5950",
+      "name": "sub_1410F5950"
+    },
+    {
+      "addr": "0x1403e9d50",
+      "name": "sub_1403E9D50"
+    },
+    {
+      "addr": "0x14013b770",
+      "name": "sub_14013B770"
+    },
+    {
+      "addr": "0x14012a8b0",
+      "name": "sub_14012A8B0"
+    },
+    {
+      "addr": "0x1420880c8",
+      "name": "off_1420880C8"
+    },
+    {
+      "addr": "0x141c8a7f8",
+      "name": "aEffectssmoke",
+      "string": "effectsSmoke"
+    },
+    {
+      "addr": "0x141c8a808",
+      "name": "aEffectflare",
+      "string": "effectFlare"
+    },
+    {
+      "addr": "0x141c8a818",
+      "name": "aEffectfly",
+      "string": "effectFly"
+    },
+    {
+      "addr": "0x141c8a828",
+      "name": "aMinejumpeffect",
+      "string": "mineJumpEffects"
+    },
+    {
+      "addr": "0x141b33638",
+      "name": "aTimetolive",
+      "string": "timeToLive"
+    },
+    {
+      "addr": "0x141c8a838",
+      "name": "aMintimetolive",
+      "string": "minTimeToLive"
+    },
+    {
+      "addr": "0x141c8a848",
+      "name": "aDefaultmagazin",
+      "string": "defaultMagazine"
+    },
+    {
+      "addr": "0x1410f0d40",
+      "name": "sub_1410F0D40"
+    },
+    {
+      "addr": "0x141c8a858",
+      "name": "aAimabovetarget",
+      "string": "aimAboveTarget"
+    },
+    {
+      "addr": "0x14013a0c0",
+      "name": "sub_14013A0C0"
+    },
+    {
+      "addr": "0x14013ba80",
+      "name": "sub_14013BA80"
+    },
+    {
+      "addr": "0x141c8a868",
+      "name": "aAimabovedefaul",
+      "string": "aimAboveDefault"
+    },
+    {
+      "addr": "0x1410ee240",
+      "name": "sub_1410EE240"
+    },
+    {
+      "addr": "0x141c8a878",
+      "name": "aTracercolor",
+      "string": "tracerColor"
+    },
+    {
+      "addr": "0x1411dec00",
+      "name": "sub_1411DEC00"
+    },
+    {
+      "addr": "0x141c8a888",
+      "name": "aTracercolorr",
+      "string": "tracerColorR"
+    },
+    {
+      "addr": "0x141c8a898",
+      "name": "aExplosiontype",
+      "string": "explosionType"
+    },
+    {
+      "addr": "0x142164310",
+      "name": "CurrentDirectory"
+    },
+    {
+      "addr": "0x14126c8c0",
+      "name": "sub_14126C8C0"
+    },
+    {
+      "addr": "0x141ba2014",
+      "name": "aBomb",
+      "string": "bomb"
+    },
+    {
+      "addr": "0x141b258e8",
+      "name": "aMine",
+      "string": "mine"
+    },
+    {
+      "addr": "0x141aa4e80",
+      "name": "aSimulation",
+      "string": "simulation"
+    },
+    {
+      "addr": "0x1410cc850",
+      "name": "sub_1410CC850"
+    },
+    {
+      "addr": "0x140398310",
+      "name": "sub_140398310"
+    },
+    {
+      "addr": "0x141c8a8a8",
+      "name": "aSBadAmmoSimula",
+      "string": "%s: Bad ammo simulation %s"
+    },
+    {
+      "addr": "0x141b58e88",
+      "name": "aWeapontype",
+      "string": "weaponType"
+    },
+    {
+      "addr": "0x141a8e9d0",
+      "name": "byte_141A8E9D0"
+    },
+    {
+      "addr": "0x140b24f20",
+      "name": "sub_140B24F20"
+    },
+    {
+      "addr": "0x141c8a8c8",
+      "name": "aSBadAmmoWeapon",
+      "string": "%s: Bad ammo weapon type %s"
+    },
+    {
+      "addr": "0x141add1c8",
+      "name": "aEventhandlers",
+      "string": "EventHandlers"
+    },
+    {
+      "addr": "0x1410f3320",
+      "name": "sub_1410F3320"
+    },
+    {
+      "addr": "0x14040eac0",
+      "name": "sub_14040EAC0"
+    },
+    {
+      "addr": "0x1403e1dc0",
+      "name": "sub_1403E1DC0"
+    },
+    {
+      "addr": "0x141a94868",
+      "name": "aIcon_1",
+      "string": "icon"
+    },
+    {
+      "addr": "0x140f96630",
+      "name": "sub_140F96630"
+    },
+    {
+      "addr": "0x1401297b0",
+      "name": "sub_1401297B0"
+    },
+    {
+      "addr": "0x1410c03c0",
+      "name": "sub_1410C03C0"
+    },
+    {
+      "addr": "0x141c8a8e8",
+      "name": "aWhistledist",
+      "string": "whistleDist"
+    },
+    {
+      "addr": "0x141c8a8f8",
+      "name": "aWhistleonfire",
+      "string": "whistleOnFire"
+    },
+    {
+      "addr": "0x141c8a908",
+      "name": "aCamshakeexplod",
+      "string": "CamShakeExplode"
+    },
+    {
+      "addr": "0x1410e98b0",
+      "name": "sub_1410E98B0"
+    },
+    {
+      "addr": "0x141c8a918",
+      "name": "aCamshakefire_0",
+      "string": "CamShakeFire"
+    },
+    {
+      "addr": "0x141c8a928",
+      "name": "aCamshakeplayer",
+      "string": "CamShakePlayerFire"
+    },
+    {
+      "addr": "0x141c8a940",
+      "name": "aCamshakehit",
+      "string": "CamShakeHit"
+    },
+    {
+      "addr": "0x141c8a950",
+      "name": "aCameraviewavai",
+      "string": "cameraViewAvailable"
+    },
+    {
+      "addr": "0x1410ed8f0",
+      "name": "sub_1410ED8F0"
+    },
+    {
+      "addr": "0x141c8a968",
+      "name": "aDeflectiondird",
+      "string": "deflectionDirDistribution"
+    },
+    {
+      "addr": "0x141c8a988",
+      "name": "aPenetrationdir",
+      "string": "penetrationDirDistribution"
+    },
+    {
+      "addr": "0x141c8a9a8",
+      "name": "aSuppressionrad",
+      "string": "suppressionRadiusBulletClose"
+    },
+    {
+      "addr": "0x141c8a9c8",
+      "name": "aSuppressionrad_0",
+      "string": "suppressionRadiusHit"
+    },
+    {
+      "addr": "0x141c8a9e0",
+      "name": "aDangerradiusbu",
+      "string": "dangerRadiusBulletClose"
+    },
+    {
+      "addr": "0x141c8a9f8",
+      "name": "aDangerradiushi",
+      "string": "dangerRadiusHit"
+    },
+    {
+      "addr": "0x141c8aa08",
+      "name": "aSuppressionrad_1",
+      "string": "suppressionRadiusGrenadeClose"
+    },
+    {
+      "addr": "0x141c8aa28",
+      "name": "aDangerradiusgr",
+      "string": "dangerRadiusGrenadeClose"
+    },
+    {
+      "addr": "0x141c8aa48",
+      "name": "aAiammousagefla",
+      "string": "aiAmmoUsageFlags"
+    },
+    {
+      "addr": "0x141c8aa60",
+      "name": "aAiammousagefla_0",
+      "string": "aiAmmoUsageFlagsStrict"
+    },
+    {
+      "addr": "0x141c8aa78",
+      "name": "aAirlock",
+      "string": "airLock"
+    },
+    {
+      "addr": "0x141c8aa80",
+      "name": "aAllowagainstin",
+      "string": "allowAgainstInfantry"
+    },
+    {
+      "addr": "0x1403e3f50",
+      "name": "sub_1403E3F50"
+    },
+    {
+      "addr": "0x141c8aa98",
+      "name": "aMindamageforca",
+      "string": "minDamageForCamShakeHit"
+    },
+    {
+      "addr": "0x141c8aab0",
+      "name": "aWarheadname",
+      "string": "warheadName"
+    },
+    {
+      "addr": "0x140351720",
+      "name": "sub_140351720"
+    },
+    {
+      "addr": "0x1422110e8",
+      "name": "unk_1422110E8"
+    },
+    {
+      "addr": "0x140e6a490",
+      "name": "sub_140E6A490"
+    },
+    {
+      "addr": "0x141c8aac0",
+      "name": "aGrenadebase",
+      "string": "GrenadeBase"
+    },
+    {
+      "addr": "0x141c8aad0",
+      "name": "aChemlightBase",
+      "string": "Chemlight_base"
+    }
+  ]
+}

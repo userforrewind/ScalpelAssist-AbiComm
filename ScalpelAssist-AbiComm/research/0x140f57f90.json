@@ -1,0 +1,20 @@
+{
+  "addr": "0x140f57f90",
+  "code": "bool __fastcall sub_140F57F90(__int64 a1, void *a2)\n{\n  return &unk_1420BD1C4 == a2 || &unk_1420B9498 == a2; /*0x140f57f9e*/\n}",
+  "line_count": 4,
+  "total_lines": 4,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1420bd1c4",
+      "name": "unk_1420BD1C4"
+    },
+    {
+      "addr": "0x1420b9498",
+      "name": "unk_1420B9498"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "addr": "0x140f54ed0",
+  "code": "_DWORD *__fastcall sub_140F54ED0(__int64 a1, _DWORD *a2, __int64 a3, __int64 a4, int a5)\n{\n  __int64 *v8; // rdi\n  __int64 v9; // rbx\n  __int64 v10; // rax\n  unsigned int *v11; // rax\n  __m128 v12; // xmm2\n  __m128 v13; // xmm0\n  __m128 v14; // xmm3\n  unsigned int *v15; // rax\n  __m128 v17; // xmm5\n  _DWORD v18[6]; // [rsp+30h] [rbp-18h] BYREF\n\n  if ( *(_BYTE *)(a1 + 936) != 0 && (*(_BYTE *)(a1 + 940) & 0xF) == 0 && (v8 = *(__int64 **)(a3 + 16)) != nullptr ) /*0x140f54f0f*/\n  {\n    if ( (*(unsigned __int8 (__fastcall **)(_QWORD, void *))(*v8 + 200))(a1: *(_QWORD *)(a3 + 16), a2: &unk_1420A14D0) != 0 ) /*0x140f54f2a*/\n    {\n      v9 = *v8; /*0x140f54f34*/\n      v10 = (*(__int64 (__fastcall **)(__int64 *))(*v8 + 424))(a1: v8); /*0x140f54f37*/\n      v11 = (unsigned int *)(*(__int64 (__fastcall **)(__int64 *, _DWORD *, __int64, __int64, int))(v9 + 5848))( /*0x140f54f53*/\n                              a1: v8,\n                              a2: v18,\n                              a3: v10,\n                              a4: a3,\n                              a5);\n      v12 = (__m128)*v11; /*0x140f54f5e*/\n      v13 = (__m128)v11[1]; /*0x140f54f62*/\n      v14 = (__m128)v11[2]; /*0x140f54f67*/\n    }\n    else\n    {\n      v12 = 0u; /*0x140f54f7b*/\n      v18[0] = 0; /*0x140f54f8b*/\n      v18[1] = 0; /*0x140f54f91*/\n      v18[2] = 0; /*0x140f54f97*/\n      v13 = 0u; /*0x140f54f9d*/\n      v14 = 0u; /*0x140f54fa2*/\n    }\n  }\n  else\n  {\n    v15 = *(unsigned int **)(a3 + 8); /*0x140f54fa9*/\n    v12 = (__m128)v15[62]; /*0x140f54fad*/\n    v13 = (__m128)v15[63]; /*0x140f54fb5*/\n    v14 = (__m128)v15[64]; /*0x140f54fbd*/\n  }\n  v17 = _mm_add_ps( /*0x140f55014*/\n          _mm_add_ps(\n            _mm_mul_ps(_mm_shuffle_ps(v13, v13, 0), *(__m128 *)(a4 + 12)),\n            _mm_mul_ps(_mm_shuffle_ps(v12, v12, 0), *(__m128 *)a4)),\n          _mm_add_ps(\n            _mm_mul_ps(_mm_shuffle_ps(v14, v14, 0), *(__m128 *)(a4 + 24)),\n            _mm_movelh_ps((__m128)*(unsigned __int64 *)(a4 + 36), (__m128)*(unsigned int *)(a4 + 44))));\n  *a2 = v17.m128_i32[0]; /*0x140f55017*/\n  a2[1] = _mm_shuffle_ps(v17, v17, 85).m128_u32[0]; /*0x140f55027*/\n  a2[2] = _mm_shuffle_ps(v17, v17, 170).m128_u32[0]; /*0x140f5502d*/\n  return a2; /*0x140f55033*/\n}",
+  "line_count": 58,
+  "total_lines": 58,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1420a14d0",
+      "name": "unk_1420A14D0"
+    }
+  ]
+}

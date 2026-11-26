@@ -1,0 +1,16 @@
+{
+  "addr": "0x140f544d0",
+  "code": "__int64 __fastcall sub_140F544D0(__int64 a1, __int64 a2, unsigned int a3)\n{\n  __int64 v3; // r9\n  __int64 v5; // rax\n  void ***v6; // rax\n  void *v7; // rcx\n\n  v3 = *(int *)(a1 + 240); /*0x140f544d0*/\n  if ( (int)v3 < 0 ) /*0x140f544da*/\n    return 0xFFFFFFFFLL; /*0x140f544dc*/\n  v5 = *(_QWORD *)(a2 + 744); /*0x140f544e2*/\n  if ( v5 == 0 || (v6 = *(void ****)(v5 + 1320)) == nullptr ) /*0x140f544f8*/\n    v6 = &off_1420C4048; /*0x140f544fa*/\n  v7 = v6[1][v3]; /*0x140f54508*/\n  return (*(__int64 (__fastcall **)(void *, _QWORD))(*(_QWORD *)v7 + 64LL))(a1: v7, a2: a3); /*0x140f544e1*/\n}",
+  "line_count": 16,
+  "total_lines": 16,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1420c4048",
+      "name": "off_1420C4048"
+    }
+  ]
+}

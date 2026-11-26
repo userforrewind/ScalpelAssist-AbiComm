@@ -1,0 +1,5 @@
+{
+  "result": "jz      loc_141000086",
+  "stdout": "default (1.0,)\n0x140f90dbe mov     rbp, [r8+8]\n0x140f90dc2 test    rbp, rbp\n0x140f90dc5 jz      loc_140F90EE0\n0x140f90dcb mov     rcx, [rdx+28h]\n0x140f90dcf test    rcx, rcx\n0x140f90dd2 jz      loc_140F90EE0\n0x140f90dd8 call    sub_1410D35F0\n0x140f90ddd test    al, al\n0x140f90ddf jz      loc_140F90ECB\n0x140f90de5 mov     rdx, [rbx+8]\n0x140f90de9 test    rdx, rdx\n0x140f90dec jz      loc_140F90E77\n",
+  "stderr": ""
+}

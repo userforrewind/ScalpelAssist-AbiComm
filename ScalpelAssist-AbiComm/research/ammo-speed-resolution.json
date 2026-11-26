@@ -1,0 +1,32 @@
+{
+  "addr": "0x140f90da0",
+  "code": "double __fastcall sub_140F90DA0(__int64 a1, __int64 a2, __int64 a3)\n{\n  __int64 v6; // rbp\n  __int64 v7; // rax\n  __int64 v8; // rax\n  __int64 v9; // rax\n  float *v10; // rbx\n  double v11; // xmm1_8\n  double result; // xmm0_8\n  double v13; // xmm1_8\n  __int64 v14; // [rsp+58h] [rbp+20h] BYREF\n\n  if ( a2 == 0 ) /*0x140f90db8*/\n    return 0.0; /*0x140f90db8*/\n  v6 = *(_QWORD *)(a3 + 8); /*0x140f90dbe*/\n  if ( v6 == 0 || *(_QWORD *)(a2 + 40) == 0 ) /*0x140f90dd2*/\n    return 0.0; /*0x140f90ee5*/\n  if ( (unsigned __int8)sub_1410D35F0() == 0 ) /*0x140f90ddf*/\n    goto LABEL_22; /*0x140f90ddf*/\n  if ( *(_QWORD *)(a3 + 8) != 0 /*0x140f90e1c*/\n    && (v7 = *(_QWORD *)(a3 + 16)) != 0\n    && *(_BYTE *)(v7 + 313) != 0\n    && *(_QWORD *)(*(_QWORD *)(a1 + 24) + 280LL) != 0\n    && (v8 = sub_141678E00()) != 0 )\n  {\n    sub_141689CA0(a1: v8, a2: &v14); /*0x140f90e26*/\n    v9 = v14; /*0x140f90e2b*/\n    if ( v14 != 0 ) /*0x140f90e33*/\n    {\n      v10 = (float *)sub_14063A220(a1: v14); /*0x140f90e3d*/\n      v9 = v14; /*0x140f90e40*/\n    }\n    else\n    {\n      v10 = (float *)&unk_1420CD278; /*0x140f90e47*/\n    }\n    if ( v9 != 0 ) /*0x140f90e51*/\n    {\n      if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v9 + 24), 0xFFFFFFFF) == 1 ) /*0x140f90e64*/\n        (*(void (__fastcall **)(__int64))(*(_QWORD *)(v9 + 16) + 8LL))(a1: v9 + 16); /*0x140f90e69*/\n      v14 = 0; /*0x140f90e6c*/\n    }\n  }\n  else\n  {\n    v10 = (float *)&unk_1420CD278; /*0x140f90e77*/\n  }\n  *(_QWORD *)&v11 = *(unsigned int *)(v6 + 1268); /*0x140f90e7e*/\n  if ( *(float *)&v11 > 0.0 ) /*0x140f90e8c*/\n  {\n    *(float *)&v11 = *(float *)&v11 * *v10; /*0x140f90e8e*/\n    return v11; /*0x140f90ea1*/\n  }\n  if ( *(float *)&v11 < 0.0 ) /*0x140f90ea2*/\n  {\n    HIDWORD(v13) = 0; /*0x140f90eb0*/\n    *(float *)&v13 = fabs(*(float *)(v6 + 1268)) * (float)(*(float *)(a2 + 132) * *v10); /*0x140f90eb7*/\n    return v13; /*0x140f90ebb*/\n  }\n  else\n  {\nLABEL_22:\n    *(_QWORD *)&result = *(unsigned int *)(a2 + 132); /*0x140f90ecb*/\n  }\n  return result; /*0x140f90e95*/\n}",
+  "line_count": 66,
+  "total_lines": 66,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1410d35f0",
+      "name": "sub_1410D35F0"
+    },
+    {
+      "addr": "0x141689ca0",
+      "name": "sub_141689CA0"
+    },
+    {
+      "addr": "0x14063a220",
+      "name": "sub_14063A220"
+    },
+    {
+      "addr": "0x1420cd278",
+      "name": "unk_1420CD278"
+    },
+    {
+      "addr": "0x141678e00",
+      "name": "sub_141678E00"
+    }
+  ]
+}

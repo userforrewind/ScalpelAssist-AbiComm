@@ -1,0 +1,32 @@
+{
+  "addr": "0x140cfbe10",
+  "code": "_DWORD *__fastcall sub_140CFBE10(_QWORD *a1, _DWORD *a2, __int64 a3, __int64 *a4, int a5, char a6)\n{\n  __int64 v10; // r8\n  __int64 v11; // rcx\n  __int64 v12; // rcx\n  __int64 v13; // rcx\n  __int64 v14; // rcx\n  int v15; // eax\n  __int64 v16; // rbx\n  __m128 *v17; // rax\n  __m128 v19[3]; // [rsp+30h] [rbp-48h] BYREF\n\n  if ( a4[1] != 0 && (unsigned __int8)sub_140F9E170(a1: a4[3], a2: (unsigned int)a5) != 0 ) /*0x140cfbe4f*/\n  {\n    v10 = *(_QWORD *)(a4[3] + 288); /*0x140cfbe64*/\n    v11 = *(_QWORD *)(*(_QWORD *)(v10 + 40LL * a5 + 24) + 72LL); /*0x140cfbe70*/\n    if ( v11 != 0 /*0x140cfbeb8*/\n      && (v12 = *(_QWORD *)(v11 + 104)) != 0\n      && (v13 = *(_QWORD *)(v12 + 40)) != 0\n      && (unsigned int)(*(_DWORD *)(v13 + 1176) - 6) <= 1\n      && *(_BYTE *)(*(_QWORD *)(v10 + 40LL * a5 + 8) + 220LL) == 0\n      && *(int *)((v14 = a4[1]) + 304) > 0 )\n    {\n      v15 = sub_140F54590(a1: v14, a2: 0); /*0x140cfbebc*/\n      sub_140F13700((_DWORD)a1, a2: (unsigned int)v19, a3, (_DWORD)a4, a5: v15, a6: 0); /*0x140cfbed8*/\n      sub_140F54CE0(a1: *a4, a2, a3: (__int64)a4, a4: (__int64)v19, a5, a6); /*0x140cfbefb*/\n    }\n    else\n    {\n      v16 = *a4; /*0x140cfbf0f*/\n      v17 = sub_140F138C0(a1, a2: v19, a3, a4, a5: 0); /*0x140cfbf20*/\n      sub_140F54CE0(a1: v16, a2, a3: (__int64)a4, a4: (__int64)v17, a5, a6); /*0x140cfbf41*/\n    }\n  }\n  else\n  {\n    *a2 = 0; /*0x140cfbf58*/\n    a2[1] = 0; /*0x140cfbf64*/\n    a2[2] = 1065353216; /*0x140cfbf71*/\n  }\n  return a2; /*0x140cfbf76*/\n}",
+  "line_count": 42,
+  "total_lines": 42,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140f54590",
+      "name": "sub_140F54590"
+    },
+    {
+      "addr": "0x140f13700",
+      "name": "sub_140F13700"
+    },
+    {
+      "addr": "0x140f54ce0",
+      "name": "sub_140F54CE0"
+    },
+    {
+      "addr": "0x140f138c0",
+      "name": "sub_140F138C0"
+    },
+    {
+      "addr": "0x140f9e170",
+      "name": "sub_140F9E170"
+    }
+  ]
+}

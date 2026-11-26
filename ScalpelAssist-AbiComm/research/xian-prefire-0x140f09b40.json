@@ -1,0 +1,16 @@
+{
+  "addr": "0x140f09b40",
+  "code": "int *__fastcall sub_140F09B40(__int64 a1, int a2)\n{\n  int v2; // eax\n\n  v2 = *(_DWORD *)(a1 + 7520); /*0x140f09b40*/\n  if ( v2 != 0 && a2 >= 0 && a2 < v2 ) /*0x140f09b50*/\n    return (int *)(*(_QWORD *)(a1 + 7512) + 12LL * a2); /*0x140f09b60*/\n  else\n    return &dword_141ABD740; /*0x140f09b65*/\n}",
+  "line_count": 10,
+  "total_lines": 10,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x141abd740",
+      "name": "dword_141ABD740"
+    }
+  ]
+}

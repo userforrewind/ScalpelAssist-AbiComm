@@ -1,0 +1,10 @@
+{
+  "addr": "0x140e35430",
+  "code": "bool __fastcall sub_140E35430(__int64 a1)\n{\n  __int64 v2; // r8\n  __int64 v3; // rcx\n  float *v4; // rax\n  float *v5; // rcx\n  float v6; // xmm0_4\n\n  if ( *(_DWORD *)(a1 + 1872) == 2 ) /*0x140e3543a*/\n    return *(_BYTE *)(a1 + 1914) != 0; /*0x140e3543a*/\n  if ( *(_QWORD *)(*(_QWORD *)(a1 + 1880) + 8LL) != 0 ) /*0x140e3544c*/\n    return *(_BYTE *)(a1 + 1914) != 0; /*0x140e3544c*/\n  v2 = *(_QWORD *)(a1 + 368); /*0x140e35452*/\n  if ( *(_BYTE *)(v2 + 981) == 0 && *(_DWORD *)(v2 + 988) == 0 ) /*0x140e3546b*/\n    return *(_BYTE *)(a1 + 1914) != 0; /*0x140e3546b*/\n  v3 = *(_QWORD *)(*(_QWORD *)(a1 + 1464) + 8LL); /*0x140e35474*/\n  if ( v3 == 0 || (*(_BYTE *)(v3 + 1508) & 0x11) != 0 ) /*0x140e35484*/\n    return *(_BYTE *)(a1 + 1914) != 0; /*0x140e354e1*/\n  v4 = *(float **)(a1 + 208); /*0x140e35486*/\n  v5 = *(float **)(v3 + 208); /*0x140e3548d*/\n  v6 = v5[13] - v4[13]; /*0x140e35499*/\n  return (float)(*(float *)(v2 + 888) * *(float *)(v2 + 888)) >= (float)((float)((float)((float)(v5[12] - v4[12]) /*0x140e354d9*/\n                                                                                       * (float)(v5[12] - v4[12]))\n                                                                               + (float)((float)(v5[11] - v4[11])\n                                                                                       * (float)(v5[11] - v4[11])))\n                                                                       + (float)(v6 * v6));\n}",
+  "line_count": 27,
+  "total_lines": 27,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  }
+}

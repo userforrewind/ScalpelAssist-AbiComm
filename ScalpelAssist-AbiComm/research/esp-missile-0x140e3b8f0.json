@@ -1,0 +1,76 @@
+{
+  "addr": "0x140e3b8f0",
+  "code": "void __fastcall sub_140E3B8F0(__int64 a1)\n{\n  int v2; // ecx\n  int v3; // ecx\n  int v4; // ecx\n  int v5; // eax\n  __int64 v6; // rdi\n  __int64 v7; // rsi\n  _QWORD *v8; // rcx\n  float v9; // xmm1_4\n  float v10; // xmm2_4\n  float v11; // xmm2_4\n  float v12; // xmm6_4\n  float *v13; // rax\n  float v14; // xmm0_4\n  float v15; // xmm2_4\n  float v16; // xmm7_4\n  float v17; // xmm8_4\n  __int64 i; // rdi\n  float v19; // xmm6_4\n  __int64 v20; // rdi\n  __int64 v21; // rax\n  double v22; // xmm0_8\n  float v23; // xmm6_4\n  float v24; // xmm1_4\n  __int64 v25; // rdx\n  float v26; // [rsp+30h] [rbp-58h] BYREF\n  float v27; // [rsp+34h] [rbp-54h]\n  float v28; // [rsp+38h] [rbp-50h]\n  _DWORD v29[4]; // [rsp+40h] [rbp-48h] BYREF\n\n  v2 = *(_DWORD *)(a1 + 1872); /*0x140e3b905*/\n  if ( v2 != 0 ) /*0x140e3b90d*/\n  {\n    v3 = v2 - 1; /*0x140e3b913*/\n    if ( v3 != 0 ) /*0x140e3b916*/\n    {\n      v4 = v3 - 1; /*0x140e3b91c*/\n      if ( v4 != 0 ) /*0x140e3b91f*/\n      {\n        if ( v4 == 1 ) /*0x140e3b924*/\n          sub_140E3B590(a1); /*0x140e3b92d*/\n      }\n      else\n      {\n        v5 = *(_DWORD *)(a1 + 1896); /*0x140e3b937*/\n        *(_BYTE *)(a1 + 1913) = 0; /*0x140e3b93d*/\n        if ( v5 == 2 ) /*0x140e3b947*/\n        {\n          sub_140E3BC00(a1); /*0x140e3bb06*/\n        }\n        else if ( v5 == 32 ) /*0x140e3b950*/\n        {\n          v6 = *(_QWORD *)(a1 + 208); /*0x140e3b966*/\n          v7 = *(_QWORD *)(a1 + 368); /*0x140e3b975*/\n          v8 = *(_QWORD **)(*(_QWORD *)(a1 + 1880) + 8LL); /*0x140e3b97c*/\n          if ( v8 != nullptr ) /*0x140e3b983*/\n          {\n            (*(void (__fastcall **)(_QWORD *, _DWORD *, _QWORD, _QWORD, int *))(*v8 + 1728LL))( /*0x140e3b9a3*/\n              a1: v8,\n              a2: v29,\n              a3: v8[26],\n              a4: 0,\n              a5: &dword_141ABD720);\n            v9 = *(float *)v29; /*0x140e3b9a9*/\n            v10 = *(float *)&v29[2]; /*0x140e3b9af*/\n          }\n          else\n          {\n            v9 = *(float *)(a1 + 1900); /*0x140e3b9b7*/\n            v10 = *(float *)(a1 + 1908); /*0x140e3b9bf*/\n          }\n          v11 = v10 - *(float *)(v6 + 52); /*0x140e3b9cc*/\n          v26 = v9 - *(float *)(v6 + 44); /*0x140e3b9d1*/\n          v28 = v11; /*0x140e3b9d7*/\n          if ( (float)((float)(v26 * v26) + (float)(v11 * v11)) < (float)(*(float *)(v7 + 3968) * *(float *)(v7 + 3968)) /*0x140e3ba04*/\n            && (unsigned __int8)sub_140E36510(a1) != 0 )\n          {\n            *(_DWORD *)(a1 + 1872) = 3; /*0x140e3ba06*/\n          }\n          else\n          {\n            v12 = 0.0; /*0x140e3ba43*/\n            v27 = 0.0; /*0x140e3ba46*/\n            v13 = (float *)sub_140342A10(a1: &v26, a2: v29); /*0x140e3ba4e*/\n            v14 = v13[2]; /*0x140e3ba64*/\n            v15 = v13[1] * 20.0; /*0x140e3ba6d*/\n            v26 = *v13 * 20.0; /*0x140e3ba71*/\n            v27 = v15; /*0x140e3ba7b*/\n            v28 = v14 * 20.0; /*0x140e3ba81*/\n            v16 = *(float *)(v6 + 44); /*0x140e3ba87*/\n            v17 = *(float *)(v6 + 52); /*0x140e3ba8c*/\n            for ( i = 10; i != 0; --i ) /*0x140e3ba92*/\n            {\n              v12 = v12 + sub_1416354E0(a1: qword_14223B790); /*0x140e3bab3*/\n              v16 = v16 + v26; /*0x140e3bab7*/\n              v17 = v17 + v28; /*0x140e3babd*/\n            }\n            v19 = (float)(v12 * 0.1) + *(float *)(v7 + 3964); /*0x140e3bad2*/\n            *(float *)(a1 + 1920) = v16; /*0x140e3bada*/\n            *(float *)(a1 + 1928) = v17; /*0x140e3bae7*/\n            *(float *)(a1 + 1924) = v19; /*0x140e3baf6*/\n          }\n        }\n        else\n        {\n          sub_140E3A8B0(a1); /*0x140e3b955*/\n        }\n      }\n    }\n    else if ( (unsigned __int8)sub_140E35430(a1) != 0 /*0x140e3bb32*/\n           && (unsigned __int8)sub_140E3C0F0(a1) != 0\n           && (unsigned __int8)sub_140E3C050(a1) != 0 )\n    {\n      *(_DWORD *)(a1 + 1872) = 0; /*0x140e3bb34*/\n    }\n    else if ( (unsigned __int8)sub_140E3C4E0(a1) != 0 ) /*0x140e3bb4d*/\n    {\n      *(_DWORD *)(a1 + 1872) = 2; /*0x140e3bb53*/\n    }\n  }\n  else\n  {\n    v20 = *(_QWORD *)(a1 + 368); /*0x140e3bb62*/\n    v21 = sub_140E36AB0(a1, a2: v29, a3: 0); /*0x140e3bb74*/\n    v22 = sub_140341F30(a1: v21, a2: *(_QWORD *)(a1 + 208) + 32LL); /*0x140e3bb87*/\n    v23 = *(float *)&v22; /*0x140e3bb8f*/\n    if ( (unsigned __int8)sub_140E3CA40(a1) != 0 ) /*0x140e3bb99*/\n      v24 = *(float *)(v20 + 924); /*0x140e3bb9b*/\n    else\n      v24 = *(float *)(v20 + 920); /*0x140e3bba5*/\n    if ( v23 < v24 /*0x140e3bbe6*/\n      || ((unsigned __int8)sub_140E3CA40(a1) == 0 || (unsigned __int8)sub_140E35430(a1) == 0)\n      && (unsigned __int8)sub_140E30D50(a1: *(_QWORD *)(*(_QWORD *)(a1 + 1880) + 8LL), a2: v25, a3: a1) == 0 )\n    {\n      *(_DWORD *)(a1 + 1872) = 1; /*0x140e3bbec*/\n    }\n  }\n}",
+  "line_count": 139,
+  "total_lines": 139,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140e3b590",
+      "name": "sub_140E3B590"
+    },
+    {
+      "addr": "0x140e3bc00",
+      "name": "sub_140E3BC00"
+    },
+    {
+      "addr": "0x141abd720",
+      "name": "dword_141ABD720"
+    },
+    {
+      "addr": "0x140342a10",
+      "name": "sub_140342A10"
+    },
+    {
+      "addr": "0x1416354e0",
+      "name": "sub_1416354E0"
+    },
+    {
+      "addr": "0x14223b790",
+      "name": "qword_14223B790"
+    },
+    {
+      "addr": "0x140e36510",
+      "name": "sub_140E36510"
+    },
+    {
+      "addr": "0x140e3a8b0",
+      "name": "sub_140E3A8B0"
+    },
+    {
+      "addr": "0x140e3c4e0",
+      "name": "sub_140E3C4E0"
+    },
+    {
+      "addr": "0x140e35430",
+      "name": "sub_140E35430"
+    },
+    {
+      "addr": "0x140e3c0f0",
+      "name": "sub_140E3C0F0"
+    },
+    {
+      "addr": "0x140e3c050",
+      "name": "sub_140E3C050"
+    },
+    {
+      "addr": "0x140e36ab0",
+      "name": "sub_140E36AB0"
+    },
+    {
+      "addr": "0x140341f30",
+      "name": "sub_140341F30"
+    },
+    {
+      "addr": "0x140e3ca40",
+      "name": "sub_140E3CA40"
+    },
+    {
+      "addr": "0x140e30d50",
+      "name": "sub_140E30D50"
+    }
+  ]
+}

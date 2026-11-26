@@ -1,0 +1,28 @@
+{
+  "addr": "0x140f138c0",
+  "code": "__m128 *__fastcall sub_140F138C0(_QWORD *a1, __m128 *a2, __int64 a3, _QWORD *a4, char a5)\n{\n  __int64 v5; // rsi\n  _BYTE *v10; // rax\n  __int64 v11; // rax\n  unsigned int v12; // r14d\n  int v13; // ecx\n  __m128 v14; // xmm3\n  __m128 v15; // xmm6\n  unsigned int *v16; // rcx\n  __m128 v17; // xmm5\n  __m128 v18; // xmm4\n  __m128 v19; // xmm0\n  __int64 v20; // rax\n  unsigned int v21; // r14d\n  int v22; // ecx\n  __m128 v24[3]; // [rsp+38h] [rbp-81h] BYREF\n  _QWORD v25[18]; // [rsp+68h] [rbp-51h] BYREF\n\n  v5 = a4[1]; /*0x140f138df*/\n  qmemcpy(v24, byte_14208CE28, sizeof(v24)); /*0x140f13975*/\n  if ( v5 != 0 ) /*0x140f139b3*/\n  {\n    v10 = (_BYTE *)*a4; /*0x140f13a51*/\n    if ( *a4 == 0 || v10[936] == 0 || (v10[940] & 0xF) != 0 && v10[939] != 0 ) /*0x140f13a82*/\n    {\n      v20 = a1[25]; /*0x140f13c30*/\n      qmemcpy(v25, byte_14208CE28, 48); /*0x140f13c37*/\n      v21 = *(char *)(v20 + 777); /*0x140f13c77*/\n      if ( (v21 & 0x80000000) == 0 ) /*0x140f13c82*/\n      {\n        v22 = sub_140F54520(a1: v5, a2: a1[46], a3: v21, a4: *(unsigned int *)(v5 + 240)); /*0x140f13c9d*/\n        if ( v22 == -1 ) /*0x140f13ca2*/\n          v22 = sub_140F54280(a1: v5, a2: a1[46], a3: v21); /*0x140f13cb6*/\n        if ( a5 == 0 || *(_DWORD *)(v5 + 228) != 1 ) /*0x140f13cc5*/\n          (*(void (__fastcall **)(_QWORD *, _QWORD *, __int64, _QWORD, int))(*a1 + 2456LL))( /*0x140f13cdb*/\n            a1,\n            a2: v25,\n            a3,\n            a4: v21,\n            a5: v22);\n      }\n      qmemcpy(a2, v25, 32); /*0x140f13ce5*/\n      v19 = *(__m128 *)&v25[4]; /*0x140f13cf0*/\n      goto LABEL_26; /*0x140f13cf0*/\n    }\n    v11 = a1[25]; /*0x140f13a88*/\n    if ( v11 != 0 ) /*0x140f13a92*/\n    {\n      v12 = *(char *)(v11 + 777); /*0x140f13a94*/\n      if ( (v12 & 0x80000000) != 0 ) /*0x140f13a9f*/\n      {\nLABEL_16:\n        if ( (*(int (__fastcall **)(_QWORD *, _QWORD))(*a1 + 1336LL))(a1, a2: 0) > 0 ) /*0x140f13b0d*/\n        {\n          v14 = *(__m128 *)((char *)v24 + 12); /*0x140f13b18*/\n          v15 = *(__m128 *)((char *)&v24[1] + 8); /*0x140f13b1c*/\n          v16 = *(unsigned int **)(a4[1] + 1264LL); /*0x140f13b20*/\n          v17 = v24[0]; /*0x140f13b27*/\n          *a2 = _mm_add_ps( /*0x140f13b55*/\n                  _mm_add_ps(\n                    _mm_mul_ps(_mm_shuffle_ps((__m128)v16[1], (__m128)v16[1], 0), *(__m128 *)((char *)v24 + 12)),\n                    _mm_mul_ps(_mm_shuffle_ps((__m128)*v16, (__m128)*v16, 0), v24[0])),\n                  _mm_mul_ps(_mm_shuffle_ps((__m128)v16[2], (__m128)v16[2], 0), *(__m128 *)((char *)&v24[1] + 8)));\n          *(__m128 *)((char *)a2 + 12) = _mm_add_ps( /*0x140f13b82*/\n                                           _mm_add_ps(\n                                             _mm_mul_ps(_mm_shuffle_ps((__m128)v16[4], (__m128)v16[4], 0), v14),\n                                             _mm_mul_ps(_mm_shuffle_ps((__m128)v16[3], (__m128)v16[3], 0), v17)),\n                                           _mm_mul_ps(_mm_shuffle_ps((__m128)v16[5], (__m128)v16[5], 0), v15));\n          *(__m128 *)((char *)a2 + 24) = _mm_add_ps( /*0x140f13bb0*/\n                                           _mm_add_ps(\n                                             _mm_mul_ps(_mm_shuffle_ps((__m128)v16[7], (__m128)v16[7], 0), v14),\n                                             _mm_mul_ps(_mm_shuffle_ps((__m128)v16[6], (__m128)v16[6], 0), v17)),\n                                           _mm_mul_ps(_mm_shuffle_ps((__m128)v16[8], (__m128)v16[8], 0), v15));\n          v18 = _mm_add_ps( /*0x140f13bf5*/\n                  _mm_add_ps(\n                    _mm_add_ps(\n                      _mm_mul_ps(_mm_shuffle_ps((__m128)v16[11], (__m128)v16[11], 0), v15),\n                      _mm_mul_ps(_mm_shuffle_ps((__m128)v16[10], (__m128)v16[10], 0), v14)),\n                    _mm_mul_ps(_mm_shuffle_ps((__m128)v16[9], (__m128)v16[9], 0), v17)),\n                  _mm_movelh_ps(\n                    _mm_unpacklo_ps(_mm_shuffle_ps(v15, v15, 255), (__m128)v24[2].m128_u32[2]),\n                    (__m128)v24[2].m128_u32[3]));\n          a2[2].m128_i32[1] = v18.m128_i32[0]; /*0x140f13bf8*/\n          a2[2].m128_i32[2] = _mm_shuffle_ps(v18, v18, 85).m128_u32[0]; /*0x140f13c08*/\n          a2[2].m128_i32[3] = _mm_shuffle_ps(v18, v18, 170).m128_u32[0]; /*0x140f13c0d*/\n          return a2; /*0x140f13c12*/\n        }\n        qmemcpy(a2, v24, 32); /*0x140f13c1c*/\n        v19 = v24[2]; /*0x140f13c27*/\nLABEL_26:\n        a2[2] = v19; /*0x140f13cf4*/\n        return a2; /*0x140f13cf4*/\n      }\n    }\n    else\n    {\n      v12 = 0; /*0x140f13aa3*/\n    }\n    v13 = sub_140F544D0(a1: v5, a2: a1[46], a3: v12); /*0x140f13ab8*/\n    if ( v13 == -1 ) /*0x140f13abd*/\n      v13 = sub_140F54280(a1: v5, a2: a1[46], a3: v12); /*0x140f13ad1*/\n    if ( a5 == 0 || *(_DWORD *)(v5 + 228) != 1 ) /*0x140f13ae0*/\n      (*(void (__fastcall **)(_QWORD *, __m128 *, __int64, _QWORD, int))(*a1 + 2456LL))( /*0x140f13af7*/\n        a1,\n        a2: v24,\n        a3,\n        a4: v12,\n        a5: v13);\n    goto LABEL_16; /*0x140f13af7*/\n  }\n  qmemcpy(a2, byte_14208CE28, 48); /*0x140f139b9*/\n  return a2; /*0x140f13d00*/\n}",
+  "line_count": 114,
+  "total_lines": 114,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x14208ce28",
+      "name": "byte_14208CE28"
+    },
+    {
+      "addr": "0x140f54520",
+      "name": "sub_140F54520"
+    },
+    {
+      "addr": "0x140f54280",
+      "name": "sub_140F54280"
+    },
+    {
+      "addr": "0x140f544d0",
+      "name": "sub_140F544D0"
+    }
+  ]
+}

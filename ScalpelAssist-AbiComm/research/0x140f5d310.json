@@ -1,0 +1,10 @@
+{
+  "addr": "0x140f5d310",
+  "code": "void __fastcall sub_140F5D310(__int64 a1, _DWORD *a2, _DWORD *a3, _DWORD *a4, _DWORD *a5)\n{\n  char v5; // al\n  float v6; // xmm2_4\n  int v7; // eax\n  float v8; // xmm0_4\n  float v9; // xmm0_4\n  float v10; // xmm2_4\n  float v11; // xmm0_4\n  float v12; // xmm0_4\n\n  if ( a1 != 0 ) /*0x140f5d313*/\n  {\n    v5 = *(_BYTE *)(a1 + 616); /*0x140f5d319*/\n    if ( v5 != 0 ) /*0x140f5d322*/\n    {\n      if ( v5 != 2 ) /*0x140f5d32a*/\n      {\n        if ( v5 != 1 ) /*0x140f5d3cf*/\n          return; /*0x140f5d3cf*/\n        goto LABEL_17; /*0x140f5d3cf*/\n      }\n      v6 = *(float *)(a1 + 632); /*0x140f5d330*/\n      v7 = 2; /*0x140f5d338*/\n      v8 = *(float *)(a1 + 600); /*0x140f5d33d*/\n      if ( v6 >= v8 ) /*0x140f5d350*/\n      {\n        v9 = *(float *)(a1 + 604); /*0x140f5d360*/\n        if ( v6 <= v9 ) /*0x140f5d36b*/\n          v7 = 1; /*0x140f5d37b*/\n        else\n          *(float *)(a1 + 640) = v9 - 0.000099999997; /*0x140f5d371*/\n      }\n      else\n      {\n        *(float *)(a1 + 640) = v8 + 0.000099999997; /*0x140f5d356*/\n      }\n      v10 = *(float *)(a1 + 628); /*0x140f5d380*/\n      v11 = *(float *)(a1 + 608); /*0x140f5d388*/\n      if ( v10 >= v11 ) /*0x140f5d393*/\n      {\n        v12 = *(float *)(a1 + 612); /*0x140f5d3a3*/\n        if ( v10 <= v12 ) /*0x140f5d3ae*/\n          --v7; /*0x140f5d3be*/\n        else\n          *(float *)(a1 + 636) = v12 - 0.000099999997; /*0x140f5d3b4*/\n      }\n      else\n      {\n        *(float *)(a1 + 636) = v11 + 0.000099999997; /*0x140f5d399*/\n      }\n      if ( v7 == 0 ) /*0x140f5d3c2*/\n      {\n        *(_BYTE *)(a1 + 616) = 1; /*0x140f5d3c4*/\nLABEL_17:\n        *a2 = *(_DWORD *)(a1 + 600); /*0x140f5d3d1*/\n        *a3 = *(_DWORD *)(a1 + 604); /*0x140f5d3df*/\n        *a4 = *(_DWORD *)(a1 + 608); /*0x140f5d3e8*/\n        *a5 = *(_DWORD *)(a1 + 612); /*0x140f5d3f6*/\n      }\n    }\n  }\n}",
+  "line_count": 63,
+  "total_lines": 63,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  }
+}

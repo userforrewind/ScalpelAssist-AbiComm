@@ -1,0 +1,302 @@
+{
+  "addr": "0x1410d6e60",
+  "code": "__int64 __fastcall sub_1410D6E60(__int64 a1, const char *a2)\n{\n  __int64 v4; // rax\n  int v5; // xmm7_4\n  int v6; // xmm6_4\n  double v7; // xmm0_8\n  _QWORD *v8; // rcx\n  __int64 v9; // rax\n  __int64 v10; // rbx\n  __int64 v11; // rcx\n  _QWORD *v12; // rcx\n  _QWORD *v13; // rbx\n  _QWORD *v14; // rsi\n  _QWORD *v15; // rbx\n  __int64 v16; // rax\n  _QWORD *v17; // rbx\n  _DWORD *v18; // rbx\n  _QWORD *v19; // rbx\n  volatile signed __int32 **v20; // rbx\n  __int64 *v21; // rsi\n  __int64 v22; // r15\n  __int64 v23; // rsi\n  __int64 v24; // rbx\n  __int64 v25; // rax\n  _QWORD *v26; // rbx\n  float v27; // xmm0_4\n  __int64 v28; // rax\n  float v29; // xmm0_4\n  __int64 v30; // rax\n  int v31; // xmm6_4\n  double v32; // xmm0_8\n  _QWORD *v33; // rcx\n  double v34; // xmm0_8\n  _QWORD *v35; // rcx\n  volatile signed __int32 *v36; // rcx\n  volatile signed __int32 *v37; // rax\n  volatile signed __int32 *v38; // rax\n  char *v39; // rcx\n  volatile signed __int32 *v40; // rcx\n  volatile signed __int32 **v41; // rdx\n  char v42; // bl\n  _QWORD *v43; // rcx\n  __int64 *v44; // rsi\n  __int64 v45; // rbx\n  __int64 v46; // rsi\n  __int64 v47; // rdx\n  __int64 v48; // r8\n  CHAR *v49; // r8\n  __int64 *v50; // rsi\n  __int64 v51; // r13\n  __int64 v52; // rsi\n  int v53; // r14d\n  unsigned int i; // ebx\n  __int64 v55; // rax\n  unsigned int v56; // eax\n  int v57; // xmm6_4\n  double v58; // xmm0_8\n  _QWORD *v59; // rcx\n  char v60; // bl\n  _QWORD *v61; // rcx\n  volatile signed __int32 *v62; // rdx\n  __int64 v63; // rcx\n  volatile signed __int32 **v64; // rcx\n  volatile signed __int32 *v65; // rax\n  volatile signed __int32 **v66; // rbx\n  char v67; // bl\n  _QWORD *v68; // rcx\n  char v69; // bl\n  _QWORD *v70; // rcx\n  __int64 v71; // rax\n  volatile signed __int32 *v72; // rbx\n  const char *v73; // r14\n  const char *v74; // rdx\n  volatile signed __int32 *v75; // rcx\n  __int64 v76; // rsi\n  volatile signed __int32 *v77; // rdx\n  int v78; // ecx\n  int v79; // ecx\n  int v80; // ecx\n  int v81; // ecx\n  __int64 v82; // rax\n  volatile signed __int32 *v83; // rcx\n  __int64 *v84; // rbx\n  __int64 v85; // rsi\n  __int64 v86; // rbx\n  __int64 v87; // rax\n  __int64 v88; // rax\n  int v89; // ebx\n  _QWORD *v90; // rcx\n  int v91; // ebx\n  _QWORD *v92; // rcx\n  int v93; // xmm6_4\n  double v94; // xmm0_8\n  _QWORD *v95; // rcx\n  int v96; // xmm6_4\n  double v97; // xmm0_8\n  _QWORD *v98; // rcx\n  int v99; // xmm6_4\n  double v100; // xmm0_8\n  _QWORD *v101; // rcx\n  __int64 v102; // rax\n  volatile signed __int32 *v103; // rdx\n  bool v104; // zf\n  __int64 v105; // rcx\n  volatile signed __int32 **v106; // rdi\n  volatile signed __int32 *v107; // rax\n  __int64 result; // rax\n  __int64 v109; // [rsp+28h] [rbp-89h] BYREF\n  __int64 v110; // [rsp+30h] [rbp-81h]\n  __int64 v111; // [rsp+38h] [rbp-79h] BYREF\n  _QWORD *v112; // [rsp+40h] [rbp-71h]\n  __int64 v113; // [rsp+48h] [rbp-69h] BYREF\n  __int64 v114; // [rsp+50h] [rbp-61h]\n  volatile signed __int32 *v115; // [rsp+58h] [rbp-59h] BYREF\n  _DWORD *v116; // [rsp+60h] [rbp-51h] BYREF\n  _DWORD *v117; // [rsp+68h] [rbp-49h] BYREF\n  volatile signed __int32 *v118; // [rsp+70h] [rbp-41h] BYREF\n  volatile signed __int32 *v119; // [rsp+78h] [rbp-39h] BYREF\n  volatile signed __int32 *v120; // [rsp+80h] [rbp-31h] BYREF\n  volatile signed __int32 *v121; // [rsp+88h] [rbp-29h] BYREF\n  volatile signed __int32 *v122; // [rsp+90h] [rbp-21h] BYREF\n  volatile signed __int32 *v123; // [rsp+98h] [rbp-19h] BYREF\n  _DWORD *v124; // [rsp+A0h] [rbp-11h] BYREF\n  char v125; // [rsp+A8h] [rbp-9h] BYREF\n  volatile signed __int32 *v126; // [rsp+118h] [rbp+67h] BYREF\n  volatile signed __int32 *v127; // [rsp+128h] [rbp+77h] BYREF\n  volatile signed __int32 *v128; // [rsp+130h] [rbp+7Fh] BYREF\n\n  v4 = (*(__int64 (__fastcall **)(__int64 *, __int64 *, const char *))(qword_142165AE0 + 584))( /*0x1410d6ea4*/\n         a1: &qword_142165AE0,\n         a2: &v113,\n         a3: \"CfgMagazines\");\n  (*(void (__fastcall **)(_QWORD, __int64 *, const char *))(**(_QWORD **)(v4 + 8) + 584LL))( /*0x1410d6eb8*/\n    a1: *(_QWORD *)(v4 + 8),\n    a2: &v111,\n    a3: a2);\n  if ( v113 != 0 ) /*0x1410d6ec8*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d6ed5*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v112 + 568LL))( /*0x1410d6ef2*/\n    a1: v112,\n    a2: &v109,\n    a3: \"weight\",\n    a4: off_14208BCB0);\n  v5 = 0; /*0x1410d6efd*/\n  if ( v110 != 0 ) /*0x1410d6f03*/\n  {\n    v7 = (*(double (__fastcall **)(__int64))(*(_QWORD *)v110 + 272LL))(a1: v110); /*0x1410d6f25*/\n    v6 = LODWORD(v7); /*0x1410d6f30*/\n    if ( v109 != 0 ) /*0x1410d6f36*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d6f43*/\n  }\n  else\n  {\n    if ( v109 != 0 ) /*0x1410d6f0d*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d6f1a*/\n    v6 = 0; /*0x1410d6f1d*/\n  }\n  v8 = v112; /*0x1410d6f46*/\n  *(_DWORD *)(a1 + 164) = v6; /*0x1410d6f4a*/\n  v9 = (*(__int64 (__fastcall **)(_QWORD *))(*v8 + 48LL))(a1: v8); /*0x1410d6f55*/\n  v10 = v9; /*0x1410d6f58*/\n  if ( v9 != 0 ) /*0x1410d6f5e*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v9 + 32) + 32LL))(a1: v9 + 32); /*0x1410d6f68*/\n  v11 = *(_QWORD *)(a1 + 48); /*0x1410d6f6b*/\n  if ( v11 != 0 ) /*0x1410d6f72*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v11 + 32) + 40LL))(a1: v11 + 32); /*0x1410d6f7c*/\n  v12 = v112; /*0x1410d6f7f*/\n  *(_QWORD *)(a1 + 48) = v10; /*0x1410d6f8a*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v12 + 584LL))(a1: v12, a2: &v109, a3: \"picture\"); /*0x1410d6f96*/\n  (*(void (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v110 + 256LL))(a1: v110, a2: &v115); /*0x1410d6fa8*/\n  v13 = (_QWORD *)(a1 + 88); /*0x1410d6fb8*/\n  if ( (volatile signed __int32 **)(a1 + 88) != &v115 ) /*0x1410d6fbf*/\n  {\n    if ( *v13 != 0 ) /*0x1410d6fc7*/\n      sub_14013B770(a1: *v13); /*0x1410d6fc9*/\n    *v13 = v115; /*0x1410d6fd2*/\nLABEL_23:\n    v115 = nullptr; /*0x1410d7043*/\n    goto LABEL_24; /*0x1410d7046*/\n  }\n  if ( v115 != nullptr ) /*0x1410d6fde*/\n  {\n    if ( *v115 == 2 ) /*0x1410d6fe9*/\n    {\n      v126 = v115 + 4; /*0x1410d6ffa*/\n      AcquireSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d6ffe*/\n      sub_14013B7B0(a1: &qword_1420920E0, a2: &v126); /*0x1410d700f*/\n      ReleaseSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d701b*/\n    }\n    if ( v115 != nullptr ) /*0x1410d7028*/\n    {\n      if ( _InterlockedExchangeAdd(v115, 0xFFFFFFFF) == 1 ) /*0x1410d7034*/\n        (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x1410d7040*/\n      goto LABEL_23; /*0x1410d7040*/\n    }\n  }\nLABEL_24:\n  if ( v109 != 0 ) /*0x1410d7074*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7081*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v109, a3: \"scope\"); /*0x1410d7097*/\n  *(_DWORD *)(a1 + 56) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v110 + 280LL))(a1: v110); /*0x1410d70ab*/\n  if ( v109 != 0 ) /*0x1410d70b6*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d70c3*/\n  if ( *(_DWORD *)(a1 + 56) == 0 )\n    sub_1403989C0(a1: \"Error: creating magazine %s with scope=private\", a2);\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v109, a3: \"displayName\"); /*0x1410d70ee*/\n  (*(void (__fastcall **)(__int64, _DWORD **))(*(_QWORD *)v110 + 256LL))(a1: v110, a2: &v116); /*0x1410d7100*/\n  v14 = (_QWORD *)(a1 + 80); /*0x1410d710a*/\n  if ( (_DWORD **)(a1 + 80) != &v116 ) /*0x1410d7111*/\n  {\n    if ( *v14 != 0 ) /*0x1410d7119*/\n      sub_14013B770(a1: *v14); /*0x1410d711b*/\n    *v14 = v116; /*0x1410d7124*/\n    goto LABEL_39; /*0x1410d7127*/\n  }\n  if ( v116 != nullptr ) /*0x1410d7130*/\n  {\n    if ( *v116 == 2 ) /*0x1410d7137*/\n    {\n      v126 = v116 + 4; /*0x1410d7148*/\n      AcquireSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d714c*/\n      sub_14013B7B0(a1: &qword_1420920E0, a2: &v126); /*0x1410d715d*/\n      ReleaseSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d7169*/\n    }\n    if ( v116 != nullptr ) /*0x1410d7176*/\n    {\n      sub_14013B770(a1: v116); /*0x1410d7178*/\nLABEL_39:\n      v116 = nullptr; /*0x1410d717d*/\n    }\n  }\n  if ( v109 != 0 ) /*0x1410d719a*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d71a7*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))( /*0x1410d71bd*/\n    a1: v112,\n    a2: &v109,\n    a3: \"displayNameShort\");\n  (*(void (__fastcall **)(__int64, _DWORD **))(*(_QWORD *)v110 + 256LL))(a1: v110, a2: &v117); /*0x1410d71cf*/\n  v15 = (_QWORD *)(a1 + 72); /*0x1410d71d9*/\n  if ( (_DWORD **)(a1 + 72) != &v117 ) /*0x1410d71e0*/\n  {\n    if ( *v15 != 0 ) /*0x1410d71e8*/\n      sub_14013B770(a1: *v15); /*0x1410d71ea*/\n    *v15 = v117; /*0x1410d71f3*/\n    goto LABEL_51; /*0x1410d71f6*/\n  }\n  if ( v117 != nullptr ) /*0x1410d71ff*/\n  {\n    if ( *v117 == 2 ) /*0x1410d7206*/\n    {\n      v126 = v117 + 4; /*0x1410d7217*/\n      AcquireSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d721b*/\n      sub_14013B7B0(a1: &qword_1420920E0, a2: &v126); /*0x1410d722c*/\n      ReleaseSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d7238*/\n    }\n    if ( v117 != nullptr ) /*0x1410d7245*/\n    {\n      sub_14013B770(a1: v117); /*0x1410d7247*/\nLABEL_51:\n      v117 = nullptr; /*0x1410d724c*/\n    }\n  }\n  if ( v109 != 0 ) /*0x1410d7269*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7276*/\n  v16 = sub_1410D5460(a1: &v128, a2: a1 + 80); /*0x1410d7280*/\n  sub_1401297B0(a1: &v124, a2: v16); /*0x1410d728c*/\n  v17 = (_QWORD *)(a1 + 64); /*0x1410d7295*/\n  if ( (_DWORD **)(a1 + 64) == &v124 ) /*0x1410d729c*/\n  {\n    v18 = v124; /*0x1410d72b4*/\n    if ( v124 != nullptr ) /*0x1410d72bb*/\n    {\n      if ( *v124 == 2 ) /*0x1410d72c2*/\n      {\n        v126 = v124 + 4; /*0x1410d72cf*/\n        AcquireSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d72d3*/\n        sub_14013B7B0(a1: &qword_1420920E0, a2: &v126); /*0x1410d72e4*/\n        ReleaseSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d72f0*/\n      }\n      sub_14013B770(a1: v18); /*0x1410d72f9*/\n    }\n  }\n  else\n  {\n    if ( *v17 != 0 ) /*0x1410d72a4*/\n      sub_14013B770(a1: *v17); /*0x1410d72a6*/\n    *v17 = v124; /*0x1410d72af*/\n  }\n  sub_14012A940(a1: &v128); /*0x1410d7312*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v109, a3: \"nameSound\"); /*0x1410d732a*/\n  (*(void (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v110 + 256LL))(a1: v110, a2: &v118); /*0x1410d733c*/\n  v19 = (_QWORD *)(a1 + 96); /*0x1410d7346*/\n  if ( (volatile signed __int32 **)(a1 + 96) != &v118 ) /*0x1410d734d*/\n  {\n    if ( *v19 != 0 ) /*0x1410d7355*/\n      sub_14013B770(a1: *v19); /*0x1410d7357*/\n    *v19 = v118; /*0x1410d7360*/\nLABEL_72:\n    v118 = nullptr; /*0x1410d73d1*/\n    goto LABEL_73; /*0x1410d73d4*/\n  }\n  if ( v118 != nullptr ) /*0x1410d736c*/\n  {\n    if ( *v118 == 2 ) /*0x1410d7377*/\n    {\n      v126 = v118 + 4; /*0x1410d7388*/\n      AcquireSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d738c*/\n      sub_14013B7B0(a1: &qword_1420920E0, a2: &v126); /*0x1410d739d*/\n      ReleaseSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d73a9*/\n    }\n    if ( v118 != nullptr ) /*0x1410d73b6*/\n    {\n      if ( _InterlockedExchangeAdd(v118, 0xFFFFFFFF) == 1 ) /*0x1410d73c2*/\n        (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x1410d73ce*/\n      goto LABEL_72; /*0x1410d73ce*/\n    }\n  }\nLABEL_73:\n  if ( v109 != 0 ) /*0x1410d7402*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d740f*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v113, a3: \"Library\"); /*0x1410d7424*/\n  (*(void (__fastcall **)(__int64, __int64 *, const char *))(*(_QWORD *)v114 + 584LL))( /*0x1410d743d*/\n    a1: v114,\n    a2: &v109,\n    a3: \"libTextDesc\");\n  (*(void (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v110 + 256LL))(a1: v110, a2: &v119); /*0x1410d744f*/\n  v20 = (volatile signed __int32 **)(a1 + 104); /*0x1410d7459*/\n  if ( (volatile signed __int32 **)(a1 + 104) != &v119 ) /*0x1410d7460*/\n  {\n    if ( *v20 != nullptr && _InterlockedExchangeAdd(*v20, 0xFFFFFFFF) == 1 ) /*0x1410d7474*/\n      (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x1410d7480*/\n    *v20 = v119; /*0x1410d7487*/\nLABEL_86:\n    v119 = nullptr; /*0x1410d74f8*/\n    goto LABEL_87; /*0x1410d74fb*/\n  }\n  if ( v119 != nullptr ) /*0x1410d7493*/\n  {\n    if ( *v119 == 2 ) /*0x1410d749e*/\n    {\n      v126 = v119 + 4; /*0x1410d74af*/\n      AcquireSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d74b3*/\n      sub_14013B7B0(a1: &qword_1420920E0, a2: &v126); /*0x1410d74c4*/\n      ReleaseSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d74d0*/\n    }\n    if ( v119 != nullptr ) /*0x1410d74dd*/\n    {\n      if ( _InterlockedExchangeAdd(v119, 0xFFFFFFFF) == 1 ) /*0x1410d74e9*/\n        (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x1410d74f5*/\n      goto LABEL_86; /*0x1410d74f5*/\n    }\n  }\nLABEL_87:\n  if ( v109 != 0 ) /*0x1410d7529*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7536*/\n  v109 = 0; /*0x1410d753d*/\n  if ( v113 != 0 ) /*0x1410d7545*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d7552*/\n  v21 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v112 + 568LL))( /*0x1410d7574*/\n                     a1: v112,\n                     a2: &v113,\n                     a3: \"descriptionShort\",\n                     a4: off_14208BCB0);\n  v22 = *v21; /*0x1410d7577*/\n  if ( *v21 != 0 ) /*0x1410d757d*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v22 + 32) + 16LL))(a1: v22 + 32); /*0x1410d7587*/\n  v23 = v21[1]; /*0x1410d758a*/\n  v24 = v22 + 32; /*0x1410d759a*/\n  if ( v113 != 0 ) /*0x1410d75a5*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d75b2*/\n  if ( v22 != 0 ) /*0x1410d75b8*/\n  {\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)v24 + 16LL))(a1: v22 + 32); /*0x1410d75c0*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)v24 + 24LL))(a1: v22 + 32); /*0x1410d75c9*/\n  }\n  if ( v23 != 0 ) /*0x1410d75cf*/\n  {\n    (*(void (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v23 + 264LL))(a1: v23, a2: &v126); /*0x1410d75db*/\n    v25 = sub_1410D52B0(a1: &v128, a2: &v126); /*0x1410d75e9*/\n    sub_1401297B0(a1: &v123, a2: v25); /*0x1410d75f5*/\n    v26 = (_QWORD *)(a1 + 112); /*0x1410d75fe*/\n    if ( (volatile signed __int32 **)(a1 + 112) != &v123 ) /*0x1410d7605*/\n    {\n      if ( *v26 != 0 ) /*0x1410d760d*/\n        sub_14013B770(a1: *v26); /*0x1410d760f*/\n      *v26 = v123; /*0x1410d7618*/\n      v123 = nullptr; /*0x1410d761b*/\n    }\n    sub_14012A8B0(a1: &v123); /*0x1410d7623*/\n    sub_14012A940(a1: &v123); /*0x1410d762c*/\n    sub_14012A940(a1: &v128); /*0x1410d7635*/\n    sub_14012A940(a1: &v126); /*0x1410d763e*/\n  }\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v113, a3: \"type\"); /*0x1410d7655*/\n  *(_DWORD *)(a1 + 120) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v114 + 280LL))(a1: v114); /*0x1410d7668*/\n  if ( v113 != 0 ) /*0x1410d7672*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d767f*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v113, a3: \"count\"); /*0x1410d7694*/\n  *(_DWORD *)(a1 + 124) = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v114 + 280LL))(a1: v114); /*0x1410d76a7*/\n  if ( v113 != 0 ) /*0x1410d76b1*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d76be*/\n  if ( *(int *)(a1 + 124) < 0 ) /*0x1410d76c5*/\n    *(_DWORD *)(a1 + 124) = 0; /*0x1410d76c7*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v113, a3: \"maxLeadSpeed\"); /*0x1410d76dd*/\n  v27 = (*(float (__fastcall **)(__int64))(*(_QWORD *)v114 + 272LL))(a1: v114); /*0x1410d76ea*/\n  v28 = v113; /*0x1410d76f0*/\n  *(float *)(a1 + 128) = v27; /*0x1410d76f4*/\n  if ( v28 != 0 ) /*0x1410d76ff*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v28 + 32) + 24LL))(a1: v28 + 32); /*0x1410d770c*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v113, a3: \"initSpeed\"); /*0x1410d7721*/\n  v29 = (*(float (__fastcall **)(__int64))(*(_QWORD *)v114 + 272LL))(a1: v114); /*0x1410d772e*/\n  v30 = v113; /*0x1410d7734*/\n  *(float *)(a1 + 132) = v29; /*0x1410d7738*/\n  if ( v30 != 0 ) /*0x1410d7743*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v30 + 32) + 24LL))(a1: v30 + 32); /*0x1410d7750*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v112 + 568LL))( /*0x1410d776d*/\n    a1: v112,\n    a2: &v109,\n    a3: \"initSpeedY\",\n    a4: off_14208BCB0);\n  if ( v110 != 0 ) /*0x1410d777b*/\n  {\n    v32 = (*(double (__fastcall **)(__int64))(*(_QWORD *)v110 + 272LL))(a1: v110); /*0x1410d779d*/\n    v31 = LODWORD(v32); /*0x1410d77a8*/\n    if ( v109 != 0 ) /*0x1410d77ae*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d77bb*/\n  }\n  else\n  {\n    if ( v109 != 0 ) /*0x1410d7785*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7792*/\n    v31 = 0; /*0x1410d7795*/\n  }\n  v33 = v112; /*0x1410d77be*/\n  *(_DWORD *)(a1 + 136) = v31; /*0x1410d77c9*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v33 + 568LL))( /*0x1410d77e0*/\n    a1: v33,\n    a2: &v109,\n    a3: \"initSpeedZ\",\n    a4: off_14208BCB0);\n  if ( v110 != 0 ) /*0x1410d77ee*/\n  {\n    v34 = (*(double (__fastcall **)(__int64))(*(_QWORD *)v110 + 272LL))(a1: v110); /*0x1410d77f3*/\n    v5 = LODWORD(v34); /*0x1410d77f9*/\n  }\n  if ( v109 != 0 ) /*0x1410d7804*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7811*/\n  v35 = v112; /*0x1410d7814*/\n  *(_DWORD *)(a1 + 140) = v5; /*0x1410d781f*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v35 + 584LL))(a1: v35, a2: &v113, a3: \"reloadAction\"); /*0x1410d782e*/\n  (*(void (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v114 + 256LL))(a1: v114, a2: &v128); /*0x1410d783f*/\n  v36 = v128 + 4; /*0x1410d7850*/\n  if ( v128 == nullptr ) /*0x1410d7857*/\n    v36 = (volatile signed __int32 *)CurrentDirectory; /*0x1410d7859*/\n  v104 = (unsigned int)sub_1419C468C(a1: v36, a2: \"ManAct\", a3: 6) == 0; /*0x1410d786e*/\n  v37 = v128; /*0x1410d7870*/\n  if ( v104 ) /*0x1410d7874*/\n  {\n    if ( v128 != nullptr ) /*0x1410d7879*/\n      v38 = v128 + 4; /*0x1410d787b*/\n    else\n      v38 = (volatile signed __int32 *)CurrentDirectory; /*0x1410d7881*/\n    v39 = (char *)v38 + 6; /*0x1410d7884*/\n    v37 = nullptr; /*0x1410d788a*/\n    if ( v39 != nullptr ) /*0x1410d788f*/\n    {\n      v37 = (volatile signed __int32 *)sub_140127440(a1: v39); /*0x1410d7891*/\n      if ( v37 != nullptr ) /*0x1410d7899*/\n        _InterlockedIncrement(v37); /*0x1410d789b*/\n    }\n    v40 = v37; /*0x1410d789e*/\n  }\n  else\n  {\n    v40 = v128; /*0x1410d78a3*/\n    if ( v128 != nullptr ) /*0x1410d78a9*/\n      _InterlockedIncrement(v128); /*0x1410d78ab*/\n  }\n  v41 = (volatile signed __int32 **)(a1 + 184); /*0x1410d78b0*/\n  if ( (char *)(a1 + 184) != &v125 ) /*0x1410d78be*/\n  {\n    v37 = *v41; /*0x1410d78c0*/\n    *v41 = v40; /*0x1410d78c3*/\n  }\n  if ( v37 != nullptr && _InterlockedExchangeAdd(v37, 0xFFFFFFFF) == 1 ) /*0x1410d78d5*/\n    (*((void (__fastcall **)(__int64 (__fastcall ***)(), volatile signed __int32 *))*off_1420880C8[0] + 3))( /*0x1410d78e8*/\n      a1: off_1420880C8[0],\n      a2: v37);\n  sub_14012A8B0(a1: &v128); /*0x1410d78ef*/\n  if ( v128 != nullptr ) /*0x1410d78fb*/\n  {\n    if ( _InterlockedExchangeAdd(v128, 0xFFFFFFFF) == 1 ) /*0x1410d7907*/\n      (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x1410d7913*/\n    v128 = nullptr; /*0x1410d7916*/\n  }\n  if ( v113 != 0 ) /*0x1410d7921*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d792e*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v112 + 568LL))( /*0x1410d794b*/\n    a1: v112,\n    a2: &v109,\n    a3: \"quickReload\",\n    a4: off_14208BCB0);\n  if ( v110 != 0 ) /*0x1410d7959*/\n  {\n    v42 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v110 + 288LL))(a1: v110); /*0x1410d7985*/\n    if ( v109 != 0 ) /*0x1410d798b*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7998*/\n  }\n  else\n  {\n    if ( v109 != 0 ) /*0x1410d7963*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7970*/\n    v42 = 0; /*0x1410d7973*/\n  }\n  v43 = v112; /*0x1410d799b*/\n  *(_BYTE *)(a1 + 144) = v42; /*0x1410d79a6*/\n  v44 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v43 + 568LL))( /*0x1410d79c0*/\n                     a1: v43,\n                     a2: &v113,\n                     a3: \"mass\",\n                     a4: off_14208BCB0);\n  v45 = *v44; /*0x1410d79c3*/\n  if ( *v44 != 0 ) /*0x1410d79c9*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v45 + 32) + 16LL))(a1: v45 + 32); /*0x1410d79d3*/\n  v46 = v44[1]; /*0x1410d79d6*/\n  if ( v113 != 0 ) /*0x1410d79eb*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d79fd*/\n  if ( v45 != 0 ) /*0x1410d7a03*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v45 + 32) + 16LL))(a1: v45 + 32); /*0x1410d7a0b*/\n  if ( v22 != 0 ) /*0x1410d7a11*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v22 + 32) + 24LL))(a1: v22 + 32); /*0x1410d7a1b*/\n  if ( v45 != 0 ) /*0x1410d7a21*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v45 + 32) + 24LL))(a1: v45 + 32); /*0x1410d7a2b*/\n  if ( v46 != 0 ) /*0x1410d7a31*/\n  {\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)v46 + 272LL))(a1: v46); /*0x1410d7a39*/\n    v48 = v112[1]; /*0x1410d7a47*/\n    if ( v48 != 0 ) /*0x1410d7a4e*/\n      v49 = (CHAR *)(v48 + 16); /*0x1410d7a50*/\n    else\n      v49 = CurrentDirectory; /*0x1410d7a56*/\n    Arma3Retail_DX11_x64_3793(a1: a1 + 24, a2: v47, a3: v49); /*0x1410d7a5c*/\n  }\n  v50 = (__int64 *)(*(__int64 (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v112 + 568LL))( /*0x1410d7a80*/\n                     a1: v112,\n                     a2: &v113,\n                     a3: \"allowedSlots\",\n                     a4: off_14208BCB0);\n  v51 = *v50; /*0x1410d7a83*/\n  if ( *v50 != 0 ) /*0x1410d7a89*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v51 + 32) + 16LL))(a1: v51 + 32); /*0x1410d7a93*/\n  v52 = v50[1]; /*0x1410d7a96*/\n  if ( v113 != 0 ) /*0x1410d7aad*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d7abf*/\n  if ( v51 != 0 ) /*0x1410d7ac5*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v51 + 32) + 16LL))(a1: v51 + 32); /*0x1410d7acd*/\n  if ( v45 != 0 ) /*0x1410d7ad3*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v45 + 32) + 24LL))(a1: v45 + 32); /*0x1410d7add*/\n  if ( v51 != 0 ) /*0x1410d7ae3*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v51 + 32) + 24LL))(a1: v51 + 32); /*0x1410d7aed*/\n  if ( v52 != 0 ) /*0x1410d7af3*/\n  {\n    sub_1416661E0(a1: a1 + 24); /*0x1410d7af9*/\n    if ( (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)v52 + 80LL))(a1: v52) != 0 ) /*0x1410d7b09*/\n    {\n      v53 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v52 + 536LL))(a1: v52); /*0x1410d7b17*/\n      for ( i = 0; (int)i < v53; ++i ) /*0x1410d7b21*/\n      {\n        v55 = (*(__int64 (__fastcall **)(__int64, _QWORD))(*(_QWORD *)v52 + 528LL))(a1: v52, a2: i); /*0x1410d7b3f*/\n        v56 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v55 + 48LL))(a1: v55); /*0x1410d7b4c*/\n        if ( v56 != 0 ) /*0x1410d7b50*/\n          sub_141664190(a1: a1 + 24, a2: v56); /*0x1410d7b58*/\n      }\n    }\n  }\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v112 + 568LL))( /*0x1410d7b7e*/\n    a1: v112,\n    a2: &v109,\n    a3: \"value\",\n    a4: off_14208BCB0);\n  if ( v110 != 0 ) /*0x1410d7b8c*/\n  {\n    v58 = (*(double (__fastcall **)(__int64))(*(_QWORD *)v110 + 272LL))(a1: v110); /*0x1410d7bb8*/\n    v57 = LODWORD(v58); /*0x1410d7bc3*/\n    if ( v109 != 0 ) /*0x1410d7bc9*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7bdb*/\n  }\n  else\n  {\n    if ( v109 != 0 ) /*0x1410d7b96*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7ba8*/\n    v57 = 1065353216; /*0x1410d7bab*/\n  }\n  v59 = v112; /*0x1410d7bde*/\n  *(_DWORD *)(a1 + 160) = v57; /*0x1410d7be9*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v59 + 568LL))( /*0x1410d7c00*/\n    a1: v59,\n    a2: &v109,\n    a3: \"useAction\",\n    a4: off_14208BCB0);\n  if ( v110 != 0 ) /*0x1410d7c0e*/\n  {\n    v60 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v110 + 288LL))(a1: v110); /*0x1410d7c3f*/\n    if ( v109 != 0 ) /*0x1410d7c45*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7c57*/\n  }\n  else\n  {\n    if ( v109 != 0 ) /*0x1410d7c18*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7c2a*/\n    v60 = 0; /*0x1410d7c2d*/\n  }\n  v61 = v112; /*0x1410d7c5a*/\n  *(_BYTE *)(a1 + 884) = v60; /*0x1410d7c65*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v61 + 568LL))( /*0x1410d7c7a*/\n    a1: v61,\n    a2: &v109,\n    a3: \"useActionTitle\",\n    a4: off_14208BCB0);\n  if ( v110 != 0 ) /*0x1410d7c88*/\n  {\n    (*(void (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v110 + 264LL))(a1: v110, a2: &v121); /*0x1410d7cb5*/\n    if ( v109 == 0 ) /*0x1410d7cc3*/\n      goto LABEL_201; /*0x1410d7cc3*/\n    v63 = v109 + 32; /*0x1410d7cc5*/\n  }\n  else\n  {\n    v62 = nullptr; /*0x1410d7c92*/\n    v121 = nullptr; /*0x1410d7c95*/\n    if ( v109 == 0 ) /*0x1410d7c9c*/\n      goto LABEL_202; /*0x1410d7c9c*/\n    v63 = v109 + 32; /*0x1410d7c9e*/\n  }\n  (*(void (__fastcall **)(__int64))(*(_QWORD *)v63 + 24LL))(a1: v63); /*0x1410d7ca9*/\nLABEL_201:\n  v62 = v121; /*0x1410d7cde*/\nLABEL_202:\n  v64 = (volatile signed __int32 **)(a1 + 888); /*0x1410d7ce2*/\n  if ( (volatile signed __int32 **)(a1 + 888) != &v121 ) /*0x1410d7cf0*/\n  {\n    v65 = *v64; /*0x1410d7cf2*/\n    *v64 = v62; /*0x1410d7cf5*/\n    v62 = v65; /*0x1410d7cf8*/\n    v121 = v65; /*0x1410d7cfb*/\n  }\n  if ( v62 != nullptr && _InterlockedExchangeAdd(v62, 0xFFFFFFFF) == 1 ) /*0x1410d7d0e*/\n    (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x1410d7d1a*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *))(*v112 + 584LL))(a1: v112, a2: &v113, a3: \"modelSpecial\"); /*0x1410d7d2f*/\n  (*(void (__fastcall **)(__int64, volatile signed __int32 **))(*(_QWORD *)v114 + 256LL))(a1: v114, a2: &v120); /*0x1410d7d40*/\n  v66 = (volatile signed __int32 **)(a1 + 152); /*0x1410d7d4a*/\n  if ( (volatile signed __int32 **)(a1 + 152) != &v120 ) /*0x1410d7d54*/\n  {\n    if ( *v66 != nullptr && _InterlockedExchangeAdd(*v66, 0xFFFFFFFF) == 1 ) /*0x1410d7d68*/\n      (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x1410d7d74*/\n    *v66 = v120; /*0x1410d7d7b*/\nLABEL_218:\n    v120 = nullptr; /*0x1410d7dec*/\n    goto LABEL_219; /*0x1410d7def*/\n  }\n  if ( v120 != nullptr ) /*0x1410d7d87*/\n  {\n    if ( *v120 == 2 ) /*0x1410d7d92*/\n    {\n      v126 = v120 + 4; /*0x1410d7da3*/\n      AcquireSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d7da7*/\n      sub_14013B7B0(a1: &qword_1420920E0, a2: &v126); /*0x1410d7db8*/\n      ReleaseSRWLockExclusive(SRWLock: &SRWLock); /*0x1410d7dc4*/\n    }\n    if ( v120 != nullptr ) /*0x1410d7dd1*/\n    {\n      if ( _InterlockedExchangeAdd(v120, 0xFFFFFFFF) == 1 ) /*0x1410d7ddd*/\n        (*((void (__fastcall **)(__int64 (__fastcall ***)()))*off_1420880C8[0] + 3))(a1: off_1420880C8[0]); /*0x1410d7de9*/\n      goto LABEL_218; /*0x1410d7de9*/\n    }\n  }\nLABEL_219:\n  if ( v113 != 0 ) /*0x1410d7e1c*/\n    (*(void (__fastcall **)(__int64))(*(_QWORD *)(v113 + 32) + 24LL))(a1: v113 + 32); /*0x1410d7e29*/\n  (*(void (__fastcall **)(_QWORD *, __int64 *, const char *, __int64 (__fastcall ***)()))(*v112 + 568LL))( /*0x1410d7e46*/\n    a1: v112,\n    a2: &v109,\n    a3: \"modelSpecialIsProxy\",\n    a4: off_14208BCB0);\n  if ( v110 != 0 ) /*0x1410d7e54*/\n  {\n    v67 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v110 + 288LL))(a1: v110); /*0x1410d7e80*/\n    if ( v109 != 0 ) /*0x1410d7e86*/\n      (*(void (__fastcall **)(__int64))(*(_QWORD *)(v109 + 32) + 24LL))(a1: v109 + 32); /*0x1410d7e93*/",
+  "line_count": 689,
+  "total_lines": 988,
+  "truncated": true,
+  "cursor": {
+    "next": 689
+  },
+  "refs": [
+    {
+      "addr": "0x142165ae0",
+      "name": "qword_142165AE0"
+    },
+    {
+      "addr": "0x141aa6388",
+      "name": "aCfgmagazines",
+      "string": "CfgMagazines"
+    },
+    {
+      "addr": "0x141b240bc",
+      "name": "aWeight",
+      "string": "weight"
+    },
+    {
+      "addr": "0x14208bcb0",
+      "name": "off_14208BCB0"
+    },
+    {
+      "addr": "0x141a91ed8",
+      "name": "aPicture",
+      "string": "picture"
+    },
+    {
+      "addr": "0x14013b770",
+      "name": "sub_14013B770"
+    },
+    {
+      "addr": "0x141a888d8",
+      "name": "__imp_AcquireSRWLockExclusive"
+    },
+    {
+      "addr": "0x1420920f0",
+      "name": "SRWLock"
+    },
+    {
+      "addr": "0x14013b7b0",
+      "name": "sub_14013B7B0"
+    },
+    {
+      "addr": "0x1420920e0",
+      "name": "qword_1420920E0"
+    },
+    {
+      "addr": "0x141a888e8",
+      "name": "__imp_ReleaseSRWLockExclusive"
+    },
+    {
+      "addr": "0x1420880c8",
+      "name": "off_1420880C8"
+    },
+    {
+      "addr": "0x141aa4c04",
+      "name": "aScope",
+      "string": "scope"
+    },
+    {
+      "addr": "0x1403989c0",
+      "name": "sub_1403989C0"
+    },
+    {
+      "addr": "0x141c8bb58",
+      "name": "aErrorCreatingM",
+      "string": "Error: creating magazine %s with scope=private"
+    },
+    {
+      "addr": "0x141aa4a80",
+      "name": "aDisplayname",
+      "string": "displayName"
+    },
+    {
+      "addr": "0x141c62c68",
+      "name": "aDisplaynamesho",
+      "string": "displayNameShort"
+    },
+    {
+      "addr": "0x1410d5460",
+      "name": "sub_1410D5460"
+    },
+    {
+      "addr": "0x1401297b0",
+      "name": "sub_1401297B0"
+    },
+    {
+      "addr": "0x14012a940",
+      "name": "sub_14012A940"
+    },
+    {
+      "addr": "0x141ae0ad0",
+      "name": "aNamesound",
+      "string": "nameSound"
+    },
+    {
+      "addr": "0x141c8bb88",
+      "name": "aLibrary",
+      "string": "Library"
+    },
+    {
+      "addr": "0x141c8bb90",
+      "name": "aLibtextdesc",
+      "string": "libTextDesc"
+    },
+    {
+      "addr": "0x141aa68a0",
+      "name": "aDescriptionsho",
+      "string": "descriptionShort"
+    },
+    {
+      "addr": "0x1410d52b0",
+      "name": "sub_1410D52B0"
+    },
+    {
+      "addr": "0x14012a8b0",
+      "name": "sub_14012A8B0"
+    },
+    {
+      "addr": "0x141ab2eec",
+      "name": "aType_0",
+      "string": "type"
+    },
+    {
+      "addr": "0x141ab5910",
+      "name": "aCount_0",
+      "string": "count"
+    },
+    {
+      "addr": "0x141c8bba0",
+      "name": "aMaxleadspeed",
+      "string": "maxLeadSpeed"
+    },
+    {
+      "addr": "0x141c8bbb0",
+      "name": "aInitspeed",
+      "string": "initSpeed"
+    },
+    {
+      "addr": "0x141c8bbc0",
+      "name": "aInitspeedy",
+      "string": "initSpeedY"
+    },
+    {
+      "addr": "0x141c8bbd0",
+      "name": "aInitspeedz",
+      "string": "initSpeedZ"
+    },
+    {
+      "addr": "0x141c8bbe0",
+      "name": "aReloadaction",
+      "string": "reloadAction"
+    },
+    {
+      "addr": "0x142164310",
+      "name": "CurrentDirectory"
+    },
+    {
+      "addr": "0x1419c468c",
+      "name": "sub_1419C468C"
+    },
+    {
+      "addr": "0x141c54b68",
+      "name": "aManact",
+      "string": "ManAct"
+    },
+    {
+      "addr": "0x140127440",
+      "name": "sub_140127440"
+    },
+    {
+      "addr": "0x141c8bbf0",
+      "name": "aQuickreload",
+      "string": "quickReload"
+    },
+    {
+      "addr": "0x141add1ac",
+      "name": "aMass",
+      "string": "mass"
+    },
+    {
+      "addr": "0x1401b68d0",
+      "name": "Arma3Retail_DX11_x64_3793"
+    },
+    {
+      "addr": "0x141bcd018",
+      "name": "aAllowedslots",
+      "string": "allowedSlots"
+    },
+    {
+      "addr": "0x1416661e0",
+      "name": "sub_1416661E0"
+    },
+    {
+      "addr": "0x141664190",
+      "name": "sub_141664190"
+    },
+    {
+      "addr": "0x141ab2f04",
+      "name": "aValue",
+      "string": "value"
+    },
+    {
+      "addr": "0x141c8ba48",
+      "name": "aUseaction",
+      "string": "useAction"
+    },
+    {
+      "addr": "0x141c8ba58",
+      "name": "aUseactiontitle",
+      "string": "useActionTitle"
+    },
+    {
+      "addr": "0x141c8bc00",
+      "name": "aModelspecial",
+      "string": "modelSpecial"
+    },
+    {
+      "addr": "0x141c8bc10",
+      "name": "aModelspecialis",
+      "string": "modelSpecialIsProxy"
+    },
+    {
+      "addr": "0x141c8bc28",
+      "name": "aDeleteifempty",
+      "string": "deleteIfEmpty"
+    },
+    {
+      "addr": "0x141aa5c3c",
+      "name": "aAmmo",
+      "string": "ammo"
+    },
+    {
+      "addr": "0x140fe0360",
+      "name": "sub_140FE0360"
+    },
+    {
+      "addr": "0x1421d95d0",
+      "name": "unk_1421D95D0"
+    },
+    {
+      "addr": "0x1420c2bb8",
+      "name": "unk_1420C2BB8"
+    },
+    {
+      "addr": "0x140398310",
+      "name": "sub_140398310"
+    },
+    {
+      "addr": "0x141c89be8",
+      "name": "aNoClassS",
+      "string": "No class %s"
+    },
+    {
+      "addr": "0x141c89bf8",
+      "name": "aNoAmmoClassS",
+      "string": "No ammo class %s"
+    },
+    {
+      "addr": "0x141c8bc38",
+      "name": "aMuzzleimpulsef",
+      "string": "muzzleImpulseFactor"
+    },
+    {
+      "addr": "0x141c8bc50",
+      "name": "aTracersevery",
+      "string": "tracersEvery"
+    },
+    {
+      "addr": "0x141c8bc60",
+      "name": "aLastroundstrac",
+      "string": "lastRoundsTracer"
+    },
+    {
+      "addr": "0x141c8bc78",
+      "name": "aMaxthrowholdti",
+      "string": "maxThrowHoldTime"
+    },
+    {
+      "addr": "0x141c8bc90",
+      "name": "aMinthrowintens",
+      "string": "minThrowIntensityCoef"
+    },
+    {
+      "addr": "0x141c8bca8",
+      "name": "aMaxthrowintens",
+      "string": "maxThrowIntensityCoef"
+    },
+    {
+      "addr": "0x141c8bcc0",
+      "name": "aDisplaynamemfd",
+      "string": "displayNameMFDFormat"
+    }
+  ]
+}

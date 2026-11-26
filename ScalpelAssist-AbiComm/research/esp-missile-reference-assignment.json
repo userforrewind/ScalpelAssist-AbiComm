@@ -1,0 +1,32 @@
+{
+  "addr": "0x140141040",
+  "code": "__int64 __fastcall sub_140141040(__int64 a1, __int64 *a2)\n{\n  _DWORD *v4; // rcx\n  __int64 v5; // rax\n  __int64 v6; // r8\n  __int64 v7; // rax\n  __int64 v8; // rcx\n\n  sub_140145D80(a1); /*0x140141055*/\n  if ( (__int64 *)a1 != a2 ) /*0x14014105f*/\n  {\n    if ( *(_QWORD *)a1 != 0 ) /*0x140141067*/\n      sub_14013DB60(); /*0x140141069*/\n    *(_QWORD *)a1 = *a2; /*0x140141071*/\n    *a2 = 0; /*0x140141074*/\n  }\n  v4 = a2 + 1; /*0x14014107a*/\n  *(_DWORD *)(a1 + 8) = *((_DWORD *)a2 + 2); /*0x14014107e*/\n  v5 = qword_142210480; /*0x140141081*/\n  v6 = *a2; /*0x140141088*/\n  if ( qword_142210480 != 0 ) /*0x14014108e*/\n    _InterlockedIncrement((volatile signed __int32 *)qword_142210480); /*0x140141090*/\n  *a2 = v5; /*0x140141093*/\n  if ( v6 != 0 && _InterlockedExchangeAdd((volatile signed __int32 *)v6, 0xFFFFFFFF) == 1 ) /*0x1401410a8*/\n  {\n    v7 = *(_QWORD *)(v6 + 8); /*0x1401410aa*/\n    if ( v7 != 0 ) /*0x1401410b1*/\n      *(_QWORD *)(v7 + 16) = 0; /*0x1401410b3*/\n    *(_QWORD *)(v6 + 8) = 0; /*0x1401410b7*/\n    v8 = *(_QWORD *)(v6 + 24); /*0x1401410bb*/\n    if ( v8 != 0 ) /*0x1401410c2*/\n    {\n      **(_QWORD **)(v6 + 32) = v8; /*0x1401410c8*/\n      *(_QWORD *)(*(_QWORD *)(v6 + 24) + 8LL) = *(_QWORD *)(v6 + 32); /*0x1401410d3*/\n      v8 = 0; /*0x1401410d7*/\n      *(_QWORD *)(v6 + 32) = 0; /*0x1401410da*/\n      *(_QWORD *)(v6 + 24) = 0; /*0x1401410de*/\n    }\n    if ( *(_QWORD *)(v6 + 32) != 0 ) /*0x1401410e6*/\n    {\n      **(_QWORD **)(v6 + 32) = v8; /*0x1401410ec*/\n      *(_QWORD *)(*(_QWORD *)(v6 + 24) + 8LL) = *(_QWORD *)(v6 + 32); /*0x1401410f7*/\n      *(_QWORD *)(v6 + 32) = 0; /*0x1401410fb*/\n      *(_QWORD *)(v6 + 24) = 0; /*0x1401410ff*/\n    }\n    sub_14188B130(a1: v6, a2: 40); /*0x14014110b*/\n    v4 = a2 + 1; /*0x140141110*/\n  }\n  *v4 = 0; /*0x140141114*/\n  sub_140143150(a1: a2); /*0x140141119*/\n  return a1; /*0x14014111e*/\n}",
+  "line_count": 52,
+  "total_lines": 52,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140145d80",
+      "name": "sub_140145D80"
+    },
+    {
+      "addr": "0x14013db60",
+      "name": "sub_14013DB60"
+    },
+    {
+      "addr": "0x142210480",
+      "name": "qword_142210480"
+    },
+    {
+      "addr": "0x14188b130",
+      "name": "sub_14188B130"
+    },
+    {
+      "addr": "0x140143150",
+      "name": "sub_140143150"
+    }
+  ]
+}

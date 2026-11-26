@@ -1,0 +1,20 @@
+{
+  "addr": "0x140f54ce0",
+  "code": "_DWORD *__fastcall sub_140F54CE0(__int64 a1, _DWORD *a2, __int64 a3, __int64 a4, int a5, char a6)\n{\n  __int64 v8; // rbx\n  int v9; // eax\n  unsigned int *v10; // rax\n  __m128 v11; // xmm2\n  __m128 v12; // xmm0\n  __m128 v13; // xmm5\n  unsigned int *v14; // rax\n  __m128 v16; // xmm4\n  _DWORD v17[6]; // [rsp+30h] [rbp-18h] BYREF\n\n  if ( *(_BYTE *)(a1 + 936) != 0 && (*(_BYTE *)(a1 + 940) & 0xF) == 0 && (v8 = *(_QWORD *)(a3 + 16)) != 0 ) /*0x140f54d16*/\n  {\n    if ( (*(unsigned __int8 (__fastcall **)(_QWORD, void *))(*(_QWORD *)v8 + 200LL))( /*0x140f54d31*/\n           a1: *(_QWORD *)(a3 + 16),\n           a2: &unk_1420A14D0) != 0 )\n    {\n      v9 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v8 + 424LL))(a1: v8); /*0x140f54d39*/\n      v10 = (unsigned int *)sub_14070F620(a1: v8, a2: (unsigned int)v17, a3: v9, a4: a5, a5: a6); /*0x140f54d58*/\n      v11 = (__m128)*v10; /*0x140f54d5d*/\n      v12 = (__m128)v10[1]; /*0x140f54d61*/\n      v13 = (__m128)v10[2]; /*0x140f54d66*/\n    }\n    else\n    {\n      v11 = 0u; /*0x140f54d7a*/\n      v17[0] = 0; /*0x140f54d8a*/\n      v17[1] = 0; /*0x140f54d90*/\n      v17[2] = 0; /*0x140f54d96*/\n      v12 = 0u; /*0x140f54d9c*/\n      v13 = 0u; /*0x140f54da1*/\n    }\n  }\n  else\n  {\n    v14 = *(unsigned int **)(a3 + 8); /*0x140f54da8*/\n    v11 = (__m128)v14[65]; /*0x140f54dac*/\n    v12 = (__m128)v14[66]; /*0x140f54db4*/\n    v13 = (__m128)v14[67]; /*0x140f54dbc*/\n  }\n  v16 = _mm_add_ps( /*0x140f54e01*/\n          _mm_add_ps(\n            _mm_mul_ps(_mm_shuffle_ps(v12, v12, 0), *(__m128 *)(a4 + 12)),\n            _mm_mul_ps(_mm_shuffle_ps(v11, v11, 0), *(__m128 *)a4)),\n          _mm_mul_ps(\n            _mm_movelh_ps((__m128)*(unsigned __int64 *)(a4 + 24), (__m128)*(unsigned int *)(a4 + 32)),\n            _mm_shuffle_ps(v13, v13, 0)));\n  *a2 = v16.m128_i32[0]; /*0x140f54e04*/\n  a2[1] = _mm_shuffle_ps(v16, v16, 85).m128_u32[0]; /*0x140f54e0f*/\n  a2[2] = _mm_shuffle_ps(v16, v16, 170).m128_u32[0]; /*0x140f54e18*/\n  return a2; /*0x140f54e1d*/\n}",
+  "line_count": 53,
+  "total_lines": 53,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x14070f620",
+      "name": "sub_14070F620"
+    },
+    {
+      "addr": "0x1420a14d0",
+      "name": "unk_1420A14D0"
+    }
+  ]
+}

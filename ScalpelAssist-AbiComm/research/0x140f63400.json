@@ -1,0 +1,32 @@
+{
+  "addr": "0x140f63400",
+  "code": "__int64 __fastcall sub_140F63400(__int64 a1, float *a2, float *a3, _DWORD *a4, _DWORD *a5)\n{\n  float *v6; // rcx\n  char v9; // al\n  float v10; // xmm9_4\n  float v11; // xmm10_4\n  float v12; // xmm11_4\n  float v13; // xmm12_4\n  float v14; // xmm2_4\n  int v15; // eax\n  float v16; // xmm0_4\n  float v17; // xmm0_4\n  float v18; // xmm2_4\n  float v19; // xmm0_4\n  float v20; // xmm0_4\n  __int64 v21; // rcx\n  double v22; // xmm0_8\n  __int64 v23; // rcx\n  double v24; // xmm0_8\n  __int64 result; // rax\n  __int128 v26; // [rsp+20h] [rbp-108h] BYREF\n  __int128 v27; // [rsp+48h] [rbp-E0h] BYREF\n  _BYTE v28[24]; // [rsp+80h] [rbp-A8h] BYREF\n\n  v6 = *(float **)(a1 + 80); /*0x140f6341e*/\n  if ( fabs( /*0x140f63480*/\n         (float)((float)(*(float *)(a1 + 780) * *(float *)(a1 + 780))\n               + (float)(*(float *)(a1 + 784) * *(float *)(a1 + 784)))\n       + (float)(*(float *)(a1 + 788) * *(float *)(a1 + 788))) < 0.0000000099999991 )\n  {\n    *(_DWORD *)(a1 + 768) = *a4; /*0x140f63485*/\n    *(_DWORD *)(a1 + 772) = a4[1]; /*0x140f6348f*/\n    *(_DWORD *)(a1 + 776) = a4[2]; /*0x140f63499*/\n    *(_DWORD *)(a1 + 780) = a4[3]; /*0x140f634a3*/\n    *(_DWORD *)(a1 + 784) = a4[4]; /*0x140f634ad*/\n    *(_DWORD *)(a1 + 788) = a4[5]; /*0x140f634b7*/\n    *(_DWORD *)(a1 + 792) = a4[6]; /*0x140f634c1*/\n    *(_DWORD *)(a1 + 796) = a4[7]; /*0x140f634cb*/\n    *(_DWORD *)(a1 + 800) = a4[8]; /*0x140f634d5*/\n  }\n  v9 = *(_BYTE *)(a1 + 616); /*0x140f634db*/\n  v10 = v6[22]; /*0x140f634e2*/\n  v11 = v6[23]; /*0x140f634e8*/\n  v12 = v6[14]; /*0x140f634ee*/\n  v13 = v6[15]; /*0x140f634f4*/\n  if ( v9 != 0 ) /*0x140f634fc*/\n  {\n    if ( v9 == 2 ) /*0x140f63504*/\n    {\n      v14 = *(float *)(a1 + 632); /*0x140f6350a*/\n      v15 = 2; /*0x140f63512*/\n      v16 = *(float *)(a1 + 600); /*0x140f63517*/\n      if ( v14 >= v16 ) /*0x140f6352a*/\n      {\n        v17 = *(float *)(a1 + 604); /*0x140f6353a*/\n        if ( v14 <= v17 ) /*0x140f63545*/\n          v15 = 1; /*0x140f63555*/\n        else\n          *(float *)(a1 + 640) = v17 - 0.000099999997; /*0x140f6354b*/\n      }\n      else\n      {\n        *(float *)(a1 + 640) = v16 + 0.000099999997; /*0x140f63530*/\n      }\n      v18 = *(float *)(a1 + 628); /*0x140f6355a*/\n      v19 = *(float *)(a1 + 608); /*0x140f63562*/\n      if ( v18 >= v19 ) /*0x140f6356d*/\n      {\n        v20 = *(float *)(a1 + 612); /*0x140f6357d*/\n        if ( v18 <= v20 ) /*0x140f63588*/\n          --v15; /*0x140f63598*/\n        else\n          *(float *)(a1 + 636) = v20 - 0.000099999997; /*0x140f6358e*/\n      }\n      else\n      {\n        *(float *)(a1 + 636) = v19 + 0.000099999997; /*0x140f63573*/\n      }\n      if ( v15 == 0 ) /*0x140f6359c*/\n      {\n        *(_BYTE *)(a1 + 616) = 1; /*0x140f6359e*/\nLABEL_18:\n        v10 = *(float *)(a1 + 600); /*0x140f635ab*/\n        v11 = *(float *)(a1 + 604); /*0x140f635b4*/\n        v12 = *(float *)(a1 + 608); /*0x140f635bd*/\n        v13 = *(float *)(a1 + 612); /*0x140f635c6*/\n      }\n    }\n    else if ( v9 == 1 ) /*0x140f635a9*/\n    {\n      goto LABEL_18; /*0x140f635a9*/\n    }\n  }\n  sub_1403441E0(a1: &v26); /*0x140f635cf*/\n  sub_140344090(a1: v28); /*0x140f635f2*/\n  sub_1403438C0(a1: &v27, a2: a5); /*0x140f63661*/\n  sub_1419D4B1C(); /*0x140f636ff*/\n  v22 = sub_140345730(a1: v21); /*0x140f6373f*/\n  *a3 = *(float *)&v22 + *a3; /*0x140f63750*/\n  sub_1419D4B1C(); /*0x140f63757*/\n  v24 = sub_140345730(a1: v23); /*0x140f63761*/\n  *a2 = fminf(fmaxf(*(float *)&v24 + *a2, v12), v13); /*0x140f6379d*/\n  *a3 = fminf(fmaxf(*a3, v10), v11); /*0x140f637be*/\n  *(_DWORD *)(a1 + 768) = *a5; /*0x140f637c8*/\n  *(_DWORD *)(a1 + 772) = a5[1]; /*0x140f637d1*/\n  *(_DWORD *)(a1 + 776) = a5[2]; /*0x140f637da*/\n  *(_DWORD *)(a1 + 780) = a5[3]; /*0x140f637e3*/\n  *(_DWORD *)(a1 + 784) = a5[4]; /*0x140f637ec*/\n  *(_DWORD *)(a1 + 788) = a5[5]; /*0x140f637f5*/\n  *(_DWORD *)(a1 + 792) = a5[6]; /*0x140f637fe*/\n  *(_DWORD *)(a1 + 796) = a5[7]; /*0x140f63807*/\n  result = (unsigned int)a5[8]; /*0x140f6380d*/\n  *(_DWORD *)(a1 + 800) = result; /*0x140f63810*/\n  return result; /*0x140f63816*/\n}",
+  "line_count": 115,
+  "total_lines": 115,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1403441e0",
+      "name": "sub_1403441E0"
+    },
+    {
+      "addr": "0x140344090",
+      "name": "sub_140344090"
+    },
+    {
+      "addr": "0x1403438c0",
+      "name": "sub_1403438C0"
+    },
+    {
+      "addr": "0x1419d4b1c",
+      "name": "sub_1419D4B1C"
+    },
+    {
+      "addr": "0x140345730",
+      "name": "sub_140345730"
+    }
+  ]
+}

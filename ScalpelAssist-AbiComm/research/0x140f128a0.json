@@ -1,0 +1,33 @@
+{
+  "addr": "0x140f128a0",
+  "code": "__int64 __fastcall sub_140F128A0(__int64 a1, int *a2, int a3)\n{\n  if ( a3 > 0 ) /*0x140f128a7*/\n  {\n    if ( *a2 >= 0 && *a2 < *(_DWORD *)(a1 + 224) ) /*0x140f128b6*/\n      return sub_140F54B10(a1: *(_QWORD *)(*(_QWORD *)(a1 + 216) + 8LL * *a2), a2: a2 + 1, a3: (unsigned int)(a3 - 1)); /*0x140f128d1*/\n    if ( byte_142169668 != 0 ) /*0x140f128dd*/\n    {\n      sub_140398960(a1: \"Invalid turret path\"); /*0x140f128e6*/\n      sub_140349280(); /*0x140f128eb*/\n    }\n  }\n  return 0; /*0x140f128cd*/\n}",
+  "line_count": 14,
+  "total_lines": 14,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140f54b10",
+      "name": "sub_140F54B10"
+    },
+    {
+      "addr": "0x140398960",
+      "name": "sub_140398960"
+    },
+    {
+      "addr": "0x141c58970",
+      "name": "aInvalidTurretP",
+      "string": "Invalid turret path"
+    },
+    {
+      "addr": "0x140349280",
+      "name": "sub_140349280"
+    },
+    {
+      "addr": "0x142169668",
+      "name": "byte_142169668"
+    }
+  ]
+}

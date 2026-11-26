@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations"><ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration></ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{C402F6CB-0D7C-4EC2-A4BB-50E22D35A2FA}</ProjectGuid><WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>Application</ConfigurationType><PlatformToolset>v145</PlatformToolset><UseDebugLibraries>false</UseDebugLibraries><WholeProgramOptimization>true</WholeProgramOptimization></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup><OutDir>$(ProjectDir)bin\x64\</OutDir><IntDir>$(ProjectDir)obj\</IntDir><TargetName>ScalpelAssist</TargetName></PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><WarningLevel>Level4</WarningLevel><TreatWarningAsError>true</TreatWarningAsError><LanguageStandard>stdcpp20</LanguageStandard><ExceptionHandling>Sync</ExceptionHandling><Optimization>MaxSpeed</Optimization><PreprocessorDefinitions>UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <Link><SubSystem>Console</SubSystem><AdditionalDependencies>Advapi32.lib;Bcrypt.lib;Gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup><ClCompile Include="src\main.cpp" /><ClInclude Include="src\intercept.hpp" /><ClInclude Include="src\powered_intercept.hpp" /><ClInclude Include="src\terminal_aim.hpp" /><ClInclude Include="src\target_selection.hpp" /><ClInclude Include="src\sample_validation.hpp" /><ClInclude Include="src\guide_control.hpp" /><ClInclude Include="src\build_profile.hpp" /><ClInclude Include="src\user_memory.hpp" /><ClInclude Include="src\process_access.hpp" /><ClInclude Include="src\mouse_control.hpp" /><ClInclude Include="src\memory_ballistic.hpp" /></ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup>
+    <ClInclude Include="src\esp_overlay.hpp" />
+    <ClCompile Include="src\esp_overlay.cpp" />
+<ClInclude Include="src\kernel_memory.hpp" /><ClInclude Include="src\esp_snapshot.hpp" />
+
+
+  </ItemGroup>
+</Project>
+

@@ -1,0 +1,138 @@
+{
+  "addr": "0x140f4ea98",
+  "code": "__int64 __fastcall sub_140F4E930(__int64 a1, __int64 a2, _QWORD *a3)\n{\n  __int64 v3; // r14\n  _QWORD *v5; // r15\n  int v6; // esi\n  __int64 v7; // rax\n  unsigned __int64 v8; // rcx\n  __int64 *v9; // rdx\n  volatile signed __int32 *v10; // rbx\n  __int64 v11; // r12\n  int v12; // r15d\n  __int64 v13; // rbp\n  __int64 v14; // r14\n  __int64 v15; // rdx\n  CHAR *v16; // rdx\n  CHAR *v17; // rcx\n  __int64 *v18; // rbx\n  __int64 v19; // rax\n  __int64 *v20; // rcx\n  __int64 v21; // rax\n  int v22; // xmm0_4\n  __int64 v23; // rbp\n  _QWORD *v24; // rax\n  __int64 v25; // r15\n  __int64 v26; // rax\n  _QWORD *v27; // rbx\n  __int64 v28; // r12\n  _QWORD *v29; // rbp\n  int v30; // r8d\n  int v31; // eax\n  __int64 v32; // rdx\n  __int64 v33; // rdx\n  __int64 v34; // rax\n  __int64 v35; // r8\n  __int64 v36; // rbp\n  __int64 v37; // rdx\n  __int64 v38; // rax\n  int v39; // edx\n  __int64 v40; // r15\n  __int64 v41; // r14\n  __int64 v42; // rbx\n  volatile signed __int32 *v43; // rcx\n  __int64 i; // rbx\n  __int64 v45; // rax\n  __int64 v46; // rdx\n  volatile signed __int32 **v47; // rax\n  volatile signed __int32 *v48; // rcx\n  __int64 v49; // rax\n  int v50; // edx\n  __int64 v51; // rcx\n  __int64 v52; // rax\n  __int64 v53; // rcx\n  __int64 v54; // rax\n  __int64 *v56; // [rsp+20h] [rbp-58h]\n  __int64 v57; // [rsp+80h] [rbp+8h]\n  __int64 *v60; // [rsp+98h] [rbp+20h]\n\n  v3 = a2; /*0x140f4e947*/\n  v5 = a3; /*0x140f4e95c*/\n  sub_140B6A460(); /*0x140f4e95f*/\n  v6 = 0; /*0x140f4e964*/\n  *(_QWORD *)(a1 + 48) = &ComponentHolder<EntityAIFull,Component>::`vftable'; /*0x140f4e970*/\n  v7 = v3 + 16; /*0x140f4e974*/\n  *(_QWORD *)(a1 + 56) = 0; /*0x140f4e978*/\n  if ( v3 == 0 ) /*0x140f4e97c*/\n    v7 = 0; /*0x140f4e97c*/\n  *(_DWORD *)(a1 + 72) = 0; /*0x140f4e980*/\n  *(_DWORD *)(a1 + 64) = 0; /*0x140f4e983*/\n  v8 = a1 + 48; /*0x140f4e986*/\n  if ( v7 != 0 ) /*0x140f4e98d*/\n  {\n    v9 = *(__int64 **)(v7 + 8); /*0x140f4e993*/\n    v8 = a1 + 48; /*0x140f4e997*/\n    v60 = v9; /*0x140f4e99f*/\n    v56 = &v9[*(int *)(v7 + 16)]; /*0x140f4e9ab*/\n    if ( v9 != v56 ) /*0x140f4e9b3*/\n    {\n      do /*0x140f4ea74*/\n      {\n        v57 = *v9; /*0x140f4e9c3*/\n        v10 = *(volatile signed __int32 **)(*v9 + 24); /*0x140f4e9cb*/\n        if ( v10 != nullptr ) /*0x140f4e9d2*/\n          _InterlockedIncrement(v10); /*0x140f4e9d4*/\n        v11 = sub_140F54950(a1: v8); /*0x140f4e9dc*/\n        v12 = 0; /*0x140f4e9df*/\n        v13 = 0; /*0x140f4e9e2*/\n        if ( *(int *)(v11 + 8) <= 0 ) /*0x140f4e9e8*/\n          goto LABEL_16; /*0x140f4e9e8*/\n        v14 = 0; /*0x140f4e9ea*/\n        while ( 1 ) /*0x140f4e9f4*/\n        {\n          v15 = *(_QWORD *)(v14 + *(_QWORD *)v11); /*0x140f4e9f4*/\n          if ( v15 != 0 ) /*0x140f4e9fb*/\n            v16 = (CHAR *)(v15 + 16); /*0x140f4e9fd*/\n          else\n            v16 = CurrentDirectory; /*0x140f4ea03*/\n          v17 = (CHAR *)(v10 + 4); /*0x140f4ea0a*/\n          if ( v10 == nullptr ) /*0x140f4ea11*/\n            v17 = CurrentDirectory; /*0x140f4ea13*/\n          if ( (unsigned int)sub_14126C8C0(a1: v17, a2: v16) == 0 ) /*0x140f4ea21*/\n            break; /*0x140f4ea21*/\n          ++v12; /*0x140f4ea27*/\n          ++v13; /*0x140f4ea2a*/\n          v14 += 16; /*0x140f4ea2d*/\n          if ( v12 >= *(_DWORD *)(v11 + 8) ) /*0x140f4ea36*/\n            goto LABEL_16; /*0x140f4ea36*/\n        }\n        if ( v13 >= 0 && (v23 = 2 * v13, *(_QWORD *)(*(_QWORD *)sub_140F54950(a1: v8) + 8 * v23 + 8) != 0) ) /*0x140f4ecb0*/\n        {\n          v24 = (_QWORD *)sub_140F54950(a1: v8); /*0x140f4ecb6*/\n          v25 = (*(__int64 (__fastcall **)(__int64))(*v24 + 8 * v23 + 8))(a1: v57); /*0x140f4eccd*/\n          if ( v10 != nullptr ) /*0x140f4ecd3*/\n          {\n            v8 = (unsigned int)_InterlockedExchangeAdd(v10, 0xFFFFFFFF); /*0x140f4ecda*/\n            if ( (_DWORD)v8 == 1 ) /*0x140f4ece1*/\n              (*((void (__fastcall **)(__int64 (__fastcall ***)(), volatile signed __int32 *))*off_1420880C8[0] + 3))( /*0x140f4ecf0*/\n                a1: off_1420880C8[0],\n                a2: v10);\n          }\n          if ( v25 != 0 ) /*0x140f4ecf7*/\n          {\n            if ( *(_BYTE *)(v25 + 48) != 0 /*0x140f4ed29*/\n              || *(int *)(a1 + 64) <= 0\n              || (v26 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v25 + 128LL))(a1: v25),\n                  v27 = *(_QWORD **)(a1 + 56),\n                  v28 = v26,\n                  v29 = &v27[*(int *)(a1 + 64)],\n                  v27 == v29) )\n            {\nLABEL_42:\n              _InterlockedIncrement((volatile signed __int32 *)(v25 + 8)); /*0x140f4ed4f*/\n              v8 = *(unsigned int *)(a1 + 72); /*0x140f4ed54*/\n              v30 = *(_DWORD *)(a1 + 64); /*0x140f4ed57*/\n              if ( v30 >= (int)v8 ) /*0x140f4ed5e*/\n              {\n                v31 = (int)v8 >> 1; /*0x140f4ed67*/\n                if ( (int)v8 >> 1 < 32 ) /*0x140f4ed6c*/\n                  v31 = 32; /*0x140f4ed6c*/\n                v32 = (unsigned int)(v31 + v30); /*0x140f4ed6f*/\n                if ( (int)v8 < v30 + 1 || (int)v8 > (int)v32 ) /*0x140f4ed7d*/\n                  sub_140165880(a1: a1 + 56, a2: v32); /*0x140f4ed83*/\n              }\n              v33 = *(int *)(a1 + 64); /*0x140f4ed88*/\n              v34 = *(_QWORD *)(a1 + 56); /*0x140f4ed8c*/\n              _InterlockedIncrement((volatile signed __int32 *)(v25 + 8)); /*0x140f4ed90*/\n              *(_QWORD *)(v34 + 8 * v33) = v25; /*0x140f4ed95*/\n              ++*(_DWORD *)(a1 + 64); /*0x140f4ed9e*/\n              if ( _InterlockedExchangeAdd((volatile signed __int32 *)(v25 + 8), 0xFFFFFFFF) == 1 ) /*0x140f4edaa*/\n                (*(void (__fastcall **)(__int64))(*(_QWORD *)v25 + 8LL))(a1: v25); /*0x140f4edb6*/\n            }\n            else\n            {\n              while ( *v27 == 0 || (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v27 + 128LL))(a1: *v27) != v28 ) /*0x140f4ed44*/\n              {\n                if ( ++v27 == v29 ) /*0x140f4ed4d*/\n                  goto LABEL_42; /*0x140f4ed4d*/\n              }\n              sub_140398960(a1: \"Can't add multiple components to entity\"); /*0x140f4edc5*/\n            }\n          }\n        }\n        else\n        {\nLABEL_16:\n          if ( v10 != nullptr && _InterlockedExchangeAdd(v10, 0xFFFFFFFF) == 1 ) /*0x140f4ea49*/\n            (*((void (__fastcall **)(__int64 (__fastcall ***)(), volatile signed __int32 *))*off_1420880C8[0] + 3))( /*0x140f4ea58*/\n              a1: off_1420880C8[0],\n              a2: v10);\n        }\n        v9 = v60 + 1; /*0x140f4ea63*/",
+  "line_count": 170,
+  "total_lines": 375,
+  "truncated": true,
+  "cursor": {
+    "next": 170
+  },
+  "refs": [
+    {
+      "addr": "0x140b6a460",
+      "name": "sub_140B6A460"
+    },
+    {
+      "addr": "0x141c5a860",
+      "name": "??_7?$ComponentHolder@VEntityAIFull@@VComponent@@@@6B@"
+    },
+    {
+      "addr": "0x140f54950",
+      "name": "sub_140F54950"
+    },
+    {
+      "addr": "0x142164310",
+      "name": "CurrentDirectory"
+    },
+    {
+      "addr": "0x14126c8c0",
+      "name": "sub_14126C8C0"
+    },
+    {
+      "addr": "0x1420880c8",
+      "name": "off_1420880C8"
+    },
+    {
+      "addr": "0x140165880",
+      "name": "sub_140165880"
+    },
+    {
+      "addr": "0x140398960",
+      "name": "sub_140398960"
+    },
+    {
+      "addr": "0x141ad8bf8",
+      "name": "aCanTAddMultipl",
+      "string": "Can't add multiple components to entity"
+    },
+    {
+      "addr": "0x141c5ac38",
+      "name": "??_7Turret@@6B@"
+    },
+    {
+      "addr": "0x141c5ad18",
+      "name": "??_7Turret@@6B@_0"
+    },
+    {
+      "addr": "0x141c5ad40",
+      "name": "??_7Turret@@6B@_1"
+    },
+    {
+      "addr": "0x1407a3640",
+      "name": "sub_1407A3640"
+    },
+    {
+      "addr": "0x140140c60",
+      "name": "sub_140140C60"
+    },
+    {
+      "addr": "0x140f6dbe0",
+      "name": "sub_140F6DBE0"
+    },
+    {
+      "addr": "0x142210480",
+      "name": "qword_142210480"
+    },
+    {
+      "addr": "0x141ae01f0",
+      "name": "??_7VisionModeInfo@@6B@"
+    },
+    {
+      "addr": "0x140143150",
+      "name": "sub_140143150"
+    },
+    {
+      "addr": "0x14068ea70",
+      "name": "sub_14068EA70"
+    },
+    {
+      "addr": "0x140129d30",
+      "name": "sub_140129D30"
+    },
+    {
+      "addr": "0x140f6d870",
+      "name": "sub_140F6D870"
+    },
+    {
+      "addr": "0x141c54b90",
+      "name": "??_7PersonTurretInfo@@6B@"
+    },
+    {
+      "addr": "0x140f55450",
+      "name": "sub_140F55450"
+    },
+    {
+      "addr": "0x14068eab0",
+      "name": "sub_14068EAB0"
+    },
+    {
+      "addr": "0x140398310",
+      "name": "sub_140398310"
+    },
+    {
+      "addr": "0x141a8ed58",
+      "name": "aErrorCanTResiz",
+      "string": "Error: can't resize AutoArray to negative size!"
+    },
+    {
+      "addr": "0x14017b760",
+      "name": "sub_14017B760"
+    },
+    {
+      "addr": "0x141a25090",
+      "name": "sub_141A25090"
+    },
+    {
+      "addr": "0x140f4e930",
+      "name": "sub_140F4E930"
+    },
+    {
+      "addr": "0x140e18420",
+      "name": "sub_140E18420"
+    },
+    {
+      "addr": "0x1407b85c0",
+      "name": "sub_1407B85C0"
+    }
+  ]
+}

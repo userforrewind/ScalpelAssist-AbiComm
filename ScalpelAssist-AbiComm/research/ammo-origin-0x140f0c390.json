@@ -1,0 +1,20 @@
+{
+  "addr": "0x140f0c390",
+  "code": "_DWORD *__fastcall sub_140F0C390(_QWORD *a1, _DWORD *a2, _DWORD *a3, __int64 *a4, int a5)\n{\n  __int64 v5; // rsi\n  __m128 *v9; // rax\n  __m128 v10[3]; // [rsp+30h] [rbp-38h] BYREF\n\n  v5 = *a4; /*0x140f0c39f*/\n  if ( *a4 != 0 ) /*0x140f0c3ab*/\n  {\n    v9 = sub_140F138C0(a1, a2: v10, (__int64)a3, a4, a5: 0); /*0x140f0c3de*/\n    sub_140F54ED0(a1: v5, a2, a3: (__int64)a4, a4: (__int64)v9, a5); /*0x140f0c3fa*/\n    return a2; /*0x140f0c404*/\n  }\n  else\n  {\n    *a2 = a3[8]; /*0x140f0c3b1*/\n    a2[1] = a3[9]; /*0x140f0c3b7*/\n    a2[2] = a3[10]; /*0x140f0c3be*/\n    return a2; /*0x140f0c3c1*/\n  }\n}",
+  "line_count": 21,
+  "total_lines": 21,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140f138c0",
+      "name": "sub_140F138C0"
+    },
+    {
+      "addr": "0x140f54ed0",
+      "name": "sub_140F54ED0"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "result": [
+    {
+      "addr": "0x140f54ed0",
+      "xrefs": [
+        {
+          "addr": "0x140cfa437",
+          "type": "code",
+          "fn": {
+            "addr": "0x140cf9e10",
+            "name": "sub_140CF9E10",
+            "size": "0xc0c"
+          }
+        },
+        {
+          "addr": "0x140cfc1f4",
+          "type": "code",
+          "fn": {
+            "addr": "0x140cfbf90",
+            "name": "sub_140CFBF90",
+            "size": "0x2a4"
+          }
+        },
+        {
+          "addr": "0x140d03b6f",
+          "type": "code",
+          "fn": {
+            "addr": "0x140d03100",
+            "name": "sub_140D03100",
+            "size": "0x10c0"
+          }
+        },
+        {
+          "addr": "0x140d7bf7d",
+          "type": "code",
+          "fn": {
+            "addr": "0x140d7bc60",
+            "name": "sub_140D7BC60",
+            "size": "0x67c"
+          }
+        },
+        {
+          "addr": "0x140d8195c",
+          "type": "code",
+          "fn": {
+            "addr": "0x140d81770",
+            "name": "sub_140D81770",
+            "size": "0x28d"
+          }
+        },
+        {
+          "addr": "0x140d86aa1",
+          "type": "code",
+          "fn": {
+            "addr": "0x140d864d0",
+            "name": "sub_140D864D0",
+            "size": "0x1408"
+          }
+        },
+        {
+          "addr": "0x140d87044",
+          "type": "code",
+          "fn": {
+            "addr": "0x140d864d0",
+            "name": "sub_140D864D0",
+            "size": "0x1408"
+          }
+        },
+        {
+          "addr": "0x140d873c8",
+          "type": "code",
+          "fn": {
+            "addr": "0x140d864d0",
+            "name": "sub_140D864D0",
+            "size": "0x1408"
+          }
+        },
+        {
+          "addr": "0x140df7a4b",
+          "type": "code",
+          "fn": {
+            "addr": "0x140df7810",
+            "name": "sub_140DF7810",
+            "size": "0x400"
+          }
+        },
+        {
+          "addr": "0x140df7b6f",
+          "type": "code",
+          "fn": {
+            "addr": "0x140df7810",
+            "name": "sub_140DF7810",
+            "size": "0x400"
+          }
+        },
+        {
+          "addr": "0x140ebd4ce",
+          "type": "code",
+          "fn": {
+            "addr": "0x140ebd2c0",
+            "name": "sub_140EBD2C0",
+            "size": "0x35f"
+          }
+        },
+        {
+          "addr": "0x140ebd8be",
+          "type": "code",
+          "fn": {
+            "addr": "0x140ebd620",
+            "name": "sub_140EBD620",
+            "size": "0x74a"
+          }
+        },
+        {
+          "addr": "0x140ec2f3e",
+          "type": "code",
+          "fn": {
+            "addr": "0x140ec26f0",
+            "name": "sub_140EC26F0",
+            "size": "0x187c"
+          }
+        },
+        {
+          "addr": "0x140ec350a",
+          "type": "code",
+          "fn": {
+            "addr": "0x140ec26f0",
+            "name": "sub_140EC26F0",
+            "size": "0x187c"
+          }
+        },
+        {
+          "addr": "0x140ec365f",
+          "type": "code",
+          "fn": {
+            "addr": "0x140ec26f0",
+            "name": "sub_140EC26F0",
+            "size": "0x187c"
+          }
+        },
+        {
+          "addr": "0x140f0c3fa",
+          "type": "code",
+          "fn": {
+            "addr": "0x140f0c390",
+            "name": "sub_140F0C390",
+            "size": "0x82"
+          }
+        },
+        {
+          "addr": "0x140f0ee05",
+          "type": "code",
+          "fn": {
+            "addr": "0x140f0eca0",
+            "name": "sub_140F0ECA0",
+            "size": "0x2dd"
+          }
+        },
+        {
+          "addr": "0x140f5d47a",
+          "type": "code",
+          "fn": {
+            "addr": "0x140f5d400",
+            "name": "sub_140F5D400",
+            "size": "0x208"
+          }
+        },
+        {
+          "addr": "0x140f61a7a",
+          "type": "code",
+          "fn": {
+            "addr": "0x140f60e50",
+            "name": "sub_140F60E50",
+            "size": "0x126c"
+          }
+        },
+        {
+          "addr": "0x141fde5f0",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141fde600",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x142326cb4",
+          "type": "data",
+          "fn": null
+        }
+      ],
+      "more": false,
+      "xref_count": 22
+    }
+  ]
+}

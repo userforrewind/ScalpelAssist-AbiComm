@@ -1,0 +1,16 @@
+{
+  "addr": "0x140f02a70",
+  "code": "char __fastcall sub_140F02A70(__int64 a1, __int64 a2, int a3, int a4, __int64 a5)\n{\n  int v7; // edi\n  _DWORD *v8; // rcx\n  int v9; // ebx\n  int v10; // eax\n\n  v7 = a1; /*0x140f02a92*/\n  if ( *(_QWORD *)(a1 + 4472) == 0 ) /*0x140f02a95*/\n    return 0; /*0x140f02a95*/\n  v8 = *(_DWORD **)(*(_QWORD *)(a2 + 24) + 72LL); /*0x140f02a9b*/\n  if ( v8 == nullptr ) /*0x140f02aa2*/\n    return 0; /*0x140f02aa2*/\n  v9 = v8[34]; /*0x140f02aa4*/\n  if ( v9 < 0 ) /*0x140f02aac*/\n    return 0; /*0x140f02ad4*/\n  v10 = (*(__int64 (__fastcall **)(_DWORD *))(*(_QWORD *)v8 + 208LL))(a1: v8); /*0x140f02ab1*/\n  return sub_140F111E0(a1: v7, a2: a3, a3: a4, a4: a5, a5: v9, a6: v10); /*0x140f02ad6*/\n}",
+  "line_count": 19,
+  "total_lines": 19,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140f111e0",
+      "name": "sub_140F111E0"
+    }
+  ]
+}

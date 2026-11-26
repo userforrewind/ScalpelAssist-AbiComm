@@ -1,0 +1,32 @@
+{
+  "n": 6,
+  "matches": [
+    {
+      "addr": "0x141afce60",
+      "string": "Returns current rate of how much the weapon view is distorted because of quick aiming"
+    },
+    {
+      "addr": "0x141b16290",
+      "string": "_dir = _vehicle weaponDirection \"M16\""
+    },
+    {
+      "addr": "0x141b162e8",
+      "string": "weaponDirection"
+    },
+    {
+      "addr": "0x141b3dc10",
+      "string": "aiming"
+    },
+    {
+      "addr": "0x141b4d348",
+      "string": "SoundBreathAiming"
+    },
+    {
+      "addr": "0x141bd1a88",
+      "string": "gunAimDown"
+    }
+  ],
+  "cursor": {
+    "done": true
+  }
+}

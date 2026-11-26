@@ -1,0 +1,5 @@
+{
+  "result": "None",
+  "stdout": "[('0x140e354da', '0x140e35430', 'cmp     byte ptr [rdx+77Ah], 0'), ('0x140e424d6', '0x140e41e80', 'lea     r8, [r14+77Ah]')]\n",
+  "stderr": ""
+}

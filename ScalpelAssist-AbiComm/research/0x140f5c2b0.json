@@ -1,0 +1,10 @@
+{
+  "addr": "0x140f5c2b0",
+  "code": "__int64 __fastcall sub_140F5C2B0(__int64 a1)\n{\n  __int64 v1; // rdx\n  __int64 result; // rax\n\n  v1 = *(_QWORD *)(a1 + 80); /*0x140f5c2b0*/\n  *(_BYTE *)(a1 + 804) = 0; /*0x140f5c2b4*/\n  *(_DWORD *)(a1 + 636) = *(_DWORD *)(v1 + 372); /*0x140f5c2c1*/\n  result = *(unsigned int *)(v1 + 376); /*0x140f5c2c7*/\n  *(_DWORD *)(a1 + 640) = result; /*0x140f5c2cd*/\n  return result; /*0x140f5c2d3*/\n}",
+  "line_count": 12,
+  "total_lines": 12,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "addr": "0x140f0f120",
+  "code": "char __fastcall sub_140F0F120(_QWORD *a1, _QWORD *a2)\n{\n  _QWORD v5[3]; // [rsp+20h] [rbp-18h] BYREF\n\n  v5[1] = a2; /*0x140f0f131*/\n  v5[0] = &FindPrimaryGunnerTurretFunc::`vftable'; /*0x140f0f136*/\n  if ( (*(unsigned __int8 (__fastcall **)(_QWORD *, _QWORD *))(*a1 + 5496LL))(a1, a2: v5) == 0 ) /*0x140f0f151*/\n  {\n    *a2 = 0; /*0x140f0f158*/\n    a2[1] = 0; /*0x140f0f15b*/\n    a2[2] = a1[462]; /*0x140f0f166*/\n    a2[3] = (*(__int64 (__fastcall **)(_QWORD *))(*a1 + 5184LL))(a1); /*0x140f0f173*/\n  }\n  return 1; /*0x140f0f177*/\n}",
+  "line_count": 15,
+  "total_lines": 15,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x141c59220",
+      "name": "??_7FindPrimaryGunnerTurretFunc@@6B@"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "addr": "0x140f63820",
+  "code": "__int64 __fastcall sub_140F63820(__int64 a1, __int64 a2, __int64 a3, int a4)\n{\n  int v6; // [rsp+20h] [rbp-18h]\n\n  if ( *(_BYTE *)(a1 + 804) != 0 ) /*0x140f63833*/\n  {\n    v6 = *(_DWORD *)(a1 + 640); /*0x140f63851*/\n    *(_BYTE *)(a1 + 804) = 0; /*0x140f63857*/\n    sub_140F639F0(a1, a2: a1 + 636, a3: a1 + 640, a4, a5: v6, a6: a2); /*0x140f6385e*/\n  }\n  *(_QWORD *)(a1 + 736) = 0; /*0x140f63865*/\n  *(_QWORD *)(a1 + 684) = 0; /*0x140f6386c*/\n  *(_DWORD *)(a1 + 692) = 0; /*0x140f63873*/\n  return 0; /*0x140f63879*/\n}",
+  "line_count": 15,
+  "total_lines": 15,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140f639f0",
+      "name": "sub_140F639F0"
+    }
+  ]
+}

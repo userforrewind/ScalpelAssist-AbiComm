@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'">
+  <title>ScalpelAssist</title>
+  <link rel="stylesheet" href="/menu.css">
+  <script src="/menu.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div class="identity">
+        <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><p class="eyebrow">ARMA 3</p><h1>ScalpelAssist</h1></div>
+      </div>
+      <p class="status" id="status" data-tone="pending" role="status"><span></span><b id="status-text">Подключение к клиенту</b></p>
+    </header>
+
+    <nav class="tabs" aria-label="Разделы"><button type="button" data-tab="assist" aria-pressed="false">Aim</button><button type="button" data-tab="esp" aria-pressed="true">Visuals</button></nav>
+    <div class="controls">
+      <section class="card" aria-labelledby="session-title">
+        <h2 id="session-title">Управление</h2>
+        <form id="session-form">
+          <div class="actions">
+            <button class="primary" id="start" type="submit" disabled>Запустить</button>
+            <button id="stop" type="button" disabled>Остановить</button>
+          </div>
+        </form>
+        <div class="shortcuts" aria-label="In-game controls">
+          <p><span>Лок ESP: T · Пуск ракеты</span><kbd>F8</kbd></p>
+          <p><span>Остановить ассист</span><kbd>Ctrl + Alt + F12</kbd></p>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="overlay-title">
+        <h2 id="overlay-title">Конфигурация</h2>
+        <p class="section-description">Изменения применяются после сохранения без перезапуска. </p>
+        <form id="esp-form">
+          <fieldset id="esp-fields" disabled>
+            <div data-panel="assist" hidden><h3>Наведение</h3>
+            <label class="setting"><input type="checkbox" id="esp-bullets"><span>Пули авиационной турели — наведение до выстрела</span></label>
+            <label class="setting"><input type="checkbox" id="esp-missiles"><span>Управляемые ракеты — ESP-лок, ЛКМ / F8</span></label>
+            <label class="setting"><input type="checkbox" id="esp-shells"><span>Пушки и пулемёты башни — наведение до выстрела</span></label>
+            <label class="setting"><input type="checkbox" id="esp-guide_enabled"><span>Круг наведения (визуальный)</span></label>
+            <label class="field-label" for="esp-aim_module">Модуль цели</label><select id="esp-aim_module"><option value="4">Центр</option><option value="0">Двигатель</option><option value="1">Кабина</option><option value="2">Левое крыло</option><option value="3">Хвост</option></select><p class="section-description">При отсутствии секции модуля используется штатная точка модели.</p><div class="coverage-settings">
+              <label for="esp-bullet_accuracy">Точность наведения пуль: <output id="value-bullet_accuracy">100%</output></label>
+              <input id="esp-bullet_accuracy" type="range" min="0" max="100" value="100" step="1">
+              <label for="esp-shell_accuracy">Точность наведения башни: <output id="value-shell_accuracy">100%</output></label>
+              <input id="esp-shell_accuracy" type="range" min="0" max="100" value="100" step="1">
+              <p class="section-description">Наведите прицел на рамку ESP и нажмите T: выбранная рамка станет красной. Наведение постоянно до снятия лока; повторный T на цели или T вне рамок снимает лок. После выстрела траектория не меняется. 100% — точка модели; ниже — отклонение до 20 м. Это настройка разброса, не процент попаданий. После изменения сохраните настройки.</p>
+            </div>
+            </div>
+            <div data-panel="esp"><h3>ESP / Объекты</h3>
+            <label class="setting master"><input type="checkbox" id="esp-enabled"><span>Включить ESP</span></label>
+            <h4>Типы объектов</h4><div class="filter-grid"><label class="setting"><input type="checkbox" id="esp-show_players"><span>Персонажи: игроки и ИИ</span></label><label class="setting"><input type="checkbox" id="esp-show_vehicles"><span>Отображать технику</span></label><label class="setting"><input type="checkbox" id="esp-show_weapons"><span>Оружие / снаряжение на земле</span></label><label class="setting"><input type="checkbox" id="esp-show_unknown"><span>Прочие объекты</span></label></div><h4>Категории техники</h4><div class="filter-grid vehicle-list"><label class="setting"><input type="checkbox" id="esp-show_planes"><span>Самолёты</span></label><label class="setting"><input type="checkbox" id="esp-show_helicopters"><span>Вертолёты</span></label><label class="setting"><input type="checkbox" id="esp-show_tanks"><span>Танки</span></label><label class="setting"><input type="checkbox" id="esp-show_armor"><span>БМП / БТР / ЗСУ</span></label><label class="setting"><input type="checkbox" id="esp-show_cars"><span>Автомобили</span></label><label class="setting"><input type="checkbox" id="esp-show_motorcycles"><span>Мотоциклы</span></label><label class="setting"><input type="checkbox" id="esp-show_boats"><span>Катера и корабли</span></label><label class="setting"><input type="checkbox" id="esp-show_submarines"><span>Подводная техника</span></label><label class="setting"><input type="checkbox" id="esp-show_parachutes"><span>Парашюты / парапланы</span></label><label class="setting"><input type="checkbox" id="esp-show_other_vehicles"><span>Прочая техника</span></label></div><h4>Стороны</h4><div class="filter-grid"><label class="setting"><input type="checkbox" id="esp-show_teammates"><span>Своя сторона</span></label><label class="setting"><input type="checkbox" id="esp-show_civilians"><span>Гражданские</span></label></div><p class="section-description">Наземное снаряжение — метки контейнеров оружия. Своя сторона определяется по персонажам и живому экипажу техники, независимо от фракции машины. Неизвестная сторона остаётся видимой.</p><h4>Внешний вид</h4>
+            <div class="overlay-options">
+              <label class="setting"><input type="checkbox" id="esp-boxes"><span>Рамки</span></label>
+              <label class="setting"><input type="checkbox" id="esp-labels"><span>Названия</span></label>
+              <label class="setting"><input type="checkbox" id="esp-distances"><span>Дистанции</span></label>
+            </div>
+            <div class="overlay-values">
+              <label for="esp-range">Дальность (м, 0 = любая)<input type="number" id="esp-range" min="0" max="100000" step="1" required></label>
+              <label for="esp-color">Цвет меток<input type="color" id="esp-color"></label>
+            </div>
+            </div>
+            <div class="settings-actions"><button type="submit">Сохранить настройки</button><p id="esp-status" role="status"></p></div>
+          </fieldset>
+        </form>
+      </section>
+    </div>
+
+    <section class="card output" aria-labelledby="log-title">
+      <div class="output-header">
+        <div><h2 id="log-title">Журнал сессии</h2><p class="section-description" id="capture">Логи и телеметрия сохраняются в captures.</p></div>
+        <button id="diagnostic" type="button" disabled>Проверить связь</button>
+      </div>
+      <div class="journal" id="journal" role="log" aria-label="Session output" tabindex="0"><p class="empty" id="empty">Здесь появятся события сессии.</p></div>
+    </section>
+  </main>
+</body>
+</html>
+

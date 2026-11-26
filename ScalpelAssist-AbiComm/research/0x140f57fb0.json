@@ -1,0 +1,32 @@
+{
+  "addr": "0x140f57fb0",
+  "code": "bool __fastcall sub_140F57FB0(__int64 a1, __int64 a2)\n{\n  __int64 v3; // rbx\n  __int64 v4; // rbx\n  double v5; // xmm0_8\n  float v6; // xmm6_4\n  float v7; // xmm0_4\n  __int32 v8; // xmm1_4\n  _QWORD v10[2]; // [rsp+30h] [rbp-98h] BYREF\n  _BYTE v11[24]; // [rsp+54h] [rbp-74h] BYREF\n\n  v3 = *(_QWORD *)(*(_QWORD *)(a1 + 104) + 8LL); /*0x140f57fc6*/\n  if ( v3 == 0 ) /*0x140f57fcd*/\n    return false; /*0x140f581ac*/\n  if ( *(_BYTE *)(a1 + 804) != 0 ) /*0x140f57fdf*/\n  {\n    v4 = *(_QWORD *)(v3 + 208); /*0x140f57ffa*/\n    sub_1403441E0(a1: v10); /*0x140f58010*/\n    sub_140344090(a1: v11); /*0x140f58024*/\n    sub_1403438C0(a1: v10, a2: v4 + 8); /*0x140f58083*/\n    v5 = ((double (*)(void))sub_1419D4B1C)(); /*0x140f580e2*/\n    v6 = -*(float *)&v5; /*0x140f580ef*/\n    sub_1419D4B1C(); /*0x140f5812a*/\n  }\n  else\n  {\n    v7 = *(float *)(a1 + 636); /*0x140f5814c*/\n    v6 = *(float *)(a1 + 640); /*0x140f58154*/\n  }\n  v8 = _mm_load_si128((const __m128i *)&xmmword_141A902C0).m128i_i32[0]; /*0x140f58161*/\n  return COERCE_FLOAT(COERCE_UNSIGNED_INT(v7 - *(float *)(a2 + 16)) & v8) > 0.001 /*0x140f5818f*/\n      || COERCE_FLOAT(COERCE_UNSIGNED_INT(v6 - *(float *)(a2 + 20)) & v8) > 0.001;\n}",
+  "line_count": 33,
+  "total_lines": 33,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1403441e0",
+      "name": "sub_1403441E0"
+    },
+    {
+      "addr": "0x140344090",
+      "name": "sub_140344090"
+    },
+    {
+      "addr": "0x1403438c0",
+      "name": "sub_1403438C0"
+    },
+    {
+      "addr": "0x1419d4b1c",
+      "name": "sub_1419D4B1C"
+    },
+    {
+      "addr": "0x141a902c0",
+      "name": "xmmword_141A902C0"
+    }
+  ]
+}

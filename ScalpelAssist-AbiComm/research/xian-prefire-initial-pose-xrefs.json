@@ -1,0 +1,76 @@
+{
+  "result": [
+    {
+      "addr": "0x140ec26f0",
+      "xrefs": [
+        {
+          "addr": "0x141bdd238",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141bdfc58",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141c1d988",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141c1f8e8",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141c21f18",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141c41e40",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141c44578",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141c464d0",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141c488f8",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141c4ac28",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141fd516c",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x141fd517c",
+          "type": "data",
+          "fn": null
+        },
+        {
+          "addr": "0x14231f748",
+          "type": "data",
+          "fn": null
+        }
+      ],
+      "more": false,
+      "xref_count": 13
+    }
+  ]
+}

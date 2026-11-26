@@ -1,0 +1,16 @@
+{
+  "addr": "0x140f53640",
+  "code": "__int64 __fastcall sub_140F53640(__int64 a1)\n{\n  char v3; // [rsp+30h] [rbp+8h] BYREF\n\n  sub_1407A3640(a1: &v3); /*0x140f5364e*/\n  *(_QWORD *)(a1 + 88) = 0; /*0x140f53655*/\n  *(_BYTE *)(a1 + 96) = 1; /*0x140f53659*/\n  return 0; /*0x140f5365d*/\n}",
+  "line_count": 9,
+  "total_lines": 9,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x1407a3640",
+      "name": "sub_1407A3640"
+    }
+  ]
+}

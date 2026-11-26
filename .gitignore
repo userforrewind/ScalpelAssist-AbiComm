@@ -1,0 +1,17 @@
+dist/
+dist-*/
+**/dist/
+**/bin/
+**/obj/
+*.exe
+*.dll
+*.sys
+*.obj
+*.pdb
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+*.log

@@ -1,0 +1,32 @@
+{
+  "addr": "0x140f5d400",
+  "code": "bool __fastcall sub_140F5D400(__int64 a1, __int64 a2, _DWORD *a3)\n{\n  __int64 v5; // rax\n  int v6; // esi\n  __int64 v7; // rdi\n  _QWORD *v8; // r9\n  __int64 v9; // rax\n  __m128 v10; // xmm5\n  float v11; // xmm3_4\n  float v12; // xmm2_4\n  float v13; // xmm1_4\n  float v14; // xmm0_4\n  double v15; // xmm0_8\n  int v16; // xmm7_4\n  float v17; // xmm2_4\n  float v18; // xmm0_4\n  float v19; // xmm0_4\n  __int64 v20; // rcx\n  float v22; // [rsp+30h] [rbp-78h] BYREF\n  float v23; // [rsp+34h] [rbp-74h]\n  float v24; // [rsp+38h] [rbp-70h]\n  unsigned int v25; // [rsp+40h] [rbp-68h] BYREF\n  unsigned int v26; // [rsp+44h] [rbp-64h]\n  unsigned int v27; // [rsp+48h] [rbp-60h]\n  __m128 v28[5]; // [rsp+50h] [rbp-58h] BYREF\n\n  v5 = *(_QWORD *)(a1 + 104); /*0x140f5d425*/\n  v6 = a1; /*0x140f5d429*/\n  v7 = *(_QWORD *)(v5 + 8); /*0x140f5d42c*/\n  if ( v7 == 0 ) /*0x140f5d433*/\n    return false; /*0x140f5d433*/\n  v8 = *(_QWORD **)(a2 + 8); /*0x140f5d439*/\n  if ( v8[1] == 0 ) /*0x140f5d442*/\n    return false; /*0x140f5d442*/\n  sub_140F138C0(a1: *(_QWORD **)(v5 + 8), a2: v28, a3: *(_QWORD *)(v7 + 208), a4: v8, a5: 0); /*0x140f5d45c*/\n  sub_140F54ED0(a1: v6, a2: (unsigned int)&v25, a3: *(_QWORD *)(a2 + 8), a4: (unsigned int)v28, a5: 0); /*0x140f5d47a*/\n  v9 = *(_QWORD *)(v7 + 208); /*0x140f5d47f*/\n  v10 = _mm_add_ps( /*0x140f5d4d5*/\n          _mm_add_ps(\n            _mm_mul_ps(_mm_shuffle_ps((__m128)v26, (__m128)v26, 0), *(__m128 *)(v9 + 20)),\n            _mm_mul_ps(_mm_shuffle_ps((__m128)v25, (__m128)v25, 0), *(__m128 *)(v9 + 8))),\n          _mm_add_ps(\n            _mm_mul_ps(_mm_shuffle_ps((__m128)v27, (__m128)v27, 0), *(__m128 *)(v9 + 32)),\n            _mm_movelh_ps((__m128)*(unsigned __int64 *)(v9 + 44), (__m128)*(unsigned int *)(v9 + 52))));\n  *(_DWORD *)(a2 + 40) = v10.m128_i32[0]; /*0x140f5d4d8*/\n  v11 = _mm_shuffle_ps(v10, v10, 85).m128_f32[0]; /*0x140f5d4e0*/\n  *(float *)(a2 + 44) = v11; /*0x140f5d4e7*/\n  v12 = _mm_shuffle_ps(v10, v10, 170).m128_f32[0]; /*0x140f5d4ec*/\n  *(float *)(a2 + 48) = v12; /*0x140f5d4f0*/\n  v13 = *(float *)(a2 + 20) - v11; /*0x140f5d503*/\n  v22 = *(float *)(a2 + 16) - v10.m128_f32[0]; /*0x140f5d507*/\n  v14 = *(float *)(a2 + 24) - v12; /*0x140f5d512*/\n  v23 = v13; /*0x140f5d516*/\n  v24 = v14; /*0x140f5d51c*/\n  v15 = sub_140FBB050(a1: v7, a2); /*0x140f5d522*/\n  v16 = LODWORD(v15); /*0x140f5d527*/\n  if ( *(float *)&v15 >= 3.4028235e38 ) /*0x140f5d531*/\n    return false; /*0x140f5d531*/\n  v17 = v23 + *(float *)(a2 + 92); /*0x140f5d553*/\n  v18 = v24 + *(float *)(a2 + 96); /*0x140f5d558*/\n  v22 = v22 + *(float *)(a2 + 88); /*0x140f5d55d*/\n  v23 = v17; /*0x140f5d563*/\n  v24 = v18; /*0x140f5d569*/\n  sub_140342930(a1: &v22); /*0x140f5d56f*/\n  v19 = sub_1419D4B1C() - *(float *)(*(_QWORD *)(*(_QWORD *)(a2 + 8) + 8LL) + 372LL); /*0x140f5d5b9*/\n  *a3 = v16; /*0x140f5d5c1*/\n  *(float *)(a2 + 92) = v19; /*0x140f5d5c6*/\n  v20 = *(_QWORD *)(*(_QWORD *)(a2 + 8) + 8LL); /*0x140f5d5cf*/\n  if ( v19 >= *(float *)(v20 + 60) ) /*0x140f5d5d7*/\n    return false; /*0x140f5d5d7*/\n  return v19 > *(float *)(v20 + 56); /*0x140f5d5df*/\n}",
+  "line_count": 72,
+  "total_lines": 72,
+  "truncated": false,
+  "cursor": {
+    "done": true
+  },
+  "refs": [
+    {
+      "addr": "0x140f138c0",
+      "name": "sub_140F138C0"
+    },
+    {
+      "addr": "0x140f54ed0",
+      "name": "sub_140F54ED0"
+    },
+    {
+      "addr": "0x140fbb050",
+      "name": "sub_140FBB050"
+    },
+    {
+      "addr": "0x140342930",
+      "name": "sub_140342930"
+    },
+    {
+      "addr": "0x1419d4b1c",
+      "name": "sub_1419D4B1C"
+    }
+  ]
+}
