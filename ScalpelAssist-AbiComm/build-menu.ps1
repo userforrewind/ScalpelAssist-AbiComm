@@ -1,4 +1,4 @@
-param([string]$OutputDirectory = $PSScriptRoot)
+param([string]$OutputDirectory = (Join-Path $PSScriptRoot 'dist-menu'))
 $ErrorActionPreference = 'Stop'
 $nativeSource = @('native_hen.cpp', 'native_hen.asm', 'extract_native_hen.py', 'build_native_hen.cmd') | ForEach-Object { Join-Path $PSScriptRoot ("rabbit\" + $_) }
 $nativeBinary = Join-Path $PSScriptRoot 'rabbit\native_hen.bin'
@@ -55,6 +55,7 @@ $menu = Join-Path $dest 'ScalpelControl.exe'
 $assets = Join-Path $PSScriptRoot 'src\menu'
 $options = @(
     '/nologo', '/warnaserror', '/optimize+', '/platform:x64', '/target:winexe', '/codepage:65001', "/out:$menu"
+    "/win32manifest:$PSScriptRoot\src\ControlMenu.manifest"
     '/reference:System.Drawing.dll', '/reference:System.Windows.Forms.dll', '/reference:System.Web.Extensions.dll'
     "/reference:$cache\Microsoft.Web.WebView2.Core.dll", "/reference:$cache\Microsoft.Web.WebView2.WinForms.dll"
     "/resource:$assets\index.html,menu.index.html", "/resource:$assets\menu.css,menu.menu.css", "/resource:$assets\menu.js,menu.menu.js"

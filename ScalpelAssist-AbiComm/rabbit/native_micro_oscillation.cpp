@@ -20,7 +20,7 @@ constexpr std::uintptr_t entity_type_rva = 0x20bc3dc;
 constexpr std::array<std::uintptr_t, 10> collections{
     0x1c48, 0x1d18, 0x1de0, 0x1ea8, 0x1f70,
     0x2368, 0x2430, 0x24f8, 0x25c0, 0x2688};
-constexpr float radius_squared = 50.0f * 50.0f;
+constexpr float radius_squared = 5000.0f * 5000.0f;
 constexpr std::size_t stolen_bytes = 15;
 using FrameUpdate = void (*)(void*, float, void*, void*);
 using AddForce = void (*)(void*, const float*, const float*, bool);

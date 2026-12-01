@@ -349,6 +349,10 @@ def run():
                 return
             mapping = json.loads(record_path.read_text(encoding='utf-8')) if record_path.exists() else None
             if mapping is not None:
+                if (mapping.get('pid') == pid and mapping.get('game_base') == base and
+                    mapping.get('process_created') == created and
+                    mapping.get('sha256') != hashlib.sha256(DLL.read_bytes()).hexdigest()):
+                    raise RuntimeError('Previous DLL version is mapped in this Arma session; restart Arma before injecting the updated DLL')
                 if (mapping.get('pid') != pid or mapping.get('game_base') != base or
                     (mapping.get('process_created') is not None and
                      mapping['process_created'] != created) or
