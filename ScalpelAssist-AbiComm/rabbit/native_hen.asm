@@ -1,5 +1,8 @@
 option casemap:none
 public entry, hen_state, driver_hook_state
+public micro_mode, micro_result
+public micro_mapped_base, micro_mapped_entry, micro_mapped_export
+public micro_exception_table, micro_exception_count
 public _fltused
 extern native_hen_run:proc
 .code
@@ -42,6 +45,14 @@ entry endp
 align 16
 hen_state db 112 dup(0)
 align 16
-driver_hook_state db 80 dup(0)
+driver_hook_state db 96 dup(0)
+align 16
+micro_mode dd 0
+micro_result dd 0
+micro_mapped_base dq 0
+micro_mapped_entry dq 0
+micro_mapped_export dq 0
+micro_exception_table dq 0
+micro_exception_count dd 0
 _fltused dd 0
 end

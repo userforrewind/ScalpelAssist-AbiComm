@@ -55,6 +55,8 @@
         element('stop').disabled = !data.canStop;
         element('sqf').disabled = data.sqfBusy;
         element('native-hen').disabled = data.sqfBusy;
+        element('micro-oscillation-start').disabled = data.sqfBusy || data.microRunning;
+        element('micro-oscillation-stop').disabled = data.sqfBusy || !data.microRunning;
         element('probe-marker').disabled = data.sqfBusy;
         element('run-custom-sqf').disabled = data.sqfBusy;
         element('hint-all').disabled = data.sqfBusy;
@@ -108,6 +110,9 @@
       case 'line':
         append(data.line);
         break;
+      case 'micro-telemetry':
+        element('micro-telemetry').textContent = data.text;
+        break;
       case 'esp':
         if (data.settings) {
           espToggles.forEach((key) => { element(`esp-${key}`).checked = data.settings[key]; });
@@ -155,6 +160,14 @@
     }
     bridge.postMessage(`native-hen:${count.value}:${perTick.value}`);
   });
+  element('micro-load').addEventListener('input', () => {
+    element('micro-load-value').textContent = `${element('micro-load').value}%`;
+  });
+  element('micro-load').addEventListener('change', () => {
+    if (!element('micro-oscillation-stop').disabled) bridge.postMessage(`micro-oscillation-load:${element('micro-load').value}`);
+  });
+  element('micro-oscillation-start').addEventListener('click', () => bridge.postMessage(`micro-oscillation-start:${element('micro-load').value}`));
+  element('micro-oscillation-stop').addEventListener('click', () => bridge.postMessage('micro-oscillation-stop'));
   element('probe-marker').addEventListener('click', () => bridge.postMessage('probe-marker'));
   element('run-custom-sqf').addEventListener('click', () => {
     const source = element('custom-sqf').value;

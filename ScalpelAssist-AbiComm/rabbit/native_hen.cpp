@@ -55,11 +55,19 @@ struct DriverHookState {
     void* hook_handle;
     void* window;
     std::uintptr_t sleep;
+    std::uintptr_t add_function_table;
 };
 
-static_assert(sizeof(DriverHookState) == 72);
+static_assert(sizeof(DriverHookState) == 80);
 extern "C" NativeHenState hen_state;
 extern "C" DriverHookState driver_hook_state;
+extern "C" volatile std::uint32_t micro_mode;
+extern "C" volatile std::uint32_t micro_result;
+extern "C" std::uintptr_t micro_mapped_base;
+extern "C" std::uintptr_t micro_mapped_entry;
+extern "C" std::uintptr_t micro_mapped_export;
+extern "C" std::uintptr_t micro_exception_table;
+extern "C" std::uint32_t micro_exception_count;
 extern "C" void native_hen_run(NativeHenState* state, void* game_state);
 
 extern "C" std::intptr_t native_hen_driver_hook(int code, std::uintptr_t wparam, std::intptr_t lparam) {
@@ -68,6 +76,28 @@ extern "C" std::intptr_t native_hen_driver_hook(int code, std::uintptr_t wparam,
     void* handle = hook.hook_handle;
     if (code == 0 && state.magic[0] == 'N' && !state.cancelled) {
         ++state.hook_hits;
+        if (micro_mode) {
+            if (_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&state.flag), 1, 0) == 0) {
+                bool ready = true;
+                if (micro_mode == 2) {
+                    ready = reinterpret_cast<int (*)(void*, unsigned long, std::uintptr_t)>(
+                        hook.add_function_table)(reinterpret_cast<void*>(micro_exception_table),
+                                           micro_exception_count, micro_mapped_base) != 0;
+                    if (ready)
+                        ready = reinterpret_cast<int (*)(void*, unsigned long, void*)>(
+                            micro_mapped_entry)(reinterpret_cast<void*>(micro_mapped_base), 1, nullptr) != 0;
+                }
+                micro_result = ready ? reinterpret_cast<unsigned long (*)(void*)>(
+                    micro_mapped_export)(nullptr) : 0xffffffffu;
+                state.entity = reinterpret_cast<void*>(micro_mapped_base);
+                state.flag = ready && micro_result == 0 ? 2 : 3;
+                hook.status = 4;
+                reinterpret_cast<int (*)(void*)>(hook.unhook)(handle);
+                hook.hook_handle = nullptr;
+            }
+            return reinterpret_cast<std::intptr_t (*)(void*, int, std::uintptr_t, std::intptr_t)>(hook.call_next)(
+                handle, code, wparam, lparam);
+        }
         auto* game_state = *reinterpret_cast<void**>(state.image_base + 0x208c080);
         state.last_game_state = game_state;
         if (game_state && *reinterpret_cast<void**>(static_cast<char*>(game_state) + 0x298)) {

@@ -36,6 +36,12 @@ internal sealed class ControlMenu : Form
     private bool sqfBusy;
     private bool stopping;
     private bool closing;
+    private readonly System.Windows.Forms.Timer microTimer = new System.Windows.Forms.Timer();
+    private int microPid;
+    private long microFrames;
+    private long microImpulses;
+    private bool microRunning;
+    private bool microStatusMissingLogged;
 
     [DllImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -65,6 +71,9 @@ internal sealed class ControlMenu : Form
         browser.DefaultBackgroundColor = BackColor;
         browser.Dock = DockStyle.Fill;
         Controls.Add(browser);
+        microTimer.Interval = 3000;
+        microTimer.Tick += delegate { ReadMicroStatus(); };
+        FormClosed += delegate { microTimer.Stop(); microTimer.Dispose(); };
 
         FormClosing += async delegate(object sender, FormClosingEventArgs args)
         {
@@ -180,6 +189,11 @@ internal sealed class ControlMenu : Form
             else if (command == "native-hen") await RunNativeHensAsync("1");
             else if (command.StartsWith("native-hen:", StringComparison.Ordinal))
                 await RunNativeHensAsync(command.Substring(11));
+            else if (command.StartsWith("micro-oscillation-start:", StringComparison.Ordinal))
+                await RunMicroOscillationAsync("start", command.Substring("micro-oscillation-start:".Length));
+            else if (command.StartsWith("micro-oscillation-load:", StringComparison.Ordinal))
+                await RunMicroOscillationAsync("set-load", command.Substring("micro-oscillation-load:".Length));
+            else if (command == "micro-oscillation-stop") await RunMicroOscillationAsync("stop");
             else if (command == "probe-marker") await RunRabbitAsync("probe_marker.sqf", "Маркер probe");
             else if (command.StartsWith("custom-sqf:", StringComparison.Ordinal)) await RunCustomSqfAsync(command.Substring(11));
             else if (command.StartsWith("hint-all:", StringComparison.Ordinal)) await RunHintAllAsync(command.Substring(9));
@@ -280,7 +294,8 @@ internal sealed class ControlMenu : Form
 
     private void SendState()
     {
-        Publish(new { kind = "state", status, tone, capture, busy, sqfBusy, canStop = child != null && !stopping });
+        Publish(new { kind = "state", status, tone, capture, busy, sqfBusy, microRunning,
+            canStop = child != null && !stopping });
     }
 
     private void Append(string line)
@@ -525,6 +540,114 @@ internal sealed class ControlMenu : Form
             return;
         }
         await RunRabbitAsync(null, "Курицы", true, count, perTick);
+    }
+
+    private async Task RunMicroOscillationAsync(string action, string loadText = "100")
+    {
+        if (sqfBusy) return;
+        int load;
+        if (!Int32.TryParse(loadText, NumberStyles.None, CultureInfo.InvariantCulture, out load) || load < 1 || load > 100)
+        {
+            SetState("Нагрузка должна быть от 1 до 100%", "error");
+            return;
+        }
+        sqfBusy = true;
+        SetState(action == "start" ? "Запуск микроосцилляции…" : action == "stop" ? "Остановка микроосцилляции…" : "Изменение нагрузки…", "pending");
+        try
+        {
+            string runner = Path.Combine(root, "rabbit", "run_native_micro_oscillation.py");
+            if (!File.Exists(runner)) throw new FileNotFoundException("Native micro-oscillation runner not found: " + runner);
+            using (var process = new Process())
+            {
+                process.StartInfo = new ProcessStartInfo("python.exe", "-u \"" + runner + "\" " + action + " --load " + load.ToString(CultureInfo.InvariantCulture))
+                {
+                    WorkingDirectory = root,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true
+                };
+                process.Start();
+                Task<string> output = process.StandardOutput.ReadToEndAsync();
+                Task<string> error = process.StandardError.ReadToEndAsync();
+                await Task.Run(() => process.WaitForExit());
+                string stdout = await output;
+                string stderr = await error;
+                if (!String.IsNullOrWhiteSpace(stdout)) Append(stdout.TrimEnd());
+                if (!String.IsNullOrWhiteSpace(stderr)) Append(stderr.TrimEnd());
+                if (process.ExitCode != 0)
+                {
+                    SetState("Ошибка микроосцилляции", "error");
+                    return;
+                }
+            }
+            if (action == "start")
+            {
+                Process[] games = Process.GetProcessesByName("arma3_x64");
+                try { microPid = games.Length == 1 ? games[0].Id : 0; }
+                finally { foreach (Process game in games) game.Dispose(); }
+                microFrames = 0;
+                microImpulses = 0;
+                microStatusMissingLogged = false;
+                microRunning = true;
+                microTimer.Start();
+                Append("Микроосцилляция запущена. Журнал покажет кадры, число объектов и импульсов каждые 3 секунды.");
+                Publish(new { kind = "micro-telemetry", text = "Ожидание первого отчёта от нативного хука…" });
+            }
+            else if (action == "stop")
+            {
+                microRunning = false;
+                microTimer.Stop();
+                Append("Микроосцилляция остановлена.");
+                Publish(new { kind = "micro-telemetry", text = "Остановлена" });
+            }
+            SetState(action == "start" ? "Микроосцилляция включена" : action == "stop" ? "Микроосцилляция остановлена" : "Нагрузка " + load + "%", "okay");
+        }
+        catch (Exception error) { Append("MicroOscillation error: " + error.Message); SetState("Ошибка микроосцилляции", "error"); }
+        finally { sqfBusy = false; SendState(); }
+    }
+
+    private void ReadMicroStatus()
+    {
+        if (!microRunning || microPid == 0) return;
+        string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "ScalpelAssist", "micro-" + microPid.ToString(CultureInfo.InvariantCulture) + ".status");
+        try
+        {
+            if (!File.Exists(path) || DateTime.UtcNow - File.GetLastWriteTimeUtc(path) > TimeSpan.FromSeconds(6))
+            {
+                if (!microStatusMissingLogged) Append("Микроосцилляция: свежий отчёт от хука пока не получен.");
+                microStatusMissingLogged = true;
+                Publish(new { kind = "micro-telemetry", text = "Нет свежего отчёта от нативного хука" });
+                return;
+            }
+            var values = new Dictionary<string, long>(StringComparer.Ordinal);
+            foreach (string line in File.ReadAllLines(path))
+            {
+                int separator = line.IndexOf('=');
+                long number;
+                if (separator > 0 && Int64.TryParse(line.Substring(separator + 1), NumberStyles.Integer,
+                    CultureInfo.InvariantCulture, out number)) values[line.Substring(0, separator)] = number;
+            }
+            long pid, enabled, frames, affected, impulses, movement, load;
+            if (!values.TryGetValue("pid", out pid) || pid != microPid ||
+                !values.TryGetValue("enabled", out enabled) || !values.TryGetValue("frames", out frames) ||
+                !values.TryGetValue("affected", out affected) || !values.TryGetValue("impulses", out impulses) ||
+                !values.TryGetValue("movement_mm", out movement)) return;
+            microStatusMissingLogged = false;
+            long frameDelta = Math.Max(0, frames - microFrames);
+            long impulseDelta = Math.Max(0, impulses - microImpulses);
+            microFrames = frames;
+            microImpulses = impulses;
+            string report = enabled == 0 ? "Хук остановлен" :
+                "Нагрузка " + (values.TryGetValue("load_percent", out load) ? load.ToString(CultureInfo.InvariantCulture) + "% · " : "") +
+                "кадров +" + frameDelta + ", объектов в последнем кадре " + affected +
+                ", импульсов +" + impulseDelta + ", перемещение образца " + movement + " мм/кадр";
+            Publish(new { kind = "micro-telemetry", text = report });
+            Append("Микроосцилляция: " + report);
+        }
+        catch (IOException error) { Append("Микроосцилляция: чтение отчёта — " + error.Message); }
+        catch (UnauthorizedAccessException error) { Append("Микроосцилляция: доступ к отчёту — " + error.Message); }
     }
 
     private async Task RunRabbitAsync(string payloadFile, string label, bool nativeHen = false, long count = 1, long perTick = 1)

@@ -2315,7 +2315,7 @@ int wmain(int argc,wchar_t** argv) {
             if(find_game()!=expected_pid) throw std::runtime_error("Arma process changed before native hen execution");
             scalpel::SharedMemoryDriver driver(expected_pid);
             if(driver.image_base()!=expected_base || (cave&0xfff) || entry_offset>=0x1000 ||
-               hook_offset>=0x1000 || state_offset>0x1000-80)
+               hook_offset>=0x1000 || state_offset>0x1000-96)
                 throw std::runtime_error("Native hen execution address changed or is invalid");
             char marker[4]{};
             driver.bytes(cave+0xd0,marker,sizeof(marker));
@@ -2427,16 +2427,17 @@ int wmain(int argc,wchar_t** argv) {
                     (reinterpret_cast<std::uint64_t>(address)-reinterpret_cast<std::uint64_t>(source_module));
                 char remote_code[4]{};
                 driver.bytes(remote_address,remote_code,sizeof(remote_code));
-                if(std::memcmp(remote_code,reinterpret_cast<const void*>(address),sizeof(remote_code))!=0)
+                if(std::strcmp(name,"RtlAddFunctionTable")!=0 &&
+                   std::memcmp(remote_code,reinterpret_cast<const void*>(address),sizeof(remote_code))!=0)
                     throw std::runtime_error(std::string("Export differs in Arma: ")+name);
                 return remote_address;
             };
             struct HookState {
                 std::uint64_t set_hook,post_message,unhook,call_next,hook_proc;
                 std::uint32_t thread_id,status;
-                std::uint64_t hook_handle,window,sleep;
+                std::uint64_t hook_handle,window,sleep,add_function_table;
             } state{};
-            static_assert(sizeof(HookState)==72);
+            static_assert(sizeof(HookState)==80);
             state.set_hook=remote_export(local_user32,"SetWindowsHookExW");
             state.post_message=remote_export(local_user32,"PostMessageW");
             state.unhook=remote_export(local_user32,"UnhookWindowsHookEx");
@@ -2447,6 +2448,7 @@ int wmain(int argc,wchar_t** argv) {
             const HMODULE local_kernel32=GetModuleHandleW(L"kernel32.dll");
             if(!local_kernel32) throw std::runtime_error("Local kernel32.dll is unavailable");
             state.sleep=remote_export(local_kernel32,"Sleep");
+            state.add_function_table=remote_export(GetModuleHandleW(L"ntdll.dll"),"RtlAddFunctionTable");
             driver.write(cave+state_offset,&state,sizeof(state));
             driver.flush(cave,0x1000);
             DWORD result{};

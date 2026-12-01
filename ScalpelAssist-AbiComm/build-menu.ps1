@@ -8,6 +8,13 @@ if (!(Test-Path -LiteralPath $nativeBinary) -or !(Test-Path -LiteralPath $native
     & (Join-Path $PSScriptRoot 'rabbit\build_native_hen.cmd')
     if ($LASTEXITCODE -ne 0) { throw "Native hen payload build failed: $LASTEXITCODE" }
 }
+$microSource = @('native_micro_oscillation.cpp', 'build_native_micro_oscillation.cmd') | ForEach-Object { Join-Path $PSScriptRoot ("rabbit\" + $_) }
+$microBinary = Join-Path $PSScriptRoot 'rabbit\native_micro_oscillation.dll'
+if (!(Test-Path -LiteralPath $microBinary) -or
+    ($microSource | Where-Object { (Get-Item -LiteralPath $_).LastWriteTimeUtc -gt (Get-Item -LiteralPath $microBinary).LastWriteTimeUtc })) {
+    & (Join-Path $PSScriptRoot 'rabbit\build_native_micro_oscillation.cmd')
+    if ($LASTEXITCODE -ne 0) { throw "Native micro-oscillation build failed: $LASTEXITCODE" }
+}
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 if (!(Test-Path -LiteralPath $compiler)) { throw '.NET Framework 4.x compiler is required.' }
 $version = '1.0.4370.26'
