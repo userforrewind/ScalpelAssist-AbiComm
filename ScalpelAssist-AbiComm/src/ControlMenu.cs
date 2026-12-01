@@ -57,9 +57,9 @@ internal sealed class ControlMenu : Form
         Text = "ScalpelAssist";
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = new Size(820, 642);
+        ClientSize = new Size(1040, 700);
         MinimumSize = new Size(680, 580);
-        BackColor = Color.FromArgb(16, 20, 22);
+        BackColor = Color.FromArgb(9, 10, 11);
         browser.DefaultBackgroundColor = BackColor;
         browser.Dock = DockStyle.Fill;
         Controls.Add(browser);

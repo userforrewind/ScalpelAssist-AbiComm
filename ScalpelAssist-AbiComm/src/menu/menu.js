@@ -3,6 +3,7 @@
   document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
     document.querySelectorAll('[data-panel]').forEach(panel => panel.hidden = panel.dataset.panel !== button.dataset.tab);
     document.querySelectorAll('[data-tab]').forEach(tab => tab.setAttribute('aria-pressed', String(tab === button)));
+    document.querySelector('[data-configuration]').hidden = !['assist', 'esp'].includes(button.dataset.tab);
   }));
   const bridge = window.chrome?.webview;
   const espFields = element('esp-fields');

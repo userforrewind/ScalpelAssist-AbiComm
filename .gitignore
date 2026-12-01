@@ -15,3 +15,13 @@ dist-*/
 *.nam
 *.til
 *.log
+
+# Generated build output
+**/obj-*/
+**/x64/
+**/mapper/build/
+*.tlog
+*.lastbuildstate
+*.recipe
+*.iobj
+*.ipdb
