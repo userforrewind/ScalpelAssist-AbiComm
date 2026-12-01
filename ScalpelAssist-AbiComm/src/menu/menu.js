@@ -135,14 +135,25 @@
   element('sqf').addEventListener('click', () => bridge.postMessage('sqf'));
   element('native-hen').addEventListener('click', () => {
     const count = element('hen-count');
-    if (!count.value) {
-      count.setCustomValidity('Введите количество от 1 до 100');
-      count.reportValidity();
-      count.setCustomValidity('');
+    const perTick = element('hen-per-tick');
+    for (const input of [count, perTick]) {
+      input.setCustomValidity('');
+      if (!input.value || !input.reportValidity()) {
+        if (!input.value) {
+          input.setCustomValidity('Введите положительное целое число');
+          input.reportValidity();
+          input.setCustomValidity('');
+        }
+        return;
+      }
+    }
+    if (Number(perTick.value) > Number(count.value)) {
+      perTick.setCustomValidity('Количество за тик не может превышать общее количество');
+      perTick.reportValidity();
+      perTick.setCustomValidity('');
       return;
     }
-    if (!count.reportValidity()) return;
-    bridge.postMessage(`native-hen:${count.value}`);
+    bridge.postMessage(`native-hen:${count.value}:${perTick.value}`);
   });
   element('probe-marker').addEventListener('click', () => bridge.postMessage('probe-marker'));
   element('run-custom-sqf').addEventListener('click', () => {

@@ -2359,8 +2359,14 @@ int wmain(int argc,wchar_t** argv) {
                     driver.bytes(entry+0x60,&name_buffer,sizeof(name_buffer));
                     if(name_length && !(name_length&1) && name_length<=512 && name_buffer) {
                         std::wstring name(name_length/sizeof(wchar_t),L'\0');
-                        driver.bytes(name_buffer,name.data(),name_length);
-                        if(_wcsicmp(name.c_str(),module_name)==0) return module_base;
+                        try {
+                            driver.bytes(name_buffer,name.data(),name_length);
+                            if(_wcsicmp(name.c_str(),module_name)==0) return module_base;
+                        } catch(const std::runtime_error& error) {
+                            // A module may unload while the loader list is being read.
+                            if(std::string_view(error.what()).find("NTSTATUS=-2147483635")==std::string_view::npos)
+                                throw;
+                        }
                     }
                     driver.bytes(link,&link,sizeof(link));
                 }
@@ -2368,7 +2374,7 @@ int wmain(int argc,wchar_t** argv) {
                     std::filesystem::path(module_name).string());
             };
             auto remote_export=[&](HMODULE library,const char* name)->std::uint64_t {
-                const auto address=GetProcAddress(library,name);
+                auto address=GetProcAddress(library,name);
                 if(!address) throw std::runtime_error(std::string("Export is missing: ")+name);
                 HMODULE source_module{};
                 if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|
@@ -2378,7 +2384,40 @@ int wmain(int argc,wchar_t** argv) {
                 wchar_t module_path[MAX_PATH]{};
                 if(!GetModuleFileNameW(source_module,module_path,MAX_PATH))
                     throw std::runtime_error(std::string("Export module name is unavailable: ")+name);
-                const auto module_name=std::filesystem::path(module_path).filename().wstring();
+                auto module_name=std::filesystem::path(module_path).filename().wstring();
+                if(_wcsicmp(module_name.c_str(),L"apphelp.dll")==0) {
+                    // AppCompat can redirect GetProcAddress to a local shim that Arma has not loaded.
+                    const auto image=reinterpret_cast<const unsigned char*>(library);
+                    const auto dos=reinterpret_cast<const IMAGE_DOS_HEADER*>(image);
+                    if(dos->e_magic!=IMAGE_DOS_SIGNATURE || dos->e_lfanew<=0)
+                        throw std::runtime_error(std::string("Invalid export image: ")+name);
+                    const auto nt=reinterpret_cast<const IMAGE_NT_HEADERS64*>(image+dos->e_lfanew);
+                    if(nt->Signature!=IMAGE_NT_SIGNATURE)
+                        throw std::runtime_error(std::string("Invalid export headers: ")+name);
+                    const auto& directory=nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXPORT];
+                    if(!directory.VirtualAddress || !directory.Size)
+                        throw std::runtime_error(std::string("Export directory is missing: ")+name);
+                    const auto exports=reinterpret_cast<const IMAGE_EXPORT_DIRECTORY*>(image+directory.VirtualAddress);
+                    const auto names=reinterpret_cast<const DWORD*>(image+exports->AddressOfNames);
+                    const auto ordinals=reinterpret_cast<const WORD*>(image+exports->AddressOfNameOrdinals);
+                    const auto functions=reinterpret_cast<const DWORD*>(image+exports->AddressOfFunctions);
+                    DWORD rva{};
+                    for(DWORD index=0;index<exports->NumberOfNames;++index) {
+                        if(std::strcmp(reinterpret_cast<const char*>(image+names[index]),name)==0) {
+                            rva=functions[ordinals[index]];
+                            break;
+                        }
+                    }
+                    if(!rva || (rva>=directory.VirtualAddress &&
+                                 rva<directory.VirtualAddress+directory.Size))
+                        throw std::runtime_error(std::string("Direct export is unavailable: ")+name);
+                    address=reinterpret_cast<FARPROC>(const_cast<unsigned char*>(image)+rva);
+                    wchar_t library_path[MAX_PATH]{};
+                    if(!GetModuleFileNameW(library,library_path,MAX_PATH))
+                        throw std::runtime_error(std::string("Export library name is unavailable: ")+name);
+                    module_name=std::filesystem::path(library_path).filename().wstring();
+                    source_module=library;
+                }
                 const auto remote_module=remote_module_base(module_name.c_str());
                 char remote_header[2]{};
                 driver.bytes(remote_module,remote_header,sizeof(remote_header));

@@ -37,7 +37,7 @@ def load_payload(directory=None):
         'driver_cleanup': metadata['driver_cleanup'],
         'flag': state + 8, 'instruction_count': state + 12,
         'captured_gs': state + 16, 'entity': state + 24,
-        'position': state + 32, 'magic': state + 48,
+        'position': state + 32, 'batch_count': state + 44, 'magic': state + 48,
         'original_target': state + 56, 'class_name': state + 64,
         'placement_mode': state + 80, 'calls': state + 88,
         'cancelled': state + 92,
@@ -46,10 +46,11 @@ def load_payload(directory=None):
     }
     return blob, offsets
 
-def configure_payload(blob, offsets, image_base, original_target, position):
+def configure_payload(blob, offsets, image_base, original_target, position, batch_count=1):
     if len(position) != 3 or not all(math.isfinite(value) and abs(value) < 1e7 for value in position):
         raise ValueError('Invalid native hen spawn position.')
     struct.pack_into('<Q', blob, offsets['image_base'], image_base)
+    struct.pack_into('<I', blob, offsets['batch_count'], batch_count)
     struct.pack_into('<Q', blob, offsets['original_target'], original_target)
     struct.pack_into('<3f', blob, offsets['position'], *position)
     blob[offsets['magic']:offsets['magic'] + 8] = MAGIC

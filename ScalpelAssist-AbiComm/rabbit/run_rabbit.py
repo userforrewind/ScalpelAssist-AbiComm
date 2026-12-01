@@ -26,12 +26,15 @@ parser.add_argument('--strict', action='store_true')
 parser.add_argument('--ping-only', action='store_true', help=argparse.SUPPRESS)
 parser.add_argument('--expect-receipt', help=argparse.SUPPRESS)
 parser.add_argument('--native-hen', action='store_true', help='Create one Hen_random_F through the native C++ callback')
+parser.add_argument('--hen-batch', type=int, default=1, help='Create this many hens in one native callback')
 parser.add_argument('--native-hen-check', action='store_true', help='Check native hen prerequisites without creating an object')
 args = parser.parse_args()
 if args.native_hen_check:
     args.native_hen = True
 if args.native_hen and (args.payload_file or args.stage or args.abort or args.ping_only or args.dry_run or args.expect_receipt):
     parser.error('--native-hen is a standalone single-object test')
+if args.hen_batch < 1 or args.hen_batch > 10000 or (args.hen_batch != 1 and not args.native_hen):
+    parser.error('--hen-batch requires --native-hen and a value from 1 to 10000')
 
 if args.stage or args.abort:
     if args.payload_file or args.ping_only:
@@ -200,7 +203,7 @@ if _native_hen:
         visual_state = pointer(actor + 0xd0)
         x, height, z = struct.unpack('<3f', read(visual_state + 0x2c, 12))
         position = (x + 3.0, z + 3.0, 0.0)
-        configure_payload(blob, offset, BASE, ORIGINAL, position)
+        configure_payload(blob, offset, BASE, ORIGINAL, position, args.hen_batch)
         print(f'NATIVE_HEN preflight actor={actor:#x} position={position} callback={BASE + CREATE_AGENT_RVA:#x}', flush=True)
         return position
     native_position = refresh_native_position()
@@ -270,7 +273,7 @@ if _native_hen:
           f'hook_status={hook_status}', flush=True)
     k.CloseHandle(h)
     k.CloseHandle(process)
-    sys.exit(0 if flag == 2 and entity and calls == 1 and stage == 6 else 1)
+    sys.exit(0 if flag == 2 and entity and calls == args.hen_batch and stage == 6 else 1)
 
 def regions():
     address=0;mbi=MBI()

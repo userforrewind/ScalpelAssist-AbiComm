@@ -23,7 +23,7 @@ struct NativeHenState {
     void* game_state;
     void* entity;
     float position[3];
-    std::uint32_t reserved;
+    std::uint32_t batch_count;
     char magic[8];
     std::uintptr_t original_target;
     char class_name[16];
@@ -72,7 +72,6 @@ extern "C" std::intptr_t native_hen_driver_hook(int code, std::uintptr_t wparam,
         state.last_game_state = game_state;
         if (game_state && *reinterpret_cast<void**>(static_cast<char*>(game_state) + 0x298)) {
             if (_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&state.flag), 1, 0) == 0) {
-                ++state.calls;
                 native_hen_run(&state, game_state);
                 hook.status = 4;
                 reinterpret_cast<int (*)(void*)>(hook.unhook)(handle);
@@ -188,13 +187,15 @@ struct Engine {
 
 extern "C" void native_hen_run(NativeHenState* state, void* game_state) {
     state->game_state = game_state;
-    state->stage = 1;
     if (!game_state || state->cancelled) {
         state->flag = 5;
         return;
     }
 
     Engine engine{state->image_base};
+    const std::uint32_t target = state->batch_count ? state->batch_count : 1;
+    for (std::uint32_t index = 0; index < target && !state->cancelled; ++index) {
+    state->stage = 1;
     GameValue arguments;
     GameValue result;
     engine.initialize(arguments);
@@ -223,6 +224,7 @@ extern "C" void native_hen_run(NativeHenState* state, void* game_state) {
         state->stage = 4;
         state->entity = engine.function<void* (*)(GameValue*)>(0x8df6f0)(&result);
         outcome = state->entity ? 2 : 3;
+        if (state->entity) ++state->calls;
     } else if (state->cancelled) {
         outcome = 5;
     }
@@ -231,5 +233,10 @@ extern "C" void native_hen_run(NativeHenState* state, void* game_state) {
     engine.destroy(result);
     engine.destroy(arguments);
     state->stage = 6;
-    state->flag = outcome;
+    if (outcome != 2) {
+        state->flag = outcome;
+        return;
+    }
+    }
+    state->flag = state->calls == static_cast<std::int32_t>(target) ? 2 : 5;
 }

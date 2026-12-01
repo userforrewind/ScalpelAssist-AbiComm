@@ -506,19 +506,28 @@ internal sealed class ControlMenu : Form
         await RunRabbitAsync("custom_menu.sqf", "Пользовательский SQF");
     }
 
-    private async Task RunNativeHensAsync(string requestedCount)
+    private async Task RunNativeHensAsync(string request)
     {
-        int count;
-        if (!Int32.TryParse(requestedCount, NumberStyles.None, CultureInfo.InvariantCulture, out count) ||
-            count < 1 || count > 100)
+        string[] values = request.Split(':');
+        long count;
+        long perTick;
+        if (values.Length < 1 || values.Length > 2 ||
+            !Int64.TryParse(values[0], NumberStyles.None, CultureInfo.InvariantCulture, out count) ||
+            count < 1)
         {
-            SetState("Количество кур должно быть от 1 до 100", "error");
+            SetState("Количество кур должно быть положительным целым числом", "error");
             return;
         }
-        await RunRabbitAsync(null, "Курицы", true, count);
+        if (!Int64.TryParse(values.Length == 2 ? values[1] : "1", NumberStyles.None,
+                            CultureInfo.InvariantCulture, out perTick) || perTick < 1 || perTick > count)
+        {
+            SetState("Количество кур за тик должно быть от 1 до общего количества", "error");
+            return;
+        }
+        await RunRabbitAsync(null, "Курицы", true, count, perTick);
     }
 
-    private async Task RunRabbitAsync(string payloadFile, string label, bool nativeHen = false, int count = 1)
+    private async Task RunRabbitAsync(string payloadFile, string label, bool nativeHen = false, long count = 1, long perTick = 1)
     {
         if (sqfBusy) return;
         sqfBusy = true;
@@ -537,12 +546,16 @@ internal sealed class ControlMenu : Form
                 argument += " \"" + payloadFile + "\"";
                 Append("SQF: " + path);
             }
-            for (int index = 1; index <= count; index++)
+            for (long completed = 0; completed < count;)
             {
-                if (nativeHen) SetState("Создание курицы " + index + " из " + count, "pending");
+                if (nativeHen && completed > 0)
+                    await Task.Delay(10);
+                long batch = nativeHen ? Math.Min(10000L, Math.Min(perTick, count - completed)) : 1;
+                if (nativeHen) SetState("Создание кур " + (completed + 1) + "–" + (completed + batch) + " из " + count, "pending");
                 using (var process = new Process())
                 {
-                    process.StartInfo = new ProcessStartInfo(nativeHen ? "python.exe" : executable, argument)
+                    process.StartInfo = new ProcessStartInfo(nativeHen ? "python.exe" : executable,
+                        nativeHen ? argument + " --hen-batch " + batch.ToString(CultureInfo.InvariantCulture) : argument)
                     {
                         WorkingDirectory = root,
                         UseShellExecute = false,
@@ -558,13 +571,14 @@ internal sealed class ControlMenu : Form
                     string stderr = await error;
                     if (!String.IsNullOrWhiteSpace(stdout)) Append(stdout.TrimEnd());
                     if (!String.IsNullOrWhiteSpace(stderr)) Append(stderr.TrimEnd());
-                    Append(operation + " " + index + "/" + count + " exit code " + process.ExitCode);
+                    Append(operation + " " + (completed + batch) + "/" + count + " exit code " + process.ExitCode);
                     if (process.ExitCode != 0)
                     {
-                        SetState(nativeHen ? "Создано кур " + (index - 1) + " из " + count : "Ошибка " + label, "error");
+                        SetState(nativeHen ? "Ошибка группы после " + completed + " кур" : "Ошибка " + label, "error");
                         return;
                     }
                 }
+                completed += batch;
             }
             SetState(nativeHen ? "Создано кур " + count : label + " отправлен", "okay");
         }
