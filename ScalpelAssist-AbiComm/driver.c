@@ -63,6 +63,7 @@ IoCreateDriver(
 #define ABI_IOCTL_GET_BASE      0x222008
 #define ABI_IOCTL_UNLOAD        0x22200C
 #define ABI_IOCTL_WRITE_MEMORY  0x222010
+#define ABI_IOCTL_ALLOC_MEMORY  0x222014
 
 #define MAX_TRANSFER 0x10000
 
@@ -237,6 +238,36 @@ static NTSTATUS GetTargetImageBase(ULONG processId, PULONG_PTR imageBase) {
     return status;
 }
 
+static NTSTATUS AllocateTargetMemory(ULONG processId, SIZE_T requestedSize,
+    PULONG_PTR allocationBase) {
+    PEPROCESS process = NULL;
+    KAPC_STATE apc;
+    NTSTATUS status;
+    PVOID base = NULL;
+    SIZE_T size = requestedSize;
+
+    *allocationBase = 0;
+    if (KeGetCurrentIrql() != PASSIVE_LEVEL || requestedSize != PAGE_SIZE)
+        return STATUS_INVALID_PARAMETER;
+    status = PsLookupProcessByProcessId((HANDLE)(ULONG_PTR)processId, &process);
+    if (!NT_SUCCESS(status)) return status;
+    if (PsGetProcessExitStatus(process) != STATUS_PENDING) {
+        ObDereferenceObject(process);
+        return STATUS_PROCESS_IS_TERMINATING;
+    }
+    RtlZeroMemory(&apc, sizeof(apc));
+    KeStackAttachProcess(process, &apc);
+    __try {
+        status = ZwAllocateVirtualMemory(NtCurrentProcess(), &base, 0, &size,
+            MEM_COMMIT | MEM_RESERVE, PAGE_EXECUTE_READWRITE);
+    } __finally {
+        KeUnstackDetachProcess(&apc);
+        ObDereferenceObject(process);
+    }
+    if (NT_SUCCESS(status)) *allocationBase = (ULONG_PTR)base;
+    return status;
+}
+
 // ---------------------------------------------------------------- dispatch
 
 static NTSTATUS AbiCreateClose(PDEVICE_OBJECT deviceObject, PIRP irp) {
@@ -376,6 +407,18 @@ static NTSTATUS AbiDeviceControl(PDEVICE_OBJECT deviceObject, PIRP irp) {
                 if (NT_SUCCESS(status) && outputLength >= sizeof(ULONG_PTR)) {
                     *(ULONG_PTR*)systemBuffer = base;
                     information = sizeof(ULONG_PTR);
+                }
+            } else if (controlCode == ABI_IOCTL_ALLOC_MEMORY) {
+                if (outputLength < sizeof(ULONG_PTR)) {
+                    status = STATUS_BUFFER_TOO_SMALL;
+                } else {
+                    ULONG_PTR allocationBase = 0;
+                    status = AllocateTargetMemory(command.process_id,
+                        (SIZE_T)command.size, &allocationBase);
+                    if (NT_SUCCESS(status)) {
+                        *(ULONG_PTR*)systemBuffer = allocationBase;
+                        information = sizeof(ULONG_PTR);
+                    }
                 }
             } else if (controlCode == ABI_IOCTL_UNLOAD) {
                 // Tear down symlink; device stays (mapped image has no

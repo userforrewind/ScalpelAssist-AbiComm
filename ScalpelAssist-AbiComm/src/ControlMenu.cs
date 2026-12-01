@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
 using System.IO;
+using System.Text;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -32,6 +33,7 @@ internal sealed class ControlMenu : Form
     private bool startOnReady = Array.IndexOf(Environment.GetCommandLineArgs(), "--start-assist") >= 0;
     private bool childIsAssist;
     private bool busy;
+    private bool sqfBusy;
     private bool stopping;
     private bool closing;
 
@@ -172,6 +174,60 @@ internal sealed class ControlMenu : Form
             int seconds;
             if (command == "stop") await StopAsync();
             else if (command == "diagnostic") await RunAsync(false, 0);
+            else if (command == "tank-shell") await RunAsync(false, 3600, "--tank-shell");
+            else if (command == "infinite-ammo") await RunRabbitAsync("spawn_infinite_ammo.sqf", "Infinite ammo");
+            else if (command == "sqf") await RunRabbitAsync(null, "Rabbit_F");
+            else if (command == "native-hen") await RunNativeHensAsync("1");
+            else if (command.StartsWith("native-hen:", StringComparison.Ordinal))
+                await RunNativeHensAsync(command.Substring(11));
+            else if (command == "probe-marker") await RunRabbitAsync("probe_marker.sqf", "Маркер probe");
+            else if (command.StartsWith("custom-sqf:", StringComparison.Ordinal)) await RunCustomSqfAsync(command.Substring(11));
+            else if (command.StartsWith("hint-all:", StringComparison.Ordinal)) await RunHintAllAsync(command.Substring(9));
+            else if (command == "code4-price-probe") await RunRabbitAsync("code4_price_probe.sqf", "Code4: тест цены $1");
+            else if (command == "ru2-server-probe") await RunRabbitAsync("armasu_server_exec_probe.sqf", "RU2: тест Hunter на сервере");
+            else if (command == "shikra") await RunRabbitAsync("spawn_shikra.sqf", "Shikra");
+            else if (command == "xian") await RunRabbitAsync("spawn_xian.sqf", "Xian");
+            else if (command == "gryphon") await RunRabbitAsync("spawn_gryphon.sqf", "Gryphon");
+            else if (command == "hunter") await RunRabbitAsync("spawn_hunter.sqf", "Hunter");
+            else if (command == "offroad") await RunRabbitAsync("spawn_offroad.sqf", "Offroad");
+            else if (command == "quadbike") await RunRabbitAsync("spawn_quadbike.sqf", "Quadbike");
+            else if (command == "goat") await RunRabbitAsync("spawn_goat.sqf", "Коза");
+            else if (command == "toilet") await RunRabbitAsync("spawn_toilet.sqf", "Туалетная кабина");
+            else if (command.StartsWith("spawn-count:", StringComparison.Ordinal)) await RunCustomSpawnAsync(command.Substring(12));
+            else if (command == "mass_shikra") await RunRabbitAsync("spawn_mass_shikra.sqf", "Shikra: непрерывный спавн");
+            else if (command == "mass_gryphon") await RunRabbitAsync("spawn_mass_gryphon.sqf", "Gryphon: непрерывный спавн");
+            else if (command == "mass_hunter") await RunRabbitAsync("spawn_mass_hunter.sqf", "Hunter: непрерывный спавн");
+            else if (command == "mass_stop") await RunRabbitAsync("spawn_mass_stop.sqf", "Остановка спавна");
+            else if (command == "mass_goat") await RunRabbitAsync("spawn_mass_goat.sqf", "Козы: непрерывный спавн");
+            else if (command == "mass_toilet") await RunRabbitAsync("spawn_mass_toilet.sqf", "Кабины: непрерывный спавн");
+
+            else if (command == "slammer") await RunRabbitAsync("spawn_slammer.sqf", "Slammer");
+            else if (command == "kuma") await RunRabbitAsync("spawn_kuma.sqf", "Kuma");
+            else if (command == "varsuk") await RunRabbitAsync("spawn_varsuk.sqf", "Varsuk");
+            else if (command == "rhino") await RunRabbitAsync("spawn_rhino.sqf", "Rhino");
+            else if (command == "t100") await RunRabbitAsync("spawn_t100.sqf", "T-100");
+            else if (command == "hangar2") await RunRabbitAsync("spawn_hangar2.sqf", "Hangar 2");
+            else if (command == "tenthangar") await RunRabbitAsync("spawn_tenthangar.sqf", "Tent Hangar");
+            else if (command == "hangarf") await RunRabbitAsync("spawn_hangarf.sqf", "Hangar F");
+            else if (command == "airport_hangar") await RunRabbitAsync("spawn_airport_hangar.sqf", "Airport Hangar");
+
+            else if (command == "scorcher") await RunRabbitAsync("spawn_scorcher.sqf", "Scorcher");
+            else if (command == "sandstorm") await RunRabbitAsync("spawn_sandstorm.sqf", "Sandstorm");
+            else if (command == "zamakmrl") await RunRabbitAsync("spawn_zamakmrl.sqf", "Zamak MRL");
+            else if (command == "mortar") await RunRabbitAsync("spawn_mortar.sqf", "M4 Mortar");
+
+            else if (command == "wipeout") await RunRabbitAsync("spawn_wipeout.sqf", "Wipeout");
+            else if (command == "neophron") await RunRabbitAsync("spawn_neophron.sqf", "Neophron");
+            else if (command == "kajman") await RunRabbitAsync("spawn_kajman.sqf", "Kajman");
+            else if (command == "taru") await RunRabbitAsync("spawn_taru.sqf", "Taru");
+            else if (command == "ghosthawk") await RunRabbitAsync("spawn_ghosthawk.sqf", "Ghost Hawk");
+            else if (command == "orca") await RunRabbitAsync("spawn_orca.sqf", "Orca");
+            else if (command == "ifrit") await RunRabbitAsync("spawn_ifrit.sqf", "Ifrit");
+            else if (command == "kamaz") await RunRabbitAsync("spawn_kamaz.sqf", "Kamaz");
+            else if (command == "speedboat") await RunRabbitAsync("spawn_speedboat.sqf", "Speedboat");
+            else if (command == "assaultboat") await RunRabbitAsync("spawn_assaultboat.sqf", "Assault boat");
+            else if (command == "sdv") await RunRabbitAsync("spawn_sdv.sqf", "SDV");
+
             else if (command.StartsWith("esp:", StringComparison.Ordinal)) SaveEspSettings(command);
             else if (command.StartsWith("start:", StringComparison.Ordinal) &&
                 Int32.TryParse(command.Substring(6), NumberStyles.None, CultureInfo.InvariantCulture, out seconds) &&
@@ -224,7 +280,7 @@ internal sealed class ControlMenu : Form
 
     private void SendState()
     {
-        Publish(new { kind = "state", status, tone, capture, busy, canStop = child != null && !stopping });
+        Publish(new { kind = "state", status, tone, capture, busy, sqfBusy, canStop = child != null && !stopping });
     }
 
     private void Append(string line)
@@ -319,7 +375,7 @@ internal sealed class ControlMenu : Form
         await pump;
     }
 
-    private async Task RunAsync(bool assist, int seconds)
+    private async Task RunAsync(bool assist, int seconds, string mode = null)
     {
         if (busy) return;
         busy = true;
@@ -344,7 +400,7 @@ internal sealed class ControlMenu : Form
                     Process[] activeClients = Process.GetProcessesByName("ScalpelAssist");
                     foreach (Process active in activeClients) active.Dispose();
                     if (activeClients.Length != 0) throw new InvalidOperationException("ScalpelAssist is already running.");
-                    await LaunchAsync(assist, seconds);
+                    await LaunchAsync(assist, seconds, mode);
                 }
                 finally
                 {
@@ -370,7 +426,152 @@ internal sealed class ControlMenu : Form
         }
     }
 
-    private async Task LaunchAsync(bool assist, int seconds)
+    private async Task RunHintAllAsync(string message)
+    {
+        if (sqfBusy) return;
+        if (String.IsNullOrWhiteSpace(message) || message.Length > 200 || message.Trim() != message)
+        {
+            SetState("Текст хинта: от 1 до 200 символов", "error");
+            return;
+        }
+        foreach (char letter in message)
+        {
+            if (Char.IsControl(letter) || Char.IsSurrogate(letter))
+            {
+                SetState("Текст хинта содержит недопустимый символ", "error");
+                return;
+            }
+        }
+        var codes = new StringBuilder();
+        foreach (char letter in message)
+        {
+            if (codes.Length != 0) codes.Append(',');
+            codes.Append(((int)letter).ToString(CultureInfo.InvariantCulture));
+        }
+        string payload = "if(hasInterface)then{" +
+            "if(missionNamespace getVariable [\"TUL_HINT_PENDING\",false])exitWith{};" +
+            "missionNamespace setVariable [\"TUL_HINT_PENDING\",true];" +
+            "[] spawn {" +
+            "waitUntil{sleep 0.1;!isNull(uiNamespace getVariable [\"KingOfHill_Perks\",displayNull])};" +
+            "if(isNil \"kgxpye\")exitWith{missionNamespace setVariable [\"TUL_HINT_PENDING\",false];diag_log \"[TulipeniHint] mission_gui_missing\"};" +
+            "private _msg=toString[" + codes + "];" +
+            "_msg call kgxpye;" +
+            "kgbkdj=_msg;publicVariable \"kgbkdj\";" +
+            "missionNamespace setVariable [\"TUL_HINT_PENDING\",false];" +
+            "diag_log \"[TulipeniHint] public_variable_sent\";" +
+            "};};";
+        if (Encoding.ASCII.GetByteCount(payload) + 1 > 0x7e0)
+        {
+            SetState("Текст хинта слишком длинный для SQF payload", "error");
+            return;
+        }
+        string path = Path.Combine(root, "rabbit", "hint_all_generated.sqf");
+        File.WriteAllText(path, payload, Encoding.ASCII);
+        await RunRabbitAsync("hint_all_generated.sqf", "Хинт всем: открой перки");
+    }
+
+    private async Task RunCustomSpawnAsync(string request)
+    {
+        string[] parts = request.Split(':');
+        if (parts.Length != 2) return;
+        int count;
+        if (!Int32.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out count) || count < 1 || count > 100)
+        {
+            SetState("Количество должно быть от 1 до 100", "error");
+            return;
+        }
+        string className, label, constructor;
+        if (parts[0] == "goat") { className = "Goat_random_F"; label = "Козы"; constructor = "createAgent"; }
+        else if (parts[0] == "toilet") { className = "Land_ToiletBox_F"; label = "Туалетные кабины"; constructor = "createVehicle"; }
+        else return;
+        string path = Path.Combine(root, "rabbit", "spawn_custom.sqf");
+        string source = "if (hasInterface && {!isNull player}) then { [] spawn { for \"_i\" from 1 to " + count.ToString(CultureInfo.InvariantCulture) +
+            " do { private _a=random 360; private _r=8+random 25; private _p=player modelToWorld [sin _a*_r,cos _a*_r,0]; " +
+            constructor + " [\"" + className + "\",_p,[],0,\"NONE\"]; uiSleep 0.05; }; " +
+            "diag_log format [\"[TulipeniFunny] created=%1\", " + count.ToString(CultureInfo.InvariantCulture) + "]; }; };";
+        File.WriteAllText(path, source, System.Text.Encoding.ASCII);
+        await RunRabbitAsync("spawn_custom.sqf", label);
+    }
+
+    private async Task RunCustomSqfAsync(string source)
+    {
+        if (sqfBusy) return;
+        if (String.IsNullOrWhiteSpace(source) || Encoding.UTF8.GetByteCount(source) + 1 > 0x7e0 || source.IndexOf('\0') >= 0)
+        {
+            SetState("SQF пустой или превышает 2015 байт", "error");
+            return;
+        }
+        string path = Path.Combine(root, "rabbit", "custom_menu.sqf");
+        File.WriteAllText(path, source, new UTF8Encoding(false));
+        await RunRabbitAsync("custom_menu.sqf", "Пользовательский SQF");
+    }
+
+    private async Task RunNativeHensAsync(string requestedCount)
+    {
+        int count;
+        if (!Int32.TryParse(requestedCount, NumberStyles.None, CultureInfo.InvariantCulture, out count) ||
+            count < 1 || count > 100)
+        {
+            SetState("Количество кур должно быть от 1 до 100", "error");
+            return;
+        }
+        await RunRabbitAsync(null, "Курицы", true, count);
+    }
+
+    private async Task RunRabbitAsync(string payloadFile, string label, bool nativeHen = false, int count = 1)
+    {
+        if (sqfBusy) return;
+        sqfBusy = true;
+        SetState("Запуск " + label + "…", "pending");
+        try
+        {
+            if (!nativeHen && !File.Exists(executable)) throw new FileNotFoundException("Client not found: " + executable);
+            string runner = Path.Combine(root, "rabbit", "run_rabbit.py");
+            if (nativeHen && !File.Exists(runner)) throw new FileNotFoundException("Native hen runner not found: " + runner);
+            string argument = nativeHen ? "-u \"" + runner + "\" --native-hen" : "--rabbit";
+            string operation = nativeHen ? "NativeHen" : "RabbitAbiComm";
+            if (payloadFile != null)
+            {
+                string path = Path.Combine(root, "rabbit", payloadFile);
+                if (!File.Exists(path)) throw new FileNotFoundException("SQF script not found: " + path);
+                argument += " \"" + payloadFile + "\"";
+                Append("SQF: " + path);
+            }
+            for (int index = 1; index <= count; index++)
+            {
+                if (nativeHen) SetState("Создание курицы " + index + " из " + count, "pending");
+                using (var process = new Process())
+                {
+                    process.StartInfo = new ProcessStartInfo(nativeHen ? "python.exe" : executable, argument)
+                    {
+                        WorkingDirectory = root,
+                        UseShellExecute = false,
+                        CreateNoWindow = true,
+                        RedirectStandardOutput = true,
+                        RedirectStandardError = true
+                    };
+                    process.Start();
+                    Task<string> output = process.StandardOutput.ReadToEndAsync();
+                    Task<string> error = process.StandardError.ReadToEndAsync();
+                    await Task.Run(() => process.WaitForExit());
+                    string stdout = await output;
+                    string stderr = await error;
+                    if (!String.IsNullOrWhiteSpace(stdout)) Append(stdout.TrimEnd());
+                    if (!String.IsNullOrWhiteSpace(stderr)) Append(stderr.TrimEnd());
+                    Append(operation + " " + index + "/" + count + " exit code " + process.ExitCode);
+                    if (process.ExitCode != 0)
+                    {
+                        SetState(nativeHen ? "Создано кур " + (index - 1) + " из " + count : "Ошибка " + label, "error");
+                        return;
+                    }
+                }
+            }
+            SetState(nativeHen ? "Создано кур " + count : label + " отправлен", "okay");
+        }
+        catch (Exception error) { Append((nativeHen ? "NativeHen" : "RabbitAbiComm") + " error: " + error.Message); SetState("Ошибка " + label, "error"); }
+        finally { sqfBusy = false; SendState(); }
+    }
+    private async Task LaunchAsync(bool assist, int seconds, string mode = null)
     {
         string directory = Path.Combine(root, "captures");
         Directory.CreateDirectory(directory);
@@ -384,7 +585,7 @@ internal sealed class ControlMenu : Form
         {
             // Both diagnostic pipes append on the UI thread.
             log.AutoFlush = true;
-            process.StartInfo = new ProcessStartInfo(executable, assist ? "--assist " + seconds.ToString(CultureInfo.InvariantCulture) : "--memory-check")
+            process.StartInfo = new ProcessStartInfo(executable, mode != null ? mode + " " + (seconds == 0 ? "3600" : seconds.ToString(CultureInfo.InvariantCulture)) : (assist ? "--assist " + seconds.ToString(CultureInfo.InvariantCulture) : "--memory-check"))
             {
                 WorkingDirectory = root,
                 UseShellExecute = false,
@@ -419,6 +620,7 @@ internal sealed class EspSettings
 {
     public bool enabled { get; set; }
     public bool missiles { get; set; }
+    public bool auto_scalpel { get; set; }
     public bool shells { get; set; }
     public bool bullets { get; set; }
     public bool guide_enabled { get; set; }
@@ -449,7 +651,7 @@ internal sealed class EspSettings
 
     public EspSettings()
     {
-        boxes = labels = distances = missiles = shells = guide_enabled = true;
+        boxes = labels = distances = missiles = auto_scalpel = shells = guide_enabled = true;
         show_players = true;
         show_planes = true;
         show_helicopters = true;
@@ -505,6 +707,7 @@ internal sealed class EspSettings
             switch (line.Substring(0, separator).Trim().ToLowerInvariant())
             {
                 case "missiles": if (isToggle) settings.missiles = value == "1"; break;
+                case "auto_scalpel": if (isToggle) settings.auto_scalpel = value == "1"; break;
                 case "bullets": if (isToggle) settings.bullets = value == "1"; break;
                 case "shells": if (isToggle) settings.shells = value == "1"; break;
                 case "guide_enabled": if (isToggle) settings.guide_enabled = value == "1"; break;
@@ -555,7 +758,8 @@ internal sealed class EspSettings
         {
             File.WriteAllLines(temporaryPath, new[] {
                 "[esp]", "aim_module=" + aim_module.ToString(CultureInfo.InvariantCulture), "shell_accuracy=" + shell_accuracy.ToString(CultureInfo.InvariantCulture),
-                "bullet_accuracy=" + bullet_accuracy.ToString(CultureInfo.InvariantCulture), "bullets=" + (bullets ? "1" : "0"), "missiles=" + (missiles ? "1" : "0"), "shells=" + (shells ? "1" : "0"),
+                "bullet_accuracy=" + bullet_accuracy.ToString(CultureInfo.InvariantCulture), "bullets=" + (bullets ? "1" : "0"), "missiles=" + (missiles ? "1" : "0"),
+                "auto_scalpel=" + (auto_scalpel ? "1" : "0"), "shells=" + (shells ? "1" : "0"),
                 "guide_enabled=" + (guide_enabled ? "1" : "0"), "enabled=" + (enabled ? "1" : "0"), "boxes=" + (boxes ? "1" : "0"),
                 "labels=" + (labels ? "1" : "0"), "distances=" + (distances ? "1" : "0"),
                 "show_players=" + (show_players ? "1" : "0"),

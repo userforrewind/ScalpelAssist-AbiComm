@@ -95,50 +95,49 @@ std::string file_hash(const std::filesystem::path& path) {
     for(auto b:digest) {result+=hex[b>>4]; result+=hex[b&15];}
     return result;
 }
-DWORD find_game() {
+DWORD find_process(const wchar_t* exe) {
     Handle snapshot(CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0));
     if(!snapshot.valid()) throw winerror("Process snapshot");
     PROCESSENTRY32W p{}; p.dwSize=sizeof(p);
     DWORD found=0;
     for(BOOL ok=Process32FirstW(snapshot.value,&p);ok;ok=Process32NextW(snapshot.value,&p)) {
-        if(_wcsicmp(p.szExeFile,L"arma3_x64.exe")==0) {
-            if(found) throw std::runtime_error("Multiple Arma 3 processes; close the extra instance");
+        if(_wcsicmp(p.szExeFile,exe)==0) {
+            if(found) throw std::runtime_error("Multiple matching processes; close the extra instance");
             found=p.th32ProcessID;
         }
     }
-    if(!found) throw std::runtime_error("Arma 3 x64 is not running; no memory or input accessed");
+    if(!found) throw std::runtime_error(std::string("Process not running: ")+std::filesystem::path(exe).string());
     return found;
 }
+DWORD find_game() { return find_process(L"arma3_x64.exe"); }
 U64 module_base(DWORD pid) {
     scalpel::KernelMemoryReader reader(pid);
     return reader.image_base();
 }
 class Memory {
     DWORD pid_;
-    Handle process_;
     scalpel::KernelMemoryReader reader_;
 public:
     explicit Memory(DWORD pid):
         pid_(pid),
-        process_(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION|SYNCHRONIZE,FALSE,pid)),
         reader_(pid_) {
-        if(!process_.valid()) throw winerror("OpenProcess (VM_READ required; no access bypass)");
-        scalpel::require_process_access(process_.value,
-            PROCESS_QUERY_LIMITED_INFORMATION|SYNCHRONIZE,"memory reader");
-        wchar_t path[32768]; DWORD count=32768;
-        if(!QueryFullProcessImageNameW(process_.value,0,path,&count)) throw winerror("Game image path");
-        const auto hash=file_hash(std::filesystem::path(std::wstring(path,count)));
+        const auto hash=file_hash(L"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Arma 3\\arma3_x64.exe");
         if(hash!=build_profile::image_sha256) throw std::runtime_error("Unsupported EXE SHA256="+hash);
+        const auto base=reader_.image_base();
+        std::array<char,2> signature{};
+        reader_.bytes(base,signature.data(),static_cast<DWORD>(signature.size()));
+        if(signature != std::array<char,2>{'M','Z'}) throw std::runtime_error("Game image header mismatch");
     }
-    bool alive() const {return WaitForSingleObject(process_.value,0)==WAIT_TIMEOUT;}
+    bool alive() const {
+        Handle snapshot(CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS,0));
+        if(!snapshot.valid()) return false;
+        PROCESSENTRY32W entry{}; entry.dwSize=sizeof(entry);
+        for(BOOL ok=Process32FirstW(snapshot.value,&entry);ok;ok=Process32NextW(snapshot.value,&entry))
+            if(entry.th32ProcessID==pid_ && _wcsicmp(entry.szExeFile,L"arma3_x64.exe")==0) return true;
+        return false;
+    }
     DWORD pid() const {return pid_;}
-    U64 creation_time() const {
-        FILETIME created{},exited{},kernel{},user{};
-        if(!GetProcessTimes(process_.value,&created,&exited,&kernel,&user)) throw winerror("Process creation time");
-        return (static_cast<U64>(created.dwHighDateTime)<<32)|created.dwLowDateTime;
-    }
     void bytes(U64 address,void* destination,DWORD size) {
-        if(!alive()) throw std::runtime_error("Game process exited; sample discarded");
         reader_.bytes(address,destination,size);
     }
     template<class T> T read(U64 address) {
@@ -1142,14 +1141,20 @@ int probe(unsigned seconds,bool calibrate=false,bool assist=false,bool memory_ba
     bool target_key_down=false;
     std::string weapon_lock_error;
     auto next_feature_read=EspClock::time_point{};
+    bool auto_scalpel_enabled=true;
+    bool manual_missiles_enabled=true;
     while(memory.alive()) {
         if(assist && EspClock::now()>=next_feature_read) {
             next_feature_read=EspClock::now()+250ms;
             const bool missiles=runtime_feature(L"missiles",true), shells=runtime_feature(L"shells",true);
+            auto_scalpel_enabled=runtime_feature(L"auto_scalpel",true);
+            manual_missiles_enabled=missiles;
             const bool bullets=runtime_feature(L"bullets",false);
             g_aim_module=static_cast<AimModule>(std::clamp(runtime_setting(L"aim_module",4),0,4));
-            if(!missiles && guide) {guide.reset();std::cerr<<"FEATURE missiles=0\n";}
-            else if(missiles && !guide) {guide=std::make_unique<MultiGuideSession>(memory,base);std::cerr<<"FEATURE missiles=1\n";}
+            if(!missiles && !auto_scalpel_enabled && guide) {guide.reset();std::cerr<<"FEATURE guidance=0\n";}
+            else if((missiles || auto_scalpel_enabled) && !guide) {
+                guide=std::make_unique<MultiGuideSession>(memory,base);std::cerr<<"FEATURE guidance=1\n";
+            }
             if(!shells && !bullets && !missiles && shell_controller) {shell_controller.reset();std::cerr<<"FEATURE shells=0\n";}
             else if((shells || bullets || missiles) && !shell_controller) {shell_controller=std::make_unique<PreaimRuntime>(pid);std::cerr<<"FEATURE shells=1\n";}
             if(shell_controller) {
@@ -1276,17 +1281,20 @@ int probe(unsigned seconds,bool calibrate=false,bool assist=false,bool memory_ba
             if(guide) {
                 if(!calibration_ready) {
                     calibration_ready=true;
-                    std::cerr<<"ASSIST_READY F8=launch selected guided missile; Ctrl+Alt+F12=stop\n";
+                    std::cerr<<"ASSIST_READY F8=launch Scalpel at ESP lock; up to eight guided flights; Ctrl+Alt+F12=stop\n";
                     MessageBeep(MB_OK);
                 }
                 if(hotkeys->take_toggle()) {
-                    if(!projectile_target) std::cerr<<"LAUNCH_IGNORED select an ESP box with T first\n";
+                    if(!auto_scalpel_enabled) std::cerr<<"LAUNCH_IGNORED Scalpel F8 feature disabled\n";
+                    else if(!projectile_target) std::cerr<<"LAUNCH_IGNORED select an ESP box with T first\n";
                     else if(!draining) guide->request(elapsed,world,camera,actor,projectile_target,0,view,lock,shot,true);
                     else std::cerr<<"LAUNCH_IGNORED session duration ended; current missile remains guided\n";
                 }
                 guide->step(elapsed,world,camera_object,actor,shot,ms*0.001);
-                if(!draining) guide->adopt(elapsed,world,camera,actor,projectile_target,view,lock,ms*0.001);
-            }
+                if(!draining && manual_missiles_enabled)
+                    guide->adopt(elapsed,world,camera,actor,projectile_target,view,lock,ms*0.001);
+            } else if(hotkeys && !calibrate && hotkeys->take_toggle())
+                std::cerr<<"LAUNCH_IGNORED guidance features disabled\n";
             if(shell_controller) shell_controller->tick(memory,base,world,camera_object,actor,
                 projectile_target,ordinary_projectiles,guide?guide->turret_telemetry(projectile_target):std::nullopt);
             std::cout<<std::fixed<<std::setprecision(6)<<elapsed;
@@ -2287,7 +2295,169 @@ int wmain(int argc,wchar_t** argv) {
             return 0;
         }
         if(argc==2 && std::wstring_view(argv[1])==L"--kernel-memory-self-test") return kernel_memory_self_test();
-        if(argc==2 && std::wstring_view(argv[1])==L"--memory-self-test") return memory_self_test();
+        if(argc==4 && std::wstring_view(argv[1])==L"--native-hen-alloc") {
+            const DWORD expected_pid=std::stoul(argv[2]);
+            const auto expected_base=std::stoull(argv[3],nullptr,16);
+            if(find_game()!=expected_pid) throw std::runtime_error("Arma process changed before native hen allocation");
+            scalpel::SharedMemoryDriver driver(expected_pid);
+            if(driver.image_base()!=expected_base) throw std::runtime_error("Arma image base changed before native hen allocation");
+            const auto cave=driver.allocate(0x1000,PAGE_EXECUTE_READWRITE);
+            std::cout<<"NATIVE_HEN_CAVE=0x"<<std::hex<<cave<<'\n';
+            return 0;
+        }
+        if(argc==8 && std::wstring_view(argv[1])==L"--native-hen-run") {
+            const DWORD expected_pid=std::stoul(argv[2]);
+            const auto expected_base=std::stoull(argv[3],nullptr,16);
+            const auto cave=std::stoull(argv[4],nullptr,16);
+            const auto entry_offset=std::stoul(argv[5],nullptr,16);
+            const auto hook_offset=std::stoul(argv[6],nullptr,16);
+            const auto state_offset=std::stoul(argv[7],nullptr,16);
+            if(find_game()!=expected_pid) throw std::runtime_error("Arma process changed before native hen execution");
+            scalpel::SharedMemoryDriver driver(expected_pid);
+            if(driver.image_base()!=expected_base || (cave&0xfff) || entry_offset>=0x1000 ||
+               hook_offset>=0x1000 || state_offset>0x1000-80)
+                throw std::runtime_error("Native hen execution address changed or is invalid");
+            char marker[4]{};
+            driver.bytes(cave+0xd0,marker,sizeof(marker));
+            if(std::memcmp(marker,"NHEN",sizeof(marker))!=0)
+                throw std::runtime_error("Native hen payload marker is missing");
+            const HWND window=game_window(expected_pid);
+            DWORD owner{};
+            const DWORD thread_id=window?GetWindowThreadProcessId(window,&owner):0;
+            if(!thread_id || owner!=expected_pid) throw std::runtime_error("Arma window thread is unavailable");
+            const HMODULE local_user32=GetModuleHandleW(L"user32.dll");
+            if(!local_user32) throw std::runtime_error("Local user32.dll is unavailable");
+            const auto remote_user32=reinterpret_cast<std::uint64_t>(local_user32);
+            char remote_header[2]{};
+            driver.bytes(remote_user32,remote_header,sizeof(remote_header));
+            if(std::memcmp(remote_header,"MZ",2)!=0)
+                throw std::runtime_error("Shared user32.dll address is unavailable in Arma");
+            auto remote_export=[&](const char* name)->std::uint64_t {
+                const auto address=GetProcAddress(local_user32,name);
+                if(!address) throw std::runtime_error(std::string("user32 export is missing: ")+name);
+                HMODULE source_module{};
+                if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|
+                                      GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
+                                      reinterpret_cast<LPCWSTR>(address),&source_module) ||
+                   source_module!=local_user32)
+                    throw std::runtime_error(std::string("user32 export was forwarded: ")+name);
+                const auto remote_address=remote_user32+reinterpret_cast<std::uint64_t>(address)-
+                                          reinterpret_cast<std::uint64_t>(local_user32);
+                char remote_code[4]{};
+                driver.bytes(remote_address,remote_code,sizeof(remote_code));
+                if(std::memcmp(remote_code,reinterpret_cast<const void*>(address),sizeof(remote_code))!=0)
+                    throw std::runtime_error(std::string("user32 export differs in Arma: ")+name);
+                return remote_address;
+            };
+            struct HookState {
+                std::uint64_t set_hook,post_message,unhook,call_next,hook_proc;
+                std::uint32_t thread_id,status;
+                std::uint64_t hook_handle,window,sleep;
+            } state{};
+            static_assert(sizeof(HookState)==72);
+            state.set_hook=remote_export("SetWindowsHookExW");
+            state.post_message=remote_export("PostMessageW");
+            state.unhook=remote_export("UnhookWindowsHookEx");
+            state.call_next=remote_export("CallNextHookEx");
+            state.hook_proc=cave+hook_offset;
+            state.thread_id=thread_id;
+            state.window=reinterpret_cast<std::uint64_t>(window);
+            const auto local_sleep=GetProcAddress(GetModuleHandleW(L"kernel32.dll"),"Sleep");
+            HMODULE sleep_module{};
+            if(!local_sleep || !GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|
+                GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,reinterpret_cast<LPCWSTR>(local_sleep),&sleep_module))
+                throw std::runtime_error("Sleep export is unavailable");
+            char sleep_module_header[2]{};
+            driver.bytes(reinterpret_cast<std::uint64_t>(sleep_module),sleep_module_header,2);
+            if(std::memcmp(sleep_module_header,"MZ",2)!=0)
+                throw std::runtime_error("Sleep module is unavailable in Arma");
+            char remote_sleep_code[4]{};
+            driver.bytes(reinterpret_cast<std::uint64_t>(local_sleep),remote_sleep_code,4);
+            if(std::memcmp(remote_sleep_code,reinterpret_cast<const void*>(local_sleep),4)!=0)
+                throw std::runtime_error("Sleep export differs in Arma");
+            state.sleep=reinterpret_cast<std::uint64_t>(local_sleep);
+            driver.write(cave+state_offset,&state,sizeof(state));
+            driver.flush(cave,0x1000);
+            DWORD result{};
+            try {
+                result=driver.execute(cave+entry_offset);
+            } catch(const std::runtime_error& error) {
+                if(std::string_view(error.what()).find("NTSTATUS=-1073741643")==std::string_view::npos)
+                    throw;
+                result=0xC00000B5;
+            }
+            driver.bytes(cave+state_offset,&state,sizeof(state));
+            std::cout<<"NATIVE_HEN_DRIVER_EXEC="<<result<<" HOOK_STATUS="<<state.status
+                     <<" THREAD="<<thread_id<<'\n';
+            return state.status==1 || state.status==4 ? 0 : 1;
+        }
+        if(argc==6 && std::wstring_view(argv[1])==L"--native-hen-cleanup") {
+            const DWORD expected_pid=std::stoul(argv[2]);
+            const auto expected_base=std::stoull(argv[3],nullptr,16);
+            const auto cave=std::stoull(argv[4],nullptr,16);
+            const auto cleanup_offset=std::stoul(argv[5],nullptr,16);
+            if(find_game()!=expected_pid) throw std::runtime_error("Arma process changed before native hen cleanup");
+            scalpel::SharedMemoryDriver driver(expected_pid);
+            if(driver.image_base()!=expected_base || (cave&0xfff) || cleanup_offset>=0x1000)
+                throw std::runtime_error("Native hen cleanup address changed or is invalid");
+            char marker[4]{};
+            driver.bytes(cave+0xd0,marker,sizeof(marker));
+            if(std::memcmp(marker,"NHEN",sizeof(marker))!=0)
+                throw std::runtime_error("Native hen payload marker is missing");
+            std::cout<<"NATIVE_HEN_DRIVER_CLEANUP="<<driver.execute(cave+cleanup_offset)<<'\n';
+            return 0;
+        }
+        if(argc==2 && std::wstring_view(argv[1])==L"--sqf-check") {
+            const auto pid=find_game();
+            scalpel::SharedMemoryDriver driver(pid);
+            const auto base=driver.image_base();
+            std::uint64_t context{};
+            driver.bytes(base+0x208C080+0x298,&context,sizeof(context));
+            std::cout<<"SQF_CONTEXT=0x"<<std::hex<<context<<'\n';
+            std::uint64_t game_state{};
+            driver.bytes(base+0x208C080,&game_state,sizeof(game_state));
+            std::cout<<"SQF_GAME_STATE=0x"<<game_state<<'\n';
+            if (game_state) {
+                driver.bytes(game_state+0x298,&context,sizeof(context));
+                std::cout<<"SQF_GAME_STATE_CONTEXT=0x"<<context<<'\n';
+                std::uint64_t registry{};
+                driver.bytes(game_state+0x270,&registry,sizeof(registry));
+                std::cout<<"SQF_REGISTRY=0x"<<registry<<'\n';
+            }
+            std::uint64_t world{};
+            driver.bytes(base+build_profile::world_pointer_rva,&world,sizeof(world));
+            std::cout<<"SQF_WORLD=0x"<<world<<'\n';
+            if (world) {
+                std::array<std::uint64_t,8> script_list{};
+                driver.bytes(world+0x1a70,script_list.data(),static_cast<DWORD>(sizeof(script_list)));
+                for (std::size_t i=0;i<script_list.size();++i)
+                    std::cout<<"SQF_WORLD_1A"<<std::hex<<(0x70+i*8)<<"=0x"<<script_list[i]<<'\n';
+                if (script_list[1] && script_list[2] <= 32) {
+                    for (std::uint64_t i=0;i<script_list[2];++i) {
+                        std::array<std::uint64_t,2> entry{};
+                        driver.bytes(script_list[1]+i*16,entry.data(),static_cast<DWORD>(sizeof(entry)));
+                        std::cout<<"SQF_VM["<<i<<"]=0x"<<entry[0]<<",0x"<<entry[1]<<'\n';
+                        if (entry[0]) {
+                            std::array<std::uint64_t,10> header{};
+                            driver.bytes(entry[0],header.data(),static_cast<DWORD>(sizeof(header)));
+                            for (std::size_t j=0;j<header.size();++j)
+                                std::cout<<"SQF_VM["<<i<<"]+"<<std::hex<<(j*8)<<"=0x"<<header[j]<<'\n';
+                        }
+                    }
+                }
+            }
+            return context ? 0 : 1;
+        }
+        if(argc>=2 && std::wstring_view(argv[1])==L"--rabbit") {
+            const auto script=std::filesystem::path(argv[0]).parent_path()/L"rabbit\\run_rabbit.py";
+            if(!std::filesystem::exists(script)) throw std::runtime_error("RabbitAbiComm script is missing: "+script.string());
+            const auto payloadPath = argc >= 3 ? (std::filesystem::path(argv[2]).is_absolute() ? std::filesystem::path(argv[2]) : script.parent_path() / argv[2]) : std::filesystem::path();
+            const std::wstring payload = argc >= 3 ? (L" \"" + payloadPath.wstring() + L"\"") : L"";
+            const std::wstring command=L"python \""+script.wstring()+L"\""+payload;
+            const int result=_wsystem(command.c_str());
+            if(result!=0) throw std::runtime_error("RabbitAbiComm failed with exit code "+std::to_string(result));
+            return 0;
+        }        if(argc==2 && std::wstring_view(argv[1])==L"--memory-self-test") return memory_self_test();
         if(argc==2 && std::wstring_view(argv[1])==L"--esp-check") {
             Memory memory(find_game());
             const auto snapshot=scalpel::read_esp_snapshot(memory,module_base(memory.pid()));
@@ -2308,9 +2478,9 @@ int wmain(int argc,wchar_t** argv) {
             return probe(static_cast<unsigned>(seconds),std::wstring_view(argv[1])==L"--calibrate",std::wstring_view(argv[1])==L"--assist",std::wstring_view(argv[1])==L"--memory-ballistic",std::wstring_view(argv[1])==L"--tank-shell");
         }
         std::cout<<"ScalpelAssist experimental point-guidance prototype\n"
-            "  --weapon-check (read-only local crew station / selected weapon / live missile)\n  --esp SECONDS (read-only ESP)\n  --esp-check (read-only entity snapshot)\n  --self-test\n  --memory-self-test\n  --kernel-memory-self-test\n  --memory-check (read-only target header and build check)\n  --benchmark\n  --probe SECONDS (1..600, read-only CSV)\n"
+            "  --weapon-check (read-only local crew station / selected weapon / live missile)\n  --esp SECONDS (read-only ESP)\n  --esp-check (read-only entity snapshot)\n  --rabbit [SQF] (RabbitAbiComm injector; default Rabbit_F)\n  --self-test\n  --memory-self-test\n  --kernel-memory-self-test\n  --memory-check (read-only target header and build check)\n  --benchmark\n  --probe SECONDS (1..600, read-only CSV)\n"
             "  --calibrate SECONDS (F8=start, Ctrl+Alt+F12=exit; keep mouse still)\n"
-            "  --assist SECONDS (F8=one guided missile launch at selected sensor target; Ctrl+Alt+F12=exit)\n"
+            "  --assist SECONDS (F8=launch Scalpel at ESP lock; up to eight guided flights; Ctrl+Alt+F12=exit)\n"
              "  --memory-ballistic SECONDS (explicit diagnostic gate; no writer until ordinary layout is proven)\n"
             "  --aim-profile=engine|cockpit|wing|tail|center (selectionPosition profile; unconfirmed layouts safely use center)\n"
             "Point writes are experimental; native flight physics and TopDown remain active.\n";

@@ -83,6 +83,9 @@ input[type="range"] { width: 100%; height: 18px; margin: 0 0 12px; accent-color:
 #esp-status { color: var(--muted); font-size: 11px; }
 #esp-status[data-error="true"] { color: #eb8c8c; }
 .actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 18px; }
+.hen-controls { display: grid; grid-template-columns: minmax(0, 1fr) 64px; align-items: center; gap: 8px; }
+.hen-controls label { font-size: 11px; color: #a3aea8; }
+.hen-controls button { grid-column: 1 / -1; }
 .hint-broadcast { display: grid; gap: 9px; margin-top: 24px; }
 .hint-broadcast label { color: #a3aea8; font-size: 11px; }
 .hint-broadcast button { justify-self: start; min-width: 140px; }

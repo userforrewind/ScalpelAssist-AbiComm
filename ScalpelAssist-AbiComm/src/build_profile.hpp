@@ -1,11 +1,12 @@
 #pragma once
 #include <cstdint>
+#include <cstddef>
 #include <string_view>
 #include <array>
 
 // Pinned EXE. Read paths were observed live; follow-point writes are experimental.
 namespace build_profile {
-inline constexpr std::string_view assist_revision = "2026-11-26.scalpel-turret-smooth";
+inline constexpr std::string_view assist_revision = "2026-11-29.scalpel-auto-eight";
 inline constexpr std::string_view image_sha256 =
     "3046ad023cffafdf48e1acff4898ca0463295287efa3635665860c4a9683b8bc";
 inline constexpr std::uint64_t world_pointer_rva = 0x22116a8;
@@ -167,6 +168,7 @@ inline constexpr std::uint64_t type_air_friction = 0x3f8;
 inline constexpr std::string_view scalpel_weapon = "missiles_SCALPEL";
 inline constexpr std::string_view scalpel_ammo = "M_Scalpel_AT";
 inline constexpr std::string_view scalpel_ammo_hidden = "M_Scalpel_AT_hidden";
+inline constexpr std::size_t max_guided_missiles = 8;
 inline constexpr double launch_wait_seconds = 2.0;
 inline constexpr double control_horizon_seconds = 28.0;
 inline constexpr double target_limit_mps = 1000.0 / 3.6;

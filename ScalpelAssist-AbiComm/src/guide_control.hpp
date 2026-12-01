@@ -416,7 +416,7 @@ public:
     }
 };
 
-// One pending launch at a time; up to six independently pinned flights.
+// One pending launch at a time; up to eight independently pinned flights.
 class MultiGuideSession {
     Memory& memory_;
     U64 base_;
@@ -447,7 +447,10 @@ public:
     void request(double now,U64 world,const Entity& carrier,U64 actor,U64 secondary,U64 primary,
         const View& view,const WeaponLock& weapon,const MissileSample&,bool esp_lock=false) {
         std::erase_if(sessions_,[](const auto& s){return !s->engaged();});
-        if(sessions_.size()>=6) throw std::runtime_error("Six guided missiles already active");
+        if(sessions_.size()>=build_profile::max_guided_missiles)
+            throw std::runtime_error("Eight guided missiles already active");
+        if(std::string_view{weapon_class(memory_,weapon)}!=build_profile::scalpel_weapon)
+            throw std::runtime_error("Select the Scalpel weapon before F8");
         for(const auto& session:sessions_) if(!session->tracked_missile())
             throw std::runtime_error("Wait for the previous projectile to appear before the next launch");
         // Snapshot ALL pre-existing own projectiles, including untracked ones.
@@ -476,7 +479,8 @@ public:
         auto session=std::make_unique<GuideSession>(memory_,base_);
         session->request(now,world,carrier,actor,secondary,primary,view,weapon,MissileSample{},esp_lock);
         sessions_.push_back(std::move(session));
-        std::cerr<<"GUIDANCE_SLOTS active="<<sessions_.size()<<" capacity=6\n";
+        std::cerr<<"GUIDANCE_SLOTS active="<<sessions_.size()
+            <<" capacity="<<build_profile::max_guided_missiles<<'\n';
     }
     void step(double now,U64 world,U64 carrier,U64 actor,const MissileSample&,double age) {
         for(auto& session:sessions_) {
@@ -520,7 +524,7 @@ public:
         std::erase_if(sessions_,[](const auto& s){return !s->engaged();});
         if(!target || !scalpel::game_foreground(memory_.pid())) return;
         for(const auto& shot:fresh) {
-            if(sessions_.size()>=6) break;
+            if(sessions_.size()>=build_profile::max_guided_missiles) break;
             const bool assigned=std::any_of(sessions_.begin(),sessions_.end(),[&](const auto& s){
                 return !s->tracked_missile() || s->tracked_missile()==shot.missile.address;});
             if(assigned) continue;
