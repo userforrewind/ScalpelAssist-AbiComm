@@ -2327,26 +2327,24 @@ int wmain(int argc,wchar_t** argv) {
             if(!thread_id || owner!=expected_pid) throw std::runtime_error("Arma window thread is unavailable");
             const HMODULE local_user32=GetModuleHandleW(L"user32.dll");
             if(!local_user32) throw std::runtime_error("Local user32.dll is unavailable");
-            const auto remote_user32=reinterpret_cast<std::uint64_t>(local_user32);
-            char remote_header[2]{};
-            driver.bytes(remote_user32,remote_header,sizeof(remote_header));
-            if(std::memcmp(remote_header,"MZ",2)!=0)
-                throw std::runtime_error("Shared user32.dll address is unavailable in Arma");
-            auto remote_export=[&](const char* name)->std::uint64_t {
-                const auto address=GetProcAddress(local_user32,name);
-                if(!address) throw std::runtime_error(std::string("user32 export is missing: ")+name);
+            auto remote_export=[&](HMODULE library,const char* name)->std::uint64_t {
+                const auto address=GetProcAddress(library,name);
+                if(!address) throw std::runtime_error(std::string("Export is missing: ")+name);
                 HMODULE source_module{};
                 if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|
                                       GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
-                                      reinterpret_cast<LPCWSTR>(address),&source_module) ||
-                   source_module!=local_user32)
-                    throw std::runtime_error(std::string("user32 export was forwarded: ")+name);
-                const auto remote_address=remote_user32+reinterpret_cast<std::uint64_t>(address)-
-                                          reinterpret_cast<std::uint64_t>(local_user32);
+                                      reinterpret_cast<LPCWSTR>(address),&source_module))
+                    throw std::runtime_error(std::string("Export module is unavailable: ")+name);
+                const auto remote_module=reinterpret_cast<std::uint64_t>(source_module);
+                char remote_header[2]{};
+                driver.bytes(remote_module,remote_header,sizeof(remote_header));
+                if(std::memcmp(remote_header,"MZ",sizeof(remote_header))!=0)
+                    throw std::runtime_error(std::string("Export module is unavailable in Arma: ")+name);
+                const auto remote_address=reinterpret_cast<std::uint64_t>(address);
                 char remote_code[4]{};
                 driver.bytes(remote_address,remote_code,sizeof(remote_code));
                 if(std::memcmp(remote_code,reinterpret_cast<const void*>(address),sizeof(remote_code))!=0)
-                    throw std::runtime_error(std::string("user32 export differs in Arma: ")+name);
+                    throw std::runtime_error(std::string("Export differs in Arma: ")+name);
                 return remote_address;
             };
             struct HookState {
@@ -2355,27 +2353,16 @@ int wmain(int argc,wchar_t** argv) {
                 std::uint64_t hook_handle,window,sleep;
             } state{};
             static_assert(sizeof(HookState)==72);
-            state.set_hook=remote_export("SetWindowsHookExW");
-            state.post_message=remote_export("PostMessageW");
-            state.unhook=remote_export("UnhookWindowsHookEx");
-            state.call_next=remote_export("CallNextHookEx");
+            state.set_hook=remote_export(local_user32,"SetWindowsHookExW");
+            state.post_message=remote_export(local_user32,"PostMessageW");
+            state.unhook=remote_export(local_user32,"UnhookWindowsHookEx");
+            state.call_next=remote_export(local_user32,"CallNextHookEx");
             state.hook_proc=cave+hook_offset;
             state.thread_id=thread_id;
             state.window=reinterpret_cast<std::uint64_t>(window);
-            const auto local_sleep=GetProcAddress(GetModuleHandleW(L"kernel32.dll"),"Sleep");
-            HMODULE sleep_module{};
-            if(!local_sleep || !GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|
-                GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,reinterpret_cast<LPCWSTR>(local_sleep),&sleep_module))
-                throw std::runtime_error("Sleep export is unavailable");
-            char sleep_module_header[2]{};
-            driver.bytes(reinterpret_cast<std::uint64_t>(sleep_module),sleep_module_header,2);
-            if(std::memcmp(sleep_module_header,"MZ",2)!=0)
-                throw std::runtime_error("Sleep module is unavailable in Arma");
-            char remote_sleep_code[4]{};
-            driver.bytes(reinterpret_cast<std::uint64_t>(local_sleep),remote_sleep_code,4);
-            if(std::memcmp(remote_sleep_code,reinterpret_cast<const void*>(local_sleep),4)!=0)
-                throw std::runtime_error("Sleep export differs in Arma");
-            state.sleep=reinterpret_cast<std::uint64_t>(local_sleep);
+            const HMODULE local_kernel32=GetModuleHandleW(L"kernel32.dll");
+            if(!local_kernel32) throw std::runtime_error("Local kernel32.dll is unavailable");
+            state.sleep=remote_export(local_kernel32,"Sleep");
             driver.write(cave+state_offset,&state,sizeof(state));
             driver.flush(cave,0x1000);
             DWORD result{};
