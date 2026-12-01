@@ -53,7 +53,10 @@ class SharedMemoryDriver {
                 SwitchToThread();
             }
             if (shared_->status < 0)
-                throw std::runtime_error("Shared driver NTSTATUS=" + std::to_string(shared_->status));
+                throw std::runtime_error("Shared driver command=" + std::to_string(command) +
+                    " pid=" + std::to_string(pid_) + " address=" +
+                    std::to_string(shared_->address) + " NTSTATUS=" +
+                    std::to_string(shared_->status));
             if (finish) finish();
         } catch (...) { ReleaseMutex(mutex_); throw; }
         ReleaseMutex(mutex_);

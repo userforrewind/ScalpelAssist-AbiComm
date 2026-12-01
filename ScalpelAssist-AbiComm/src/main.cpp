@@ -2327,6 +2327,46 @@ int wmain(int argc,wchar_t** argv) {
             if(!thread_id || owner!=expected_pid) throw std::runtime_error("Arma window thread is unavailable");
             const HMODULE local_user32=GetModuleHandleW(L"user32.dll");
             if(!local_user32) throw std::runtime_error("Local user32.dll is unavailable");
+            Handle process(OpenProcess(PROCESS_QUERY_INFORMATION,FALSE,expected_pid));
+            if(!process.valid()) throw winerror("Open Arma for module query");
+            struct BasicProcessInfo {
+                void* reserved1;
+                void* peb;
+                void* reserved2[2];
+                ULONG_PTR process_id;
+                void* reserved3;
+            } basic{};
+            using QueryProcessInfo=LONG (NTAPI*)(HANDLE,ULONG,void*,ULONG,ULONG*);
+            const auto query_process=reinterpret_cast<QueryProcessInfo>(
+                GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"NtQueryInformationProcess"));
+            if(!query_process || query_process(process.value,0,&basic,sizeof(basic),nullptr)<0 || !basic.peb)
+                throw std::runtime_error("Arma PEB is unavailable");
+            std::uint64_t loader{};
+            driver.bytes(reinterpret_cast<std::uint64_t>(basic.peb)+0x18,&loader,sizeof(loader));
+            if(!loader) throw std::runtime_error("Arma module loader is unavailable");
+            const auto module_head=loader+0x20;
+            auto remote_module_base=[&](const wchar_t* module_name)->std::uint64_t {
+                std::uint64_t link{};
+                driver.bytes(module_head,&link,sizeof(link));
+                for(unsigned int index=0;link!=module_head && index<256;++index) {
+                    if(link<0x10010 || link>0x7ffffffeffff)
+                        throw std::runtime_error("Invalid Arma module list pointer");
+                    const auto entry=link-0x10;
+                    std::uint64_t module_base{},name_buffer{};
+                    std::uint16_t name_length{};
+                    driver.bytes(entry+0x30,&module_base,sizeof(module_base));
+                    driver.bytes(entry+0x58,&name_length,sizeof(name_length));
+                    driver.bytes(entry+0x60,&name_buffer,sizeof(name_buffer));
+                    if(name_length && !(name_length&1) && name_length<=512 && name_buffer) {
+                        std::wstring name(name_length/sizeof(wchar_t),L'\0');
+                        driver.bytes(name_buffer,name.data(),name_length);
+                        if(_wcsicmp(name.c_str(),module_name)==0) return module_base;
+                    }
+                    driver.bytes(link,&link,sizeof(link));
+                }
+                throw std::runtime_error("Arma module is unavailable: " +
+                    std::filesystem::path(module_name).string());
+            };
             auto remote_export=[&](HMODULE library,const char* name)->std::uint64_t {
                 const auto address=GetProcAddress(library,name);
                 if(!address) throw std::runtime_error(std::string("Export is missing: ")+name);
@@ -2335,12 +2375,17 @@ int wmain(int argc,wchar_t** argv) {
                                       GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT,
                                       reinterpret_cast<LPCWSTR>(address),&source_module))
                     throw std::runtime_error(std::string("Export module is unavailable: ")+name);
-                const auto remote_module=reinterpret_cast<std::uint64_t>(source_module);
+                wchar_t module_path[MAX_PATH]{};
+                if(!GetModuleFileNameW(source_module,module_path,MAX_PATH))
+                    throw std::runtime_error(std::string("Export module name is unavailable: ")+name);
+                const auto module_name=std::filesystem::path(module_path).filename().wstring();
+                const auto remote_module=remote_module_base(module_name.c_str());
                 char remote_header[2]{};
                 driver.bytes(remote_module,remote_header,sizeof(remote_header));
                 if(std::memcmp(remote_header,"MZ",sizeof(remote_header))!=0)
                     throw std::runtime_error(std::string("Export module is unavailable in Arma: ")+name);
-                const auto remote_address=reinterpret_cast<std::uint64_t>(address);
+                const auto remote_address=remote_module+
+                    (reinterpret_cast<std::uint64_t>(address)-reinterpret_cast<std::uint64_t>(source_module));
                 char remote_code[4]{};
                 driver.bytes(remote_address,remote_code,sizeof(remote_code));
                 if(std::memcmp(remote_code,reinterpret_cast<const void*>(address),sizeof(remote_code))!=0)
